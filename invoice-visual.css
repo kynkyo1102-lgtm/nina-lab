@@ -219,3 +219,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
  .flow .big,.panel>.big{font-size:17px}
  .row{font-size:13px}
 }
+
+/* Prose alignment and explicit transaction directions. */
+section>p,.panel p,.intro p,.next-story p,.note{text-align:left}
+.role-panel{display:grid;grid-template-rows:3.2em auto 5.6em auto;align-items:stretch;gap:8px}
+.role-heading{display:grid;place-items:center;line-height:1.5}
+.role-panel .actor{display:grid;align-content:center;line-height:1.5;padding:12px 4px;font-size:15px}
+.role-panel .actor small{font-size:13px}
+.role-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.role-lanes>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px}
+.role-lanes span{font-size:30px;line-height:1.1;color:#0055a4;font-weight:700}
+.role-lanes small{font-size:13px;line-height:1.4;color:#273544;font-weight:600}
+@media(max-width:599px){.role-panel{padding:12px 6px;gap:6px;font-size:14px}.role-panel .actor{font-size:14px;background:#fff;padding:10px 2px}.role-lanes small{font-size:12px}.role-panel .actor small{font-size:12px}}

@@ -297,3 +297,19 @@ h1,h2,.chapter>summary{text-wrap:balance}
 .mobile-first .chapter,.mobile-first #simulation,.mobile-first .result{scroll-margin-top:65px}
 @media(max-width:350px){.mobile-first main{padding-left:12px;padding-right:12px}.mobile-first .flow .big,.mobile-first .panel>.big{font-size:18px}}
 @media(min-width:760px){.mobile-first main{padding:42px 28px 90px}.mobile-first .role-pair{grid-template-columns:1fr 1fr}.mobile-first .role-panel{grid-template-rows:3em auto 6em auto}.mobile-first .entry-choices{grid-template-columns:1fr 1fr}}
+
+/* Guide palette and two independent entry modes. */
+.mobile-first{--guide-primary:#004AAD;--guide-text:#273544;--guide-muted:#556777;--guide-surface:#f2f7fb;--guide-border:#d9e5ed}
+.mobile-first #landing{padding:12px 0 30px}
+.mobile-first #landing .intro p{display:none}
+.mobile-first #landing .entry-choices{grid-template-columns:1fr;margin:36px 0;gap:14px}
+.mobile-first #landing .entry-choices a{display:flex;align-items:center;justify-content:space-between;background:white;color:var(--guide-primary);border:1px solid var(--guide-border);padding:22px 18px;font-size:19px;line-height:1.6}
+.mobile-first #landing .entry-choices a:after{content:'›';font-size:28px}
+.mobile-first #landing .entry-choices small{color:var(--guide-muted);font-size:13px;margin-top:5px}
+.mobile-first #mode-nav{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.mobile-first #mode-nav button{font-size:14px;background:white;border-color:var(--guide-border)}
+.mobile-first #mode-nav button[aria-pressed=true]{background:var(--guide-primary);color:white}
+.mobile-first .pair .panel:nth-child(2),.mobile-first .money-out{background:#e4f0fb}
+.mobile-first .speech{background:white;border:1px solid var(--guide-border)}
+.mobile-first .next-story button{background:var(--guide-primary)}
+.mobile-first .split div+div{background:#e4f0fb;color:var(--guide-text)}

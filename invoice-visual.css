@@ -177,3 +177,45 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
  .year{min-width:0}
 }
 @media print{.reading-progress{position:static}.next-story,.jump,.entry-choices,.result-jump{display:none!important}}
+
+/* Mobile reading layout: reduce visual nesting and decorative density. */
+@media(max-width:599px){
+ main{padding:22px 15px 64px}
+ h1{font-size:27px;margin:10px 0 18px}
+ .intro{padding:15px;background:#f2f7fb}
+ .entry-choices{gap:8px}
+ .entry-choices a{padding:12px 14px}
+ .jump{display:none}
+ .reading-progress{padding:8px 10px;border:0;border-bottom:1px solid #dce5ed;border-radius:0;box-shadow:none;margin:8px 0}
+ .progress-steps{display:none}
+ .chapter,#simulation,.result{scroll-margin-top:65px}
+ .chapter{border:0;border-bottom:1px solid #dce5ed;border-radius:0;overflow:visible;margin:18px 0}
+ .chapter>summary,.story-chapter>summary{padding:16px 2px;font-size:19px}
+ .chapter>section{padding:8px 0 22px}
+ .chapter[open]>summary{background:transparent}
+ .pair{gap:8px}
+ .panel{padding:14px 8px;border-radius:10px}
+ .flow .actor{background:transparent;padding:8px 0}
+ .flow .step{min-height:42px}
+ .flow .big,.panel>.big{font-size:clamp(18px,5vw,24px)}
+ .flow>.note{font-size:12px;line-height:1.75}
+ .question{gap:10px;margin:22px 0}
+ .mascot{width:48px;flex-basis:48px;height:72px}
+ .speech{border:0;border-radius:10px;background:#f4f7eb;font-size:15px;padding:12px;font-weight:600}
+ .speech:before{display:none}
+ .explain{border:0;border-radius:10px;padding:14px}
+ .next-story{border:0;margin:20px 0 0;padding:0}
+ .next-story p{font-weight:400;font-size:14px}
+ .next-story button{max-width:none}
+ .result{padding:12px;background:#f6f9fc}
+ .method{padding:12px}
+ .presets{gap:6px}
+ .presets button{font-size:14px}
+ .timeline small{font-size:10px}
+}
+@media(max-width:350px){
+ main{padding-left:10px;padding-right:10px}
+ .panel{padding:12px 5px}
+ .flow .big,.panel>.big{font-size:17px}
+ .row{font-size:13px}
+}

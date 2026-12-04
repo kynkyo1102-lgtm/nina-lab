@@ -4,27 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><span class="phrase">ボーナスを受け取っている</span><span class="phrase">あなたへ</span></title>
-<link rel="stylesheet" href="invoice-mobile.css?v=1">
+<link rel="stylesheet" href="invoice-mobile.css?v=2">
 </head>
 <body class="mobile-first">
-<main>
+<main><div id="landing">
 <div class="tag">サロン独自の学習資料・試作 / 本社公式ではありません</div>
 <h1>ボーナスを受け取っているあなたへ</h1>
 <div class="intro">
 <h2><span class="phrase">実は、インボイス制度が</span><span class="phrase">関係しています。</span></h2>
 <p>インボイス制度は、商品を販売する人だけに関係するものではありません。ニナのボーナスを受け取る人にも関係する制度です。</p>
 </div>
-<div class="entry-choices">
-<a href="#chapter-2">仕組みから知りたい<small>消費税の基本から順を追って解説</small>
-</a>
-<a href="#simulation">金額の変化を試算したい<small>一定の条件で減額・納税負担を比較</small>
-</a>
-</div>
-<nav class="jump" aria-label="ページ内リンク">
-<a href="#chapter-2">消費税の基本</a>
-<a href="#chapter-7">インボイス制度</a>
-<a href="#simulation">シミュレーション</a>
-</nav>
+<div class="entry-choices"><a href="#learn"><span>仕組みから知りたい<small>消費税の基本から順を追って解説</small></span></a><a href="#simulation"><span>金額を試算したい<small>一定の条件で金額の変化を確認</small></span></a></div></div><div id="mode-nav" hidden><button type="button" data-mode="home">← 入口に戻る</button><button type="button" data-mode="learn">仕組み</button><button type="button" data-mode="simulation">試算</button></div>
+
 <div class="reading-progress" aria-label="現在の読書位置">
 <div class="progress-head">
 <b id="progress-title">はじめに</b>
@@ -37,8 +28,7 @@
 <span>シミュレーション</span>
 </div>
 </div>
-<section>
-<h2>同じボーナスなのに…</h2>
+<section id="learn"><h2>同じボーナスなのに…</h2>
 <div class="pair">
 <div class="panel">2023年9月まで<div class="big">33,000円</div>
 </div>
@@ -634,7 +624,7 @@
 </section>
 </details>
 </main>
-<script src="invoice-visual.js?v=17" defer>
+<script src="invoice-mobile.js?v=2" defer>
 </script>
 </body>
 </html>

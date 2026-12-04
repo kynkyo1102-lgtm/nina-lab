@@ -231,3 +231,15 @@ section>p,.panel p,.intro p,.next-story p,.note{text-align:left}
 .role-lanes span{font-size:30px;line-height:1.1;color:#0055a4;font-weight:700}
 .role-lanes small{font-size:13px;line-height:1.4;color:#273544;font-weight:600}
 @media(max-width:599px){.role-panel{padding:12px 6px;gap:6px;font-size:14px}.role-panel .actor{font-size:14px;background:#fff;padding:10px 2px}.role-lanes small{font-size:12px}.role-panel .actor small{font-size:12px}}
+
+/* Japanese heading wrapping at meaningful phrase boundaries. */
+.phrase{display:inline-block;max-width:100%;overflow-wrap:normal}
+h1,h2,.chapter>summary{text-wrap:balance}
+@media(max-width:599px){
+ h1>.phrase,.intro h2>.phrase{display:block}
+ h1{font-size:clamp(20px,5.9vw,27px)}
+ .intro h2{font-size:clamp(17px,5vw,23px)}
+ .chapter>summary>span:nth-child(2){min-width:0;text-align:left}
+ .chapter>summary{ text-wrap:wrap}
+ section>p,.panel p,.intro p,.next-story p,.note{text-align:left}
+}

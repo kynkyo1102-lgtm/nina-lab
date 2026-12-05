@@ -358,3 +358,27 @@ h1,h2,.chapter>summary{text-wrap:balance}
 .mobile-first #learn>.panel>.explain{padding:18px 12px;margin:12px 0}
 .mobile-first #learn>.panel>.explain b{font-size:26px;color:#a34c22}
 .mobile-first #learn>.visual-focus{margin:36px 0;padding:32px 12px}
+
+/* Compact diagrams: related elements stay together. */
+.mobile-first .chapter,.mobile-first #learn,.mobile-first #simulation,.mobile-first .result{scroll-margin-top:100px}
+.mobile-first .chapter>section{padding-top:4px}
+.mobile-first .chapter>section>p:first-child{margin-top:8px}
+.mobile-first .compact-diagram{margin:24px 0;padding:16px 12px;border:1px solid var(--guide-border);border-radius:16px;text-align:center;display:grid;gap:8px}
+.mobile-first .compact-diagram .actor{margin:0;padding:12px 8px;text-align:center;font-size:16px}
+.mobile-first .compact-diagram .company-node{background:var(--guide-primary);color:white}
+.mobile-first .diagram-link{display:flex;align-items:center;justify-content:center;gap:12px;padding:2px 0;line-height:1.45}
+.mobile-first .diagram-link>span{font-size:32px;color:var(--guide-primary);line-height:1}
+.mobile-first .diagram-link>div{text-align:left;display:grid;gap:2px}
+.mobile-first .diagram-link b{font-size:14px}
+.mobile-first .compact-equation{display:grid;gap:3px;padding:16px 4px 8px;margin-top:8px;border-top:1px solid var(--guide-border);line-height:1.5}
+.mobile-first .compact-equation>small{margin-bottom:8px}
+.mobile-first .compact-equation>b{font-size:16px}
+.mobile-first .compact-equation>span{color:var(--guide-primary);font-size:20px;line-height:1.1}
+.mobile-first .compact-equation>strong{font-size:20px;color:var(--guide-primary)}
+.mobile-first .money-lanes{gap:8px;margin:8px 0}
+.mobile-first .money-lanes>div{padding:10px 6px;text-align:center}
+.mobile-first .visual-trio+.visual-down{margin:6px 0;line-height:1.2}
+.mobile-first .visual-down+.visual-key{margin-top:8px;text-align:center}
+.mobile-first .flow .arrow{margin:4px 0;line-height:1.2}
+.mobile-first .flow .actor,.mobile-first .flow .step{text-align:center}
+.mobile-first .chapter>section>.pair{margin:20px 0}

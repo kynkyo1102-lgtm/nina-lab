@@ -343,3 +343,18 @@ h1,h2,.chapter>summary{text-wrap:balance}
 .mobile-first .chapter>section>details{margin:24px 0;padding:16px}
 .mobile-first .role-panel .actor{display:block}
 .mobile-first .role-heading{display:block}
+
+/* Unified mobile typography */
+.mobile-first #learn>h2,.mobile-first #simulation>h2,.mobile-first .chapter>summary{font-size:22px;line-height:1.5}
+.mobile-first .chapter>section h3,.mobile-first .chapter>section>.explain>b,.mobile-first .visual-key{font-size:18px;line-height:1.65}
+.mobile-first .visual-key strong{font-size:inherit}
+.mobile-first .chapter>section,.mobile-first #learn,.mobile-first #simulation{font-size:16px;line-height:1.85}
+.mobile-first .panel,.mobile-first .panel p,.mobile-first .actor,.mobile-first .money-lanes,.mobile-first .role-heading{font-size:14px;line-height:1.65}
+.mobile-first .note,.mobile-first small,.mobile-first .chapter>section>p.note,.mobile-first #learn>p.note{font-size:13px;line-height:1.75}
+.mobile-first .big,.mobile-first .visual-focus strong{font-size:clamp(28px,7vw,32px);line-height:1.4}
+.mobile-first .pair .big{font-size:clamp(20px,5.6vw,28px)}
+.mobile-first #learn>.panel{padding:26px 16px;margin:32px 0;font-size:16px}
+.mobile-first #learn>.panel>.row{padding:14px 0}
+.mobile-first #learn>.panel>.explain{padding:18px 12px;margin:12px 0}
+.mobile-first #learn>.panel>.explain b{font-size:26px;color:#a34c22}
+.mobile-first #learn>.visual-focus{margin:36px 0;padding:32px 12px}

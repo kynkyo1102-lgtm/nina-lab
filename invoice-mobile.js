@@ -25,12 +25,12 @@ function advance(id){const target=document.getElementById(id);if(!target)return;
 const index=chapters.indexOf(target);chapters.forEach((c,i)=>{if(index>=0&&i<=index){c.hidden=false;if(i===index)c.open=true}});if(id==='simulation'){target.hidden=false;
 document.getElementById('chapter-15').hidden=false;requestAnimationFrame(()=>{if(typeof resultPosition==='function')resultPosition()});}target.hidden=false;if(target.tagName==='DETAILS')target.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))}chapters.forEach(c=>c.hidden=true);
 document.getElementById('simulation').hidden=true;
-document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>advance(b.dataset.next)));
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.next==='simulation')setMode('simulation');else advance(b.dataset.next)}));
 document.querySelectorAll('.jump a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();advance(a.hash.slice(1))}));
 const reading=[...document.querySelectorAll('.story-chapter'),$('simulation'),$('chapter-15')];
-function updateReading(){let current=reading.filter(e=>!e.hidden&&e.getBoundingClientRect().top<=160).at(-1);let i=reading.indexOf(current),stage=i<3?0:i<5?1:i<12?2:3;
-$('progress-title').textContent=['消費税の基本','制度の変化','登録と納税','シミュレーション'][stage];
-$('progress-count').textContent=i<0?'はじめに':current.id==='simulation'?'試算':current.querySelector('.chapter-no')?.textContent==='補足'?'補足':current.querySelector('.chapter-no')?.textContent+'章';
+function updateReading(){let current=reading.filter(e=>!e.hidden&&e.getBoundingClientRect().top<=160).at(-1);let i=reading.indexOf(current),stage=i<0?0:Math.min(i+1,3);
+$('progress-title').textContent=['減額の理由','登録の仕組み','納税額','金額の比較'][stage];
+$('progress-count').textContent=i<0?'01 / 04':current.id==='simulation'?'試算':current.querySelector('.chapter-no')?.textContent==='補足'?'補足':current.querySelector('.chapter-no')?.textContent+' / 04';
 document.querySelectorAll('.progress-steps span').forEach((e,j)=>e.classList.toggle('active',j===stage));}function resultPosition(){const r=$('result').getBoundingClientRect();
 $('result-jump').hidden=$('simulation').hidden||r.top<innerHeight-140;}window.addEventListener('scroll',()=>{updateReading();resultPosition()},{passive:true});
 window.addEventListener('resize',resultPosition);
@@ -52,6 +52,6 @@ function setMode(mode){
 }
 document.querySelectorAll('.entry-choices a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setMode(a.hash==='#learn'?'learn':'simulation')}));
 modeNav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
-document.querySelectorAll('[data-next="simulation"]').forEach(b=>b.addEventListener('click',()=>setMode('simulation')));
+
 setMode(location.hash==='#simulation'?'simulation':location.hash==='#learn'?'learn':'home');
 if(/^#chapter-/.test(location.hash)){setMode('learn');advance(location.hash.slice(1))}

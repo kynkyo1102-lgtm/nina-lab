@@ -313,3 +313,33 @@ h1,h2,.chapter>summary{text-wrap:balance}
 .mobile-first .speech{background:white;border:1px solid var(--guide-border)}
 .mobile-first .next-story button{background:var(--guide-primary)}
 .mobile-first .split div+div{background:#e4f0fb;color:var(--guide-text)}
+
+/* Editorial rhythm: guide blue, whitespace and simple line illustrations. */
+.mobile-first .chapter>section,.mobile-first #learn{font-size:16px;line-height:1.9}
+.mobile-first .chapter>section>p,.mobile-first #learn>p{margin:24px 0}
+.mobile-first .chapter>section>p.note,.mobile-first #learn>p.note{font-size:12px;line-height:1.8;margin:16px 0 28px}
+.mobile-first .chapter>section>h3{color:#004aad;font-size:20px;margin:38px 0 16px}
+.mobile-first .chapter>section>.pair,.mobile-first .chapter>section>.money-map,.mobile-first .chapter>section>.split{margin:28px 0}
+.mobile-first .chapter>section>.explain{margin:28px 0;padding:22px 17px}
+.mobile-first .chapter>section>.explain>b{display:block;color:#004aad;font-size:18px;line-height:1.55;margin-bottom:12px}
+.mobile-first .chapter>section>.explain>p{margin:14px 0}
+.mobile-first .visual-key{font-size:20px;line-height:1.7;font-weight:500;letter-spacing:.01em}
+.mobile-first .visual-key strong{color:#004aad;font-size:1.15em;font-weight:800}
+.mobile-first .visual-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:30px 0 12px;text-align:center}
+.mobile-first .visual-trio>div{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:13px;line-height:1.5}
+.mobile-first .visual-trio svg,.mobile-first .visual-document svg{width:48px;height:48px;color:#004aad}
+.mobile-first .visual-down{text-align:center;color:#004aad;font-size:28px;margin:12px 0}
+.mobile-first .visual-focus{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:30px 12px;margin:28px 0;background:#f2f7fb;border-radius:14px}
+.mobile-first .visual-focus strong{font-size:clamp(25px,7vw,34px);line-height:1.45;color:#004aad}
+.mobile-first .visual-focus small{font-size:13px}
+.mobile-first .visual-focus span{font-size:14px}
+.mobile-first .visual-document{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 22px}
+.mobile-first .visual-document strong{font-size:24px}
+.mobile-first .next-story{margin-top:40px}
+.mobile-first .question{margin:32px 0}
+.mobile-first .formula{font-size:17px;padding:16px 8px;margin:18px 0}
+.mobile-first .formula strong{font-size:1.2em}
+.mobile-first .pos{color:#004aad}
+.mobile-first .chapter>section>details{margin:24px 0;padding:16px}
+.mobile-first .role-panel .actor{display:block}
+.mobile-first .role-heading{display:block}

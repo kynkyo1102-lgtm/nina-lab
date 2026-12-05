@@ -382,3 +382,10 @@ h1,h2,.chapter>summary{text-wrap:balance}
 .mobile-first .flow .arrow{margin:4px 0;line-height:1.2}
 .mobile-first .flow .actor,.mobile-first .flow .step{text-align:center}
 .mobile-first .chapter>section>.pair{margin:20px 0}
+
+.mobile-first .learning-extra{margin:12px 0;padding:0;border:1px solid var(--guide-border);border-radius:12px;background:white;overflow:hidden}
+.mobile-first .learning-extra>summary{padding:16px 12px;color:var(--guide-primary);font-size:15px;font-weight:700;line-height:1.6;cursor:pointer}
+.mobile-first .learning-extra>div{padding:8px 14px 18px;font-size:16px;line-height:1.8}
+.mobile-first .learning-extra .visual-key{margin:14px 0}
+.mobile-first .learning-extra .pair{margin:16px 0}
+.mobile-first .learning-extra .explain{margin:16px 0}

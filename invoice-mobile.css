@@ -389,3 +389,12 @@ h1,h2,.chapter>summary{text-wrap:balance}
 .mobile-first .learning-extra .visual-key{margin:14px 0}
 .mobile-first .learning-extra .pair{margin:16px 0}
 .mobile-first .learning-extra .explain{margin:16px 0}
+
+.mobile-first #learn>h2{display:flex;align-items:baseline;gap:8px;text-wrap:wrap}
+.mobile-first #learn>h2>span:last-child,.mobile-first .chapter>summary>span:nth-child(2){min-width:0;overflow-wrap:anywhere;text-wrap:pretty}
+.mobile-first .visual-focus>span{text-align:left;max-width:100%}
+.mobile-first .simulation-warning,.mobile-first .timing-note{background:var(--guide-surface);border-left:4px solid var(--guide-primary);padding:16px;margin:20px 0;border-radius:8px;text-align:left}
+.mobile-first .simulation-warning>b{color:var(--guide-primary);font-size:18px}
+.mobile-first .remaining-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--guide-border)}
+.mobile-first .remaining-pair>div{background:var(--guide-surface);padding:10px 5px;border-radius:8px;text-align:center;display:grid;gap:5px}
+.mobile-first .remaining-pair strong{font-size:clamp(15px,4.5vw,21px);color:var(--guide-primary);overflow-wrap:anywhere}

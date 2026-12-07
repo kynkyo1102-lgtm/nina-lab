@@ -1,0 +1,98 @@
+/* Shared design foundations for the registration guide family.
+   Load after guide-shared-chrome.css and before each page's own stylesheet.
+   Tokens and opt-in components only: no global header/footer or page layout rules.
+   Keep existing guide appearance unchanged during migration. */
+.registration-guide,
+.guide-design-context{
+ --guide-primary:#004AAD;
+ --guide-primary-hover:#003b8a;
+ --guide-text:#273544;
+ --guide-muted:#556777;
+ --guide-surface:#f2f7fb;
+ --guide-border:#d9e5ed;
+ --guide-mascot-border:#d5e2a2;
+ --guide-focus:#80b9ff;
+ --guide-radius-control:13px;
+ --guide-radius-info:14px;
+}
+.registration-guide .guide-ui-link{
+ color:var(--guide-primary);
+ font-weight:700;
+ text-underline-offset:3px;
+}
+.registration-guide .guide-ui-action{
+ display:block;
+ padding:16px;
+ border:0;
+ border-radius:12px;
+ background:var(--guide-primary);
+ color:#fff;
+ text-align:center;
+ text-decoration:none;
+ font-weight:700;
+}
+.registration-guide .guide-ui-action:hover{background:var(--guide-primary-hover)}
+/* Shared choice-button fundamentals; page-specific dimensions remain local. */
+.registration-guide .guide-common-choice{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:#fff;color:var(--guide-text);text-align:left;font-weight:600}
+.registration-guide .guide-common-choice::after{content:"›";color:var(--guide-primary);font-size:23px}
+.registration-guide .guide-ui-option{
+ background:#fff;
+ border:1px solid var(--guide-border);
+ border-radius:var(--guide-radius-control);
+}
+.registration-guide .guide-ui-option:hover,
+.registration-guide .guide-ui-option:focus-visible{
+ background:var(--guide-surface);
+ border-color:var(--guide-primary);
+}
+.registration-guide .guide-ui-info{
+ background:var(--guide-surface);
+ border:0;
+ border-radius:var(--guide-radius-info);
+}
+
+/* Shared layout and conversational UI for mascot-led registration guides.
+   Opt-in classes; legacy approved guide selectors retain precedence. */
+.registration-guide{
+ --guide-page-width:860px;
+ --guide-page-padding-x:22px;
+ --guide-page-padding-top:52px;
+ --guide-page-padding-bottom:110px;
+ --guide-title-size:30px;
+ --guide-title-gap:26px;
+ --guide-space-sm:16px;
+ --guide-space-md:26px;
+ --guide-space-lg:38px;
+ --guide-bubble-padding:27px 29px;
+ --guide-choice-min-height:72px;
+}
+.registration-guide .guide-common-page{width:100%;max-width:var(--guide-page-width);margin:0 auto;padding:var(--guide-page-padding-top) var(--guide-page-padding-x) var(--guide-page-padding-bottom)}
+.registration-guide .guide-common-title{margin:0 0 var(--guide-title-gap);font-size:var(--guide-title-size);line-height:1.5;font-weight:800;letter-spacing:-.045em;color:#0055A4}
+.registration-guide .guide-common-mascot-row{display:flex;align-items:center;gap:17px}
+.registration-guide .guide-common-mascot{width:100px;flex:0 0 100px;text-align:center}
+.registration-guide .guide-common-mascot img{max-width:100%;height:auto}
+.registration-guide .guide-common-mascot small{display:block;margin-top:3px;color:var(--guide-muted);font-size:11px;line-height:1.4}
+.registration-guide .guide-common-speech{position:relative;flex:1;min-width:0;padding:var(--guide-bubble-padding);border:2px solid var(--guide-mascot-border);border-radius:18px;background:#fff;color:var(--guide-text);font-size:18px;font-weight:500;line-height:1.9;white-space:pre-line}
+.registration-guide .guide-common-speech:before{content:"";position:absolute;left:-9px;bottom:30px;width:16px;height:16px;background:#fff;border-left:2px solid var(--guide-mascot-border);border-bottom:2px solid var(--guide-mascot-border);border-radius:0 0 0 3px;transform:rotate(45deg)}
+.registration-guide .guide-common-primary{display:block;width:100%;min-height:var(--guide-choice-min-height);padding:18px 22px;border:0;border-radius:12px;background:var(--guide-primary);color:#fff;text-align:center;text-decoration:none;font-size:17px;font-weight:700}
+.registration-guide .guide-common-primary:hover{background:var(--guide-primary-hover)}
+.registration-guide .guide-common-progress{margin-bottom:var(--guide-space-lg)}
+.registration-guide .guide-common-progress-label{color:var(--guide-primary);font-size:14px;font-weight:700}
+.registration-guide .guide-common-footer{margin-top:42px;padding-top:20px;border-top:1px solid var(--guide-border)}
+@media(max-width:600px){
+ .registration-guide{--guide-page-padding-x:17px;--guide-page-padding-top:30px;--guide-page-padding-bottom:95px;--guide-title-size:26px;--guide-title-gap:18px;--guide-bubble-padding:21px 19px;--guide-choice-min-height:68px}
+ .registration-guide .guide-common-mascot-row{gap:11px}
+ .registration-guide .guide-common-mascot{width:72px;flex-basis:72px}
+ .registration-guide .guide-common-speech{font-size:16px}
+ .registration-guide .guide-common-primary{font-size:16px;padding:17px 15px}
+}
+
+/* Desktop-only compact guide reading layout */
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+.registration-guide{--guide-page-padding-top:28px;--guide-page-padding-bottom:72px;--guide-title-size:28px;--guide-title-gap:18px;--guide-space-sm:12px;--guide-space-md:18px;--guide-space-lg:26px;--guide-bubble-padding:18px 22px;--guide-choice-min-height:52px}
+.registration-guide .guide-common-page .guide-common-mascot{width:80px;flex-basis:80px}
+.registration-guide .guide-common-page .guide-common-speech{font-size:16px;line-height:1.8}
+.registration-guide .guide-common-page .guide-common-primary{padding:12px 18px;font-size:16px}
+.registration-guide .guide-common-page .guide-ui-action{padding:12px 16px}
+.registration-guide .guide-common-page .guide-common-footer{margin-top:28px}
+}

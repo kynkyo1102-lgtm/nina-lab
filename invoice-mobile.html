@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ボーナスを受け取っているあなたへ</title>
 <link rel="stylesheet" href="invoice-mobile.css?v=11">
-<link rel="stylesheet" href="review-mode.css?v=1">
+
 </head>
 <body class="mobile-first">
 <main><div id="landing">
@@ -270,6 +270,7 @@
 <div class="result" id="result">
 <h3>この条件での試算結果</h3>
 <small>年間の減額・納税額と差引残額の比較</small>
+<p class="note">差引残額＝年間ボーナス（税込）から、未登録の場合は会社による減額、登録の場合は消費税の納税額を差し引いた目安です。</p>
 <p class="note" id="result-note">
 </p>
 <div class="legend">
@@ -313,6 +314,11 @@
 </main>
 <script src="invoice-mobile.js?v=11" defer>
 </script>
-<script src="review-mode.js?v=1" defer></script>
+<script>
+if(new URLSearchParams(location.search).has('review')){
+ const css=document.createElement('link');css.rel='stylesheet';css.href='review-mode.css?v=1';document.head.append(css);
+ window.addEventListener('DOMContentLoaded',()=>{const script=document.createElement('script');script.src='review-mode.js?v=1';document.body.append(script)},{once:true});
+}
+</script>
 </body>
 </html>

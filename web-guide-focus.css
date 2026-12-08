@@ -3,18 +3,12 @@
 .focus-guide .stage{position:relative;background:var(--guide-tint);border-radius:12px;padding:8px 0 12px;z-index:2}
 .focus-guide .phone{position:relative;width:min(90%,340px);height:clamp(290px,calc(100dvh - 220px),570px);margin:auto;border:6px solid #222;border-radius:24px;overflow:hidden;background:white;box-shadow:0 8px 22px #0002;box-sizing:border-box}
 
-
-
-
-
 .focus-guide .current{padding:0;min-height:0}
 .focus-guide .current b{font-size:18px;color:var(--guide-ink)}
 .focus-guide .current p{margin:3px 0}
 .focus-guide .focus-controls{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
 .focus-guide .focus-controls button{font:inherit;font-weight:800;background:white;border:1px solid #ccc;border-radius:8px;padding:8px 12px;color:#222}
 .focus-guide .hint{font-size:12px;color:#666;text-align:center;margin:6px 0}
-
-
 
 @media(prefers-reduced-motion:reduce){.focus-guide *{animation:none!important;transition:none!important}}
 .focus-guide .guide-bubble{position:absolute;z-index:5;left:0;right:0;width:min(100%,320px);margin:auto;background:white;border:1px solid #d8dade;border-radius:12px;padding:10px 12px;box-shadow:0 5px 20px #0003;top:var(--bubble-top,0px)}

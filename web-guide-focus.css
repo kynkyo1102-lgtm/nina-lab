@@ -22,3 +22,5 @@
 .focus-guide .guide-bubble.above:before{top:auto;bottom:-7px;transform:translateX(-50%) rotate(225deg)}
 .focus-guide .focus-controls button:disabled{opacity:.4}
 .focus-guide .focus-controls button:last-child:not(:disabled){background:#20583f;color:white;border-color:#20583f}
+
+.focus-guide .guide-open-page{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(100%,340px);margin:12px auto 8px;padding:13px 16px;border-radius:10px;background:#315b43;color:#fff;text-decoration:none;font-weight:700;font-size:15px;min-height:44px}.focus-guide .guide-open-page:focus-visible{outline:3px solid #b9d63c;outline-offset:3px}

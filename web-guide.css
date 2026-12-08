@@ -1,7 +1,7 @@
 :root{--guide-accent:#D4A72C;--guide-tint:#FAF5E5;--guide-ink:#29251C}
 *{box-sizing:border-box}
 body{margin:0;background:#f5f5f5;color:#222;font:15px/1.7 system-ui,sans-serif}
-main{max-width:480px;margin:auto;background:white;min-height:100dvh;padding:20px;width:100%;padding-inline:16px}
+main{max-width:480px;margin:auto;background:white;min-height:100dvh;padding:0 16px 20px;width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(44px,12vw,65px);line-height:1;letter-spacing:-.07em;font-weight:950}

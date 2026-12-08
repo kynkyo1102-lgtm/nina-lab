@@ -1,0 +1,168 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="demo-css-app-shell.css"><link rel="stylesheet" href="demo-css-robot-split.css"><link rel="stylesheet" href="demo-css-calc-navigation.css"><link rel="stylesheet" href="web-guide-split-screen.css"></head><body class="app-page calc-split-page">
+
+  <header class="app-header">
+    <div class="app-brand"><a class="app-brand-name" href="#">Place de Nina</a><span class="app-brand-shop">南熊本店</span></div>
+    <button class="app-menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="app-site-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <nav id="app-site-menu" class="app-menu" aria-label="サイトメニュー" hidden>
+      <a class="app-menu-primary" href="#">ホーム</a>
+      <div class="app-menu-group"><span class="app-menu-group-title">注文ツール</span><a class="app-menu-sub" href="#">テキスト注文</a><a class="app-menu-sub" href="#">画像注文書</a></div>
+      <a class="app-menu-primary" href="#">計算サポートツール</a>
+      <a class="app-menu-primary" href="#">メンバーズガイド</a>
+      <div class="app-menu-secondary"><a href="#">店舗案内</a><a href="#">お支払いについて</a><a href="#">よくある質問</a></div>
+    </nav>
+  </header>
+  <main class="app-main">
+    
+    <a href="#" class="app-back calc-back-top">‹ 計算メニューに戻る</a>
+
+    <h1 class="app-page-title split-page-title">ポイント振り分けメーカー</h1><p class="split-lead">購入する商品を、左右のポイントに振り分けます。</p><div class="split-robot-guide"><img src="demo-retro-guide-robot.svg" alt="" width="95" height="108" style="width:95px;height:108px;max-width:95px;object-fit:contain;flex:none"><div class="split-robot-speech"><strong id="splitRobotTitle">どう振り分けたいですか？</strong><span id="splitRobotText">気になる方法は「ロボットに聞く」を押してね！</span><button type="button" id="splitRobotChangeMode" class="split-robot-change-mode" hidden>‹ 振り分け方法を選び直す</button></div></div>
+    <div class="card-box"><div class="split-input-view">
+<section class="difficulty-select" id="difficultySelect">
+        <h2>振り分け方法を選ぶ</h2>
+        <p class="split-mode-intro">説明を聞きたい方法の「ロボットに聞く」を押してね。</p><div class="difficulty-options">
+          <div class="split-mode-card"><button type="button" class="difficulty-option" data-mode="auto"><span class="difficulty-number">01 / EASY</span><strong>左右を均等にしたい</strong><span class="split-mode-select">この方法で進む ›</span></button><button type="button" class="split-mode-ask" aria-label="左右を均等にしたいの説明をロボットに聞く">🤖 ロボットに聞く</button></div>
+          <div class="split-mode-card"><button type="button" class="difficulty-option" data-mode="target"><span class="difficulty-number">02 / TARGET</span><strong>左右の目標ポイントに合わせたい</strong><span class="split-mode-select">この方法で進む ›</span></button><button type="button" class="split-mode-ask" aria-label="左右の目標ポイントに合わせたいの説明をロボットに聞く">🤖 ロボットに聞く</button></div>
+          <div class="split-mode-card"><button type="button" class="difficulty-option" data-mode="current"><span class="difficulty-number">03 / BALANCE</span><strong>今あるポイントも含めて均等にしたい</strong><span class="split-mode-select">この方法で進む ›</span></button><button type="button" class="split-mode-ask" aria-label="今あるポイントも含めて均等にしたいの説明をロボットに聞く">🤖 ロボットに聞く</button></div>
+        </div>
+      </section>
+      <div id="splitWorkspace" hidden>
+        
+      <div class="split-workspace-heading"><button type="button" class="btn-reset workspace-reset">↺ リセット</button></div>
+      <section class="split-month-step"><h2><span class="split-step">STEP 1</span> 対象月度を選ぶ</h2>
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label class="label-accent" style="font-size:0.8rem;">月度</label>
+        <select id="monthSelect" class="calc-select"></select>
+      </div>
+
+      </section>
+      <section class="split-points-step" id="splitPointsStep"><h2><span class="split-step">STEP 2</span> ポイントを入力する</h2>
+      <!-- ① かんたん均等の説明パネル -->
+      <div id="panel-auto" class="mode-panel active">
+        <p class="usage-guide" style="margin:0; font-size:0.78rem;">今回購入する商品を左右均等（1:1）になるよう最適に振り分けます。</p>
+      </div>
+
+      <!-- ② 目標PTカスタムの入力パネル -->
+      <div id="panel-target" class="mode-panel">
+        <p class="usage-guide" style="margin-top:0; margin-bottom:6px; font-size:0.78rem;">指定の目標ポイントに近づくよう振り分けます。</p>
+        <div style="display: flex; gap: 8px;">
+          <div style="flex: 1;">
+            <label style="font-size:0.75rem; color:var(--text-sub); display:block; margin-bottom:2px;">左 (L) 目標PT</label>
+            <input type="number" id="targetLeftPt" class="input-pt" placeholder="例: 10000" min="0">
+          </div>
+          <div style="flex: 1;">
+            <label style="font-size:0.75rem; color:var(--text-sub); display:block; margin-bottom:2px;">右 (R) 目標PT</label>
+            <input type="number" id="targetRightPt" class="input-pt" placeholder="例: 5000" min="0">
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 保有PT合算の入力パネル -->
+      <div id="panel-current" class="mode-panel">
+        <p class="usage-guide" style="margin-top:0; margin-bottom:6px; font-size:0.78rem;">保有PTも含めて左右差が一番少なくなるよう配置します。</p>
+        <div style="display: flex; gap: 8px;">
+          <div style="flex: 1;">
+            <label style="font-size:0.75rem; color:var(--text-sub); display:block; margin-bottom:2px;">現在の左 (L) PT</label>
+            <input type="number" id="currentLeftPt" class="input-pt" value="0" min="0">
+          </div>
+          <div style="flex: 1;">
+            <label style="font-size:0.75rem; color:var(--text-sub); display:block; margin-bottom:2px;">現在の右 (R) PT</label>
+            <input type="number" id="currentRightPt" class="input-pt" value="0" min="0">
+          </div>
+        </div>
+      </div>
+
+      </section>
+      <section class="split-product-editor">
+        <h2><span class="split-step" id="splitProductStepLabel">STEP 3</span> 購入商品を追加する</h2>
+        <div class="split-product-controls">
+          <label>商品<select id="splitProductSelect" class="calc-select"><option value="">商品を選択してください</option></select></label>
+          <label>個数<select id="splitProductQuantity" class="calc-select"></select></label>
+          <button type="button" class="split-add-button">＋ 追加</button>
+        </div>
+        <div id="productQtyList" class="selected-product-list" aria-live="polite"><p class="split-empty">商品はまだ追加されていません。</p></div>
+      </section>
+
+      <button class="btn-copy split-calc-button"><img src="demo-retro-guide-robot.svg" alt=""> <span>ロボットに振り分けてもらう</span><span aria-hidden="true">›</span></button>
+
+      </div><!-- split-input-view -->
+      <div id="splitResult" class="result-container" style="display:none;"><div class="split-result-topbar"><div class="split-result-shared-header"></div></div><div class="split-result-content"><div class="split-result-robot"><img src="demo-retro-guide-robot.svg" alt="" width="80" height="88" style="width:80px;height:88px;max-width:80px;object-fit:contain"><div><small>CALCULATION COMPLETE</small><strong>振り分けできました！</strong><p>左右の組み合わせを確認してね。</p></div></div><button type="button" class="split-return-button">← 条件を変更する</button>
+        <section class="balance-stage" aria-label="振り分け結果のビジュアル" hidden>
+          <div class="balance-stage-title"><span id="resultVisualTitle" class="pixel-en">BALANCE RESULT</span><span id="balanceStatus" class="pixel-en">BEST BALANCE!</span></div>
+          <div id="scaleVisual" class="scale-visual" hidden>
+            <div class="balance-score">
+              <p class="balance-score-label">均等率 <span>EVENNESS SCORE</span></p>
+              <div class="balance-score-value"><strong id="balanceEvenness">100.0</strong><span>%</span></div>
+              <div class="balance-score-track" role="progressbar" aria-label="左右のポイント均等率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="balanceEvennessTrack"><span id="balanceEvennessFill"></span></div>
+              <p class="balance-score-note" id="balanceEvennessNote">左右のPT差が小さいほど100%に近づきます。</p>
+              <div class="balance-score-breakdown"><span>LEFT <strong id="scalePtLeft">0 PT</strong></span><span>RIGHT <strong id="scalePtRight">0 PT</strong></span></div>
+              <p class="balance-score-difference">左右のPT差 <strong id="balancePtDifference">0 PT</strong></p>
+            </div>
+          </div>
+          <div id="targetVisual" class="target-visual" hidden>
+            <div class="target-meter"><div class="meter-heading"><strong class="pixel-en">LEFT</strong><span id="targetLeftRate"></span></div><div class="meter-track"><div id="targetLeftFill" class="meter-fill left"></div></div><p id="targetLeftNote"></p></div>
+            <div class="target-meter"><div class="meter-heading"><strong class="pixel-en">RIGHT</strong><span id="targetRightRate"></span></div><div class="meter-track"><div id="targetRightFill" class="meter-fill right"></div></div><p id="targetRightNote"></p></div>
+            <p class="scale-caption" id="targetModeHint"></p>
+          </div>
+          <div id="currentVisual" class="current-visual" hidden>
+            <div class="target-meter"><div class="meter-heading"><strong class="pixel-en">LEFT</strong><span id="currentLeftLabel"></span></div><div class="meter-track"><div id="currentLeftOwned" class="meter-owned"></div><div id="currentLeftBought" class="meter-bought"></div></div></div>
+            <div class="target-meter"><div class="meter-heading"><strong class="pixel-en">RIGHT</strong><span id="currentRightLabel"></span></div><div class="meter-track"><div id="currentRightOwned" class="meter-owned"></div><div id="currentRightBought" class="meter-bought"></div></div></div>
+            <div class="meter-legend"><span>■ 保有PT</span><span>■ 今回の購入PT</span></div>
+            <p class="current-difference">購入後の左右差 <strong id="currentDifference"></strong></p>
+          </div>
+        </section><div class="split-container">
+          <div class="split-col">
+            <h3 style="margin:0 0 6px 0; color:#a0eaf0; font-size:0.82rem; border-bottom:2px solid #426b7b; padding-bottom:3px; text-align:center;">左 (L)</h3>
+            <div id="leftList"></div>
+            
+            <div class="total-box" aria-label="左の振り分け集計">
+              <div class="split-total-row" id="leftCurrentPtRow" style="display:none;"><span>保有PT</span><span class="split-total-value"><strong id="leftCurrentPtVal">0</strong><span>PT</span></span></div>
+              <div class="split-total-row"><span id="leftPurchaseLabel">追加分PT</span><span class="split-total-value"><strong class="total-pt-val" id="leftTotalPt">0</strong><span>PT</span></span></div>
+              <span id="leftPlusSign" hidden></span>
+              <div class="split-total-row split-total-highlight" id="leftFinalPtRow" style="display:none;"><span>合計ポイント</span><span class="split-total-value"><strong id="leftFinalPtVal">0</strong><span>PT</span></span></div>
+              <div class="split-total-row split-total-money"><span>合計金額</span><span class="split-total-value"><strong class="total-cost-val" id="leftTotalCost">0</strong><span>円</span></span></div>
+              <p id="leftTargetDiffRow" class="split-target-diff" style="display:none;">目標差: <span id="leftTargetDiffVal">0</span></p>
+
+              <div id="leftSuggestBox" class="suggest-box" style="display:none;">
+                ✦ <strong>追加購入の候補</strong><br>
+                <span id="leftSuggestItem"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-col">
+            <h3 style="margin:0 0 6px 0; color:#a0eaf0; font-size:0.82rem; border-bottom:2px solid #426b7b; padding-bottom:3px; text-align:center;">右 (R)</h3>
+            <div id="rightList"></div>
+            
+            <div class="total-box" aria-label="右の振り分け集計">
+              <div class="split-total-row" id="rightCurrentPtRow" style="display:none;"><span>保有PT</span><span class="split-total-value"><strong id="rightCurrentPtVal">0</strong><span>PT</span></span></div>
+              <div class="split-total-row"><span id="rightPurchaseLabel">追加分PT</span><span class="split-total-value"><strong class="total-pt-val" id="rightTotalPt">0</strong><span>PT</span></span></div>
+              <span id="rightPlusSign" hidden></span>
+              <div class="split-total-row split-total-highlight" id="rightFinalPtRow" style="display:none;"><span>合計ポイント</span><span class="split-total-value"><strong id="rightFinalPtVal">0</strong><span>PT</span></span></div>
+              <div class="split-total-row split-total-money"><span>合計金額</span><span class="split-total-value"><strong class="total-cost-val" id="rightTotalCost">0</strong><span>円</span></span></div>
+              <p id="rightTargetDiffRow" class="split-target-diff" style="display:none;">目標差: <span id="rightTargetDiffVal">0</span></p>
+
+              <div id="rightSuggestBox" class="suggest-box" style="display:none;">
+                ✦ <strong>追加購入の候補</strong><br>
+                <span id="rightSuggestItem"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-transfer-actions"><button type="button" class="btn-copy" id="splitTransferCopy">左右の注文用データをまとめてコピー</button></div><div class="split-grand-summary">
+          <div id="ptDiffRow">
+            <span id="diffLabel">今回PT差</span>: <strong id="ptDiff">0</strong> PT
+          </div>
+          <div>
+            総合計金額: <strong id="grandTotalCost">0</strong> 円
+          </div>
+        </div>
+      </div><!-- split-result-content -->
+      </div><!-- splitResult -->
+      </div><!-- splitWorkspace -->
+    </div>
+  </main>
+<footer class="site-unified-footer"><a href="#">プライバシーポリシー</a><span class="site-footer-copy">&copy; PLACE DE NINA MINAMIKUMAMOTO</span></footer>
+
+
+  <script src="web-guide-split-screen.js"></script></body></html>

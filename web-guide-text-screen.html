@@ -1,0 +1,134 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="demo-style.css"><link rel="stylesheet" href="demo-css-app-shell.css"><link rel="stylesheet" href="demo-css-single.css"><link rel="stylesheet" href="demo-css-order-cards-shared.css"><link rel="stylesheet" href="web-guide-text-demo.css"></head><body class="app-page line-order-page">
+
+  <header class="app-header">
+    <div class="app-brand"><span>Place de Nina</span><span class="app-brand-shop">南熊本店</span></div>
+    <button class="app-menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="app-site-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    
+  </header>
+  
+  <main class="app-main">
+    <h1 class="app-page-title">テキスト注文</h1>
+    <div class="line-page-intro"><span class="line-page-eyebrow">ORDER TOOL / TEXT</span><p>注文内容を入力すると、LINEノートに貼り付ける文章を自動作成します。</p></div>
+
+    <details class="line-restore-shortcut">
+      <summary>以前の注文を復元する <span aria-hidden="true" class="line-expand-icon"></span></summary>
+      <div class="line-restore-content">
+        <p>以前作成した注文テキストを貼り付けると、入力内容を復元できます。</p>
+        <textarea id="import_text_input" rows="5" placeholder="以前の注文テキストを貼り付け"></textarea>
+        <p class="line-restore-caution">※ポイントは現在の処理月度のデータで再計算されます。</p>
+        <button type="button" class="sub-btn">入力内容を復元する</button>
+      </div>
+    </details>
+
+    <!-- 1. 会員リポジトリ登録エリア（折り畳み式） -->
+    <div class="info-card card-accent line-member-area">
+      <details class="member-details">
+        <summary class="foldable-summary member-summary">
+          <span class="line-member-utility-label"><span class="line-member-utility-icon" aria-hidden="true">＋</span>よく使う会員番号を登録 <small>任意</small></span><span aria-hidden="true" class="line-expand-icon"></span>
+        </summary>
+        <div class="member-content-body">
+          <p class="line-member-help">会員番号と氏名を保存すると、注文時にリストから選べます。<br><small>※会員番号はポジション（00・01など）を除いて入力してください。登録内容はこのブラウザに保存されます。</small></p>
+
+          <div class="line-member-register-form">
+            <div class="form-group">
+              <label for="lineRegMemberCode">登録する会員番号</label>
+              <div class="line-member-code-row"><input type="text" id="lineRegMemberCode" placeholder="例：1234567" autocomplete="off"><span class="line-member-fixed-suffix">− 00</span></div>
+            </div>
+            <div class="form-group"><label for="lineRegMemberName">登録する氏名</label><input type="text" id="lineRegMemberName" placeholder="例：山田 太郎" autocomplete="off"></div>
+            <button type="button" class="line-save-member-button">この会員情報を保存する</button>
+            <div id="lineSavedMembers" class="line-saved-member-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- 01 <span class="line-section-caption">お届け先情報</span> -->
+    <div class="info-card">
+      <div class="section-title">1. お届け先情報</div>
+      <div class="line-returning-note"><strong>以前ご注文いただいた方へ</strong><span>お届け先は<strong>宛名だけ</strong>でOKです。変更やご希望がある場合のみ、ほかの項目も入力してください。</span></div>
+      <div class="form-group">
+        <label>お届け先氏名（宛名）</label>
+        <input type="text" id="ship_name" placeholder="例：山田太郎">
+      </div>
+      <div class="form-group fg-zip">
+        <label>郵便番号</label>
+        <input type="text" id="ship_zip" placeholder="1234567 (7桁)">
+      </div>
+      <div class="form-group">
+        <label>ご住所</label>
+        <input type="text" id="ship_address" placeholder="郵便番号を入れると自動入力されます">
+      </div>
+      <div class="form-group">
+        <label>電話番号</label>
+        <input type="text" id="ship_tel" placeholder="例：090-0000-0000">
+      </div>
+      <div class="form-group">
+        <label>備考</label>
+        <input type="text" id="ship_note" placeholder="例：18時以降指定、不在時宅配BOXなど">
+      </div>
+    </div>
+
+    <!-- 02 <span class="line-section-caption">決済方法</span> -->
+    <div class="info-card">
+      <div class="section-title">2. 決済方法</div>
+      <div class="form-group">
+        <label>決済方法の選択</label>
+        <select id="payment_method">
+          <option value="現金">現金</option>
+          <option value="ニナファームカード">ニナファームカード</option>
+          <option value="クレジットカード">クレジットカード</option>
+          <option value="PayPay">PayPay</option>
+        </select>
+      </div>
+      <div class="hidden-pw" id="pw_container" hidden>
+        <div class="form-group" id="group_pw_code">
+          <label>E-ServiceログインPW</label>
+          <input type="text" id="pw_code" placeholder="PWコードを入力してください">
+        </div>
+        <div class="form-group" id="group_nina_point">
+          <label>使用するポイントNiNA</label>
+          <input type="text" id="nina_point" placeholder="例：1000pt">
+        </div>
+      </div>
+      <div class="form-group mt-10">
+        <label>🧾 領収書の宛名（必要な場合のみ）</label>
+        <p class="line-field-help">宛名なしの場合は「なし」とお書きください。</p>
+        <input type="text" id="receipt_name" placeholder="例：株式会社〇〇、山田太郎">
+      </div>
+    </div>
+
+    <!-- 03 <span class="line-section-caption">処理月度の選択</span> -->
+    <div class="info-card">
+      <div class="section-title">3. 処理月度の選択</div>
+      <select id="target_month"><option>例：12月度</option>
+        <!-- JSで動的生成されます -->
+      </select>
+    </div>
+
+    <!-- 5. 会員番号ごとの注文 -->
+    <div class="info-card">
+      <div class="section-title">4. 会員番号ごとの注文</div>
+      <div id="positions_container"><div class="position-box"><div class="pos-header"><strong class="pos-title">ポジション #1</strong></div><div class="line-member-select-row"><div class="form-group line-member-picker"><label>会員の選択</label><select id="demo-member"><option>会員を選択してください</option><option>1234567</option></select></div><div class="form-group"><label>ポジション</label><select><option>00</option><option>01</option></select></div></div><div class="form-group"><label>会員名</label><input id="demo-name" placeholder="例：山田太郎"></div><div class="form-group"><label>購入商品</label><div class="item-row"><select id="demo-product" class="item-select"><option>商品を選択</option><option>OX-288</option></select><div class="item-qty-container"><select id="demo-qty" class="item-qty"><option>1</option><option>2</option></select> 個</div><button class="btn-danger">✕</button></div><button class="sub-btn mt-8">+ 商品を追加</button></div><div class="pos-subtotal" id="demo-subtotal">小計: 0点 0円 (0pt)</div></div></div>
+      <button class="sub-btn mt-8">+ 会員番号(ポジション)を追加</button>
+    </div>
+
+    <!-- 05 <span class="line-section-caption">生成された注文テキスト</span> -->
+    <div class="info-card">
+      <div class="section-title">5. 生成された注文テキスト</div>
+      <p class="sub-note">※万が一「LINE用に注文書をコピー」ボタンで失敗する場合は、以下の枠内を選択して直接手動コピーしてください。</p>
+      <textarea id="output_text" readonly placeholder="ここにLINE用のテキストがリアルタイムで生成されます"></textarea>
+    </div>
+
+    <!-- 戻るボタン -->
+    <span>
+      ‹ トップページへ戻る
+    </span>
+
+  </main>
+
+  <!-- 固定下部バー -->
+  <div class="footer-bar">
+    <div class="total-preview" id="total_summary_text">総合計 ¥0（0PT）</div>
+    <button class="btn-copy">LINE用に注文書をコピー</button>
+  </div>
+<script src="web-guide-text-screen.js"></script></body></html>

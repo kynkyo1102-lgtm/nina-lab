@@ -1,0 +1,133 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="demo-style.css"><link rel="stylesheet" href="demo-css-app-shell.css"><link rel="stylesheet" href="demo-css-home-base.css"><link rel="stylesheet" href="demo-css-home-layout.css"><link rel="stylesheet" href="demo-css-index-effects.css"><link rel="stylesheet" href="demo-css-members-guide-banner.css"><link rel="stylesheet" href="demo-css-home-news.css"><link rel="stylesheet" href="web-guide-home-screen.css"><link rel="stylesheet" href="web-guide-text-demo.css?v=common2"></head><body class="home-page">  <header class="home-header">
+    <div class="home-header-brand">
+      <a href="#" class="header-logo">Place de Nina</a>
+      <span class="home-header-shop">南熊本店</span>
+    </div>
+    <div class="home-header-actions"><a class="home-calendar-shortcut" href="#" aria-label="イベントスケジュール"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></a><button class="home-menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="home-site-menu">
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button></div>
+    <nav id="home-site-menu" class="home-site-menu" aria-label="サイトメニュー" hidden>
+      <a class="home-menu-primary" href="#">ホーム</a>
+      <div class="home-menu-group">
+        <span class="home-menu-group-title">注文ツール</span>
+        <a class="home-menu-sub" href="#">テキスト注文</a>
+        <a class="home-menu-sub" href="#">画像注文書</a>
+      </div>
+      <a class="home-menu-primary" href="#">計算サポートツール</a>
+      <a class="home-menu-primary" href="#">メンバーズガイド</a>
+      <div class="home-menu-secondary">
+        <a href="#">店舗案内</a>
+        <a href="#">お支払いについて</a>
+        <a href="#">よくある質問</a>
+      </div>
+    </nav>
+  </header>
+
+<aside class="salon-live" id="salon-live" aria-label="サロンの営業状況と熊本の天気" data-status="checking">
+  <div class="salon-sky" aria-hidden="true"><div class="salon-stars"></div><div class="salon-sun"></div><div class="salon-cloud one"></div><div class="salon-cloud two"></div><div class="salon-cloud three"></div><div class="salon-rain"></div><div class="salon-snow"></div></div>
+  <div class="salon-live-inner">
+    <div><p class="salon-scene-label">TODAY IN KUMAMOTO</p><div class="salon-live-status"><span class="salon-live-dot" aria-hidden="true"></span><span id="salon-live-status-text">営業状況（表示例）</span></div><div class="salon-live-sub" id="salon-live-status-sub">通常営業時間 11:00〜17:00</div><div class="salon-live-line-note">LINEのお問い合わせはいつでも受付中</div></div>
+    <div class="salon-live-weather" aria-label="熊本市の現在の天気" hidden><span class="salon-live-weather-icon" id="salon-live-weather-icon" aria-hidden="true">🌤️</span><div><div id="salon-live-weather-text">天気を取得中</div><div class="salon-live-weather-caption">熊本市の空模様</div></div></div>
+  </div>
+</aside>
+  <main>
+
+    <!-- メイン：注文ツールセクション -->
+    <div class="hero-order-section">
+      <h2 class="section-title">注文書を作成する</h2>
+      
+      <div class="home-order-grid">
+      <!-- メイン注文ツール 1 -->
+      <a href="#" class="menu-card featured-card">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8l-5-5H8z"></path><path d="M16 3v5h5"></path><path d="M7 12h10M7 16h8"></path></svg>
+        </div>
+        <div class="card-content">
+          <div class="card-title">テキスト注文</div>
+          <p class="card-desc">注文内容をコピーして、LINEノートにそのまま貼り付けられます。</p>
+        </div>
+      </a>
+
+      <!-- メイン注文ツール 2 -->
+      <a href="#" class="menu-card featured-card">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><rect x="7" y="11" width="10" height="7" rx="1"></rect><circle cx="10" cy="13.5" r=".7" fill="currentColor" stroke="none"></circle><path d="m8 17 3-3 2 2 2-2 2 3"></path></svg>
+        </div>
+        <div class="card-content">
+          <div class="card-title">画像注文書</div>
+          <p class="card-desc">注文書を画像またはPDFで保存できます。</p>
+        </div>
+      </a>
+
+      </div>
+      <a class="home-schedule-card" style="margin-top:12px;background:#fff" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2" fill="white"/><circle cx="18" cy="18" r="2" fill="white"/></svg><span style="flex:1"><strong>配送料のご案内</strong><small style="display:block;font-size:12px">30,000円（税込）以上で送料無料</small></span><span aria-hidden="true">›</span></a>
+    </div>
+
+    <!-- 通常のお知らせ：注文ツールの下に配置 -->
+    <section class="home-news-section" aria-label="重要なお知らせ">
+      <h2 class="home-section-heading">お知らせ</h2>
+      <div id="newsContainerArea"><div class="news-card-link"><span class="news-card-title">お知らせの表示例</span></div></div>
+    </section>
+
+
+    <!-- メンバーズガイド：公開 -->
+    <section class="home-schedule-section" aria-labelledby="home-schedule-title"><h2 class="home-section-heading" id="home-schedule-title">スケジュール</h2><a class="home-schedule-card" href="#"><div id="home-schedule-items">開催予定を見る</div><span aria-hidden="true">→</span></a></section>
+    <section class="members-guide-entry" aria-labelledby="home-members-guide-title">
+      <a class="members-guide-banner" href="#" aria-label="メンバーズガイドを見る">
+        <div class="members-guide-banner-copy">
+          <span class="mg-eyebrow">NINAPHARM JAPAN</span>
+          <strong id="home-members-guide-title" class="members-guide-banner-title">メンバーズガイド</strong>
+          <span class="members-guide-banner-description">ニナファームの知りたい情報をまとめてご案内！</span>
+          <div class="mg-topics" aria-label="ガイドで扱う内容">
+            <span class="mg-topic">登録の流れ</span>
+            <span class="mg-topic">商品情報</span>
+            <span class="mg-topic">各種お手続き</span>
+            <span class="mg-topic">ボーナスの仕組み</span>
+          </div>
+        </div>
+        <span class="mg-cta" aria-hidden="true"><span class="mg-cta-arrow">→</span></span>
+        <div class="mg-art" aria-hidden="true">
+          <span style="font-size:42px">🌱</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- SNS・店舗情報・サポート：用途別に整理 -->
+    <div class="sub-info-area">
+      <h2 class="sub-info-title">サロン情報・サポート</h2>
+      
+      <div class="home-social-links">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="sub-btn">
+          <svg class="icon-line" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.82 2 10.53c0 4.2 3.55 7.72 8.36 8.37.33.07.78.22.89.5.1.26.07.67.03.94l-.15.89c-.04.26-.2.1 1.01-.55 1.22-.66 6.58-3.87 6.58-9.62C22 5.82 17.52 2 12 2z"/></svg>
+          <span>公式LINE</span>
+        </a>
+        
+        <a href="#" target="_blank" rel="noopener noreferrer" class="sub-btn">
+          <svg class="icon-insta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          <span>Instagram</span>
+        </a>
+
+      </div>
+      <nav class="home-support-links" aria-label="サロンのご案内">
+        <a href="#" class="sub-btn">
+          <span>店舗案内</span><span class="home-link-arrow" aria-hidden="true">↗</span>
+        </a>
+        
+        <a href="#" class="sub-btn">
+          <span>お支払いについて</span><span class="home-link-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="#" class="sub-btn">
+          <span>よくある質問</span><span class="home-link-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+
+  </main>
+
+  <a href="#" class="home-floating-calc home-floating-custom" aria-label="計算サポートツールを開く" title="計算サポートツール">
+    <span style="display:block;background:#20583f;color:white;padding:10px;border-radius:20px">計算サポート</span>
+  </a>
+  <footer class="site-unified-footer"><a href="#">プライバシーポリシー</a><span class="site-footer-copy">&copy; PLACE DE NINA MINAMIKUMAMOTO</span></footer>
+
+<script src="web-guide-home-screen.js"></script></body></html>

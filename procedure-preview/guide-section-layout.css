@@ -1,0 +1,40 @@
+/* Shared section navigation and vertical rhythm for completed guide pages.
+   Load after page-specific styles; only marked sections are affected. */
+.registration-guide .guide-common-page>.guide-common-title:has(+ .guide-section-nav){margin-bottom:34px}
+.registration-guide .guide-common-page .guide-section-nav{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:13px;margin:0 0 68px;padding:0;border:0;background:transparent}
+.registration-guide .guide-common-page .guide-section-nav a{display:inline-flex;align-items:center;justify-content:flex-start;align-self:flex-start;flex:0 0 auto;width:auto;max-width:100%;padding:11px 16px;border:0;border-radius:999px;background:#e9e9f1;box-shadow:0 3px 0 #c8c8d0;color:#183b5d;font-size:14px;font-weight:650;line-height:1.5;text-decoration:none;box-sizing:border-box}
+.registration-guide .guide-common-page .guide-section-nav a::after{content:"↓";margin-left:11px;font-size:19px;font-weight:500;line-height:1}
+.registration-guide .guide-common-page .guide-section-nav a:hover,.registration-guide .guide-common-page .guide-section-nav a:focus-visible{background:#dfe7f0;text-decoration:none}
+.registration-guide .guide-common-page .guide-section{margin-bottom:100px;scroll-margin-top:95px}
+.registration-guide .guide-common-page .guide-section>h2{margin-bottom:32px;padding-bottom:18px;border-bottom:1px solid var(--guide-border);color:var(--guide-primary);font-size:21px;font-weight:800;line-height:1.5}
+.registration-guide .guide-common-page .guide-section>.cost-section-title,.registration-guide .guide-common-page .guide-section>.compare-section-title{margin-top:0}
+@media(max-width:600px){
+ .registration-guide .guide-common-page .guide-section{margin-bottom:88px;scroll-margin-top:80px}
+ .registration-guide .guide-common-page .guide-section>h2{margin-bottom:29px;padding-bottom:17px}
+}
+
+/* Page introduction precedes the contents links when present. */
+.registration-guide .guide-common-page>.guide-common-title:has(+ .page-intro),
+.registration-guide .guide-common-page>.guide-common-title:has(+ .stop-intro),
+.registration-guide .guide-common-page>.guide-common-title:has(+ .intro){margin-bottom:20px}
+.registration-guide .guide-common-page>.page-intro:has(+ .guide-section-nav),
+.registration-guide .guide-common-page>.stop-intro:has(+ .guide-section-nav),
+.registration-guide .guide-common-page>.intro:has(+ .guide-section-nav){margin:0 0 34px;color:var(--guide-muted,#52677a);line-height:1.9}
+
+/* Bonus eligibility: explicit check icon and consistent labels. */
+.registration-guide .guide-common-page .active-conditions-checklist{list-style:none!important;margin:22px 0 18px;padding:0;display:grid;gap:12px}
+.registration-guide .guide-common-page .active-conditions-checklist>li{display:flex;align-items:flex-start;gap:13px;list-style:none!important;margin:0;padding:15px 16px;border:1px solid var(--guide-border,#d4e3f2);border-radius:12px;background:#f7fafc;line-height:1.7}
+.registration-guide .guide-common-page .active-conditions-checklist>li::before,.registration-guide .guide-common-page .active-conditions-checklist>li::marker{content:none!important}
+.registration-guide .guide-common-page .active-condition-icon{display:flex;flex:none;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:#e0f1e8;color:#176846;font-size:17px;font-weight:800;line-height:1}
+.registration-guide .guide-common-page .active-conditions-checklist>li>div{flex:1;min-width:0}
+.registration-guide .guide-common-page .active-conditions-checklist strong{display:block;font-size:16px;color:var(--guide-primary)}
+.registration-guide .guide-common-page .active-conditions-checklist span:not(.active-condition-icon){display:block;margin-top:4px;color:var(--guide-muted,#52677a);font-size:14px}
+.registration-guide .guide-common-page .active-conditions-guide{margin:22px 0 12px}
+
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+.registration-guide .guide-common-page .guide-section-nav{gap:10px;margin-bottom:34px}
+.registration-guide .guide-common-page .guide-section-nav a{padding:8px 13px}
+.registration-guide .guide-common-page .guide-section{margin-bottom:52px}
+.registration-guide .guide-common-page .guide-section>h2{margin-bottom:20px;padding-bottom:12px}
+.registration-guide .guide-common-page .active-conditions-checklist>li{padding:11px 14px}
+}

@@ -69,3 +69,6 @@ renderDetail=function(i,j){
 })();
 
 openInitialCategory();
+
+function selectEServiceEntry(){if(new URLSearchParams(location.search).get("method")!=="web")return;const button=app.querySelector('[data-method="web"]')||[...app.querySelectorAll(".submit-option")].find(b=>/^E-Service/.test(b.textContent.trim()));if(!button)return;button.click();const choices=button.closest(".es-methods,.submit-options");if(choices)choices.hidden=true;}
+selectEServiceEntry();window.addEventListener("hashchange",selectEServiceEntry);

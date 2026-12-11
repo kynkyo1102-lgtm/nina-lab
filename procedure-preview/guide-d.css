@@ -1,0 +1,254 @@
+
+.procedure-area{max-width:900px;margin:auto}.intro{margin:0 0 25px;color:var(--guide-muted);font-size:.95rem}.category-icon{width:58px;height:58px;display:grid;place-items:center;flex-shrink:0;border-radius:14px;background:var(--guide-surface)}.category-icon svg{width:39px;height:39px;fill:none;stroke:var(--guide-primary);stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+
+.category-text{flex:1;min-width:0}.chevron{font-size:1.8rem;line-height:1;color:var(--guide-primary);flex-shrink:0;font-weight:400}.inner-title{font-size:clamp(1.35rem,3.5vw,1.75rem);color:var(--guide-primary);line-height:1.4;margin:0 0 12px}.procedure-link{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;padding:20px 4px;border:0;border-bottom:1px solid var(--guide-border);background:#fff;text-align:left;font:inherit;font-weight:750;color:var(--guide-text);cursor:pointer}.procedure-link:hover{color:var(--guide-primary);background:var(--guide-surface)}.procedure-link .chevron{font-size:1.5rem}.information{border-top:1px solid var(--guide-border);margin-top:23px;padding-top:20px}.information-label{font-size:.85rem;font-weight:800;color:var(--guide-muted);margin-bottom:7px}.document-name{font-size:1.08rem;font-weight:800;color:var(--guide-primary)}.eservice-link{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;margin:22px 0 13px;border-radius:9px;background:var(--guide-primary);color:#fff;text-decoration:none;font-weight:800}.eservice-link:hover{background:var(--guide-primary)}.notice{color:var(--guide-muted);font-size:.87rem;line-height:1.8}.procedure-section{background:#fff;padding:24px 26px;border:1px solid var(--guide-border);border-radius:13px}@media(max-width:700px){.category-icon{width:51px;height:51px}.category-icon svg{width:33px;height:33px}.procedure-section{padding:18px 15px}.procedure-link{padding:17px 2px}}
+.method-title{font-weight:850;color:var(--guide-primary);margin:22px 0 8px}.method-note{color:var(--guide-muted);font-size:.88rem;line-height:1.8}.method-choices{display:grid;gap:9px;margin:16px 0}.method-choice{display:flex;gap:9px;align-items:center;padding:13px;border:1px solid var(--guide-border);border-radius:9px;cursor:pointer}.method-choice:has(input:checked){background:var(--guide-surface);border-color:var(--guide-primary)}.mail-steps{list-style:none;counter-reset:step;display:grid;gap:18px;margin:18px 0}.mail-steps li{counter-increment:step;position:relative;padding-left:37px}.mail-steps li:before{content:counter(step);position:absolute;left:0;top:0;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:var(--guide-surface);color:var(--guide-primary);font-weight:850}.mail-steps strong{display:block;margin-bottom:4px}.secondary-action{display:inline-block;border:1px solid var(--guide-primary);background:white;color:var(--guide-primary);border-radius:9px;padding:11px 15px;font:inherit;font-weight:800;cursor:pointer}.postal-address{font-style:normal;white-space:pre-line;line-height:1.9;margin:12px 0}.detail-divider{border-top:1px solid var(--guide-border);margin-top:25px;padding-top:20px}.submit-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.submit-option{border:1px solid var(--guide-border);background:white;border-radius:11px;padding:17px 8px;font:inherit;font-weight:800;color:var(--guide-primary);cursor:pointer}.submit-option[aria-pressed="true"]{border:2px solid var(--guide-primary);background:var(--guide-surface);color:var(--guide-primary)}.submit-content{padding-top:6px}.fax-number{font-size:1.35rem;font-weight:900;color:var(--guide-primary);letter-spacing:.02em;margin:12px 0}.fax-number a{color:inherit;text-decoration:none}@media(max-width:400px){.submit-option{font-size:.82rem;padding:14px 5px}}.fax-number{font-size:1rem;letter-spacing:0}.eservice-link{font-size:.88rem;padding:10px 15px}.submit-option{font-size:.9rem;padding:13px 7px}.document-highlight{background:var(--guide-surface);border-left:4px solid var(--guide-primary);border-radius:8px;padding:14px;margin:12px 0}.document-highlight .document-name{font-size:1rem}.procedure-section .inner-title{font-size:clamp(1.55rem,4.8vw,2rem);line-height:1.45;font-weight:850;margin:0 0 22px}.procedure-section .method-title{font-size:1.04rem;line-height:1.5;font-weight:800}.secondary-action{font-size:.83rem;padding:7px 12px;border-radius:7px;text-decoration:none}.mail-steps{gap:15px}.mail-steps .method-note{line-height:1.6;margin:4px 0 7px}.method-choices{margin:11px 0}.submit-options{margin:12px 0}.submit-content{padding-top:2px}
+.mail-fallback{margin-top:13px;font-size:.83rem;color:var(--guide-primary)}.mail-fallback summary{cursor:pointer;font-weight:650}.fallback-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fallback-actions .secondary-action{font-size:.8rem;padding:7px 11px}
+
+/* Shared guide layout integration */
+.procedure-guide{font-family:"Noto Sans JP",sans-serif;color:var(--guide-text)}
+.procedure-page{max-width:860px;min-width:0}
+.procedure-area{max-width:none;width:100%;min-width:0}
+.procedure-section{border:1px solid var(--guide-border);border-radius:15px;box-shadow:0 3px 14px rgba(0,74,173,.045)}
+.procedure-guide button,.procedure-guide a{font-family:inherit}
+.procedure-guide button:focus-visible,.procedure-guide a:focus-visible{outline:3px solid var(--guide-focus);outline-offset:3px}.submit-option,.method-choice{transition:background .15s,border-color .15s}
+.procedure-link:hover{background:var(--guide-surface);color:var(--guide-primary)}
+.eservice-link{background:var(--guide-primary)}
+.eservice-link:hover{background:var(--guide-primary-hover)}
+.procedure-guide .inner-title{color:var(--guide-primary)}.procedure-guide .mail-steps,.procedure-guide .method-choices{min-width:0}.procedure-guide .procedure-link,.procedure-guide .submit-option{overflow-wrap:anywhere;min-width:0}
+@media(max-width:700px){.procedure-guide .procedure-page{padding-left:18px;padding-right:18px}.procedure-guide .procedure-section{padding:18px 15px}.procedure-guide }
+@media(max-width:420px){.procedure-guide .submit-options{grid-template-columns:minmax(0,1fr)}.procedure-guide .eservice-link{max-width:100%;overflow-wrap:anywhere}.procedure-guide .mail-steps li{min-width:0}}
+
+/* Viewport width fix: common.css previously supplied border-box globally. */
+.procedure-guide,.procedure-guide *,.procedure-guide *::before,.procedure-guide *::after{box-sizing:border-box}
+.procedure-guide{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+.procedure-guide .guide-common-page{width:100%;max-width:860px;min-width:0}
+.procedure-guide .procedure-area,.procedure-guide .procedure-section,.procedure-guide #app{width:100%;max-width:100%;min-width:0}.procedure-guide .submit-options{min-width:0}
+.procedure-guide .mail-steps{padding-left:0;list-style:none}
+.procedure-guide .mail-steps li,.procedure-guide .document-highlight,.procedure-guide .postal-address{max-width:100%;overflow-wrap:anywhere}
+
+/* Accordion navigation */
+.procedure-accordion{display:grid;gap:12px;min-width:0}
+.procedure-category{min-width:0;border:1px solid var(--guide-border);border-radius:13px;overflow:hidden;background:#fff}
+.procedure-category-trigger{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:0;background:#fff;color:var(--guide-primary);text-align:left;font:inherit;font-weight:800;cursor:pointer}
+.procedure-category-trigger:hover,.procedure-category-trigger[aria-expanded="true"]{background:var(--guide-surface)}
+.procedure-category-trigger .category-icon{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;border-radius:12px;background:var(--guide-surface)}
+.procedure-category-trigger .category-icon svg{width:31px;height:31px;fill:none;stroke:var(--guide-primary);stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.procedure-category-trigger .category-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.procedure-category-trigger .chevron{font-size:1.5rem;transition:transform .15s}
+.procedure-category-trigger[aria-expanded="true"] .chevron{transform:rotate(180deg)}
+.procedure-category-panel{padding:0 16px 8px;border-top:1px solid var(--guide-border)}
+.procedure-category-panel[hidden]{display:none}
+.procedure-category-panel .procedure-link{padding:15px 4px;min-height:52px}
+@media(max-width:600px){.procedure-accordion{gap:10px}.procedure-category-trigger{padding:12px;gap:12px}.procedure-category-trigger .category-icon{width:42px;height:42px;flex-basis:42px}.procedure-category-trigger .category-icon svg{width:28px;height:28px}.procedure-category-panel{padding:0 12px 6px}}
+
+/* Viewport alignment: restore the reset lost when legacy common.css was removed. */
+html{width:100%;margin:0;padding:0;overflow-x:clip}
+body.registration-guide.procedure-guide{display:block;width:100%;max-width:none;min-width:0;margin:0;padding:0;overflow-x:clip}
+body.procedure-guide .guide-common-page{width:100%;max-width:860px;margin-left:auto;margin-right:auto}
+body.procedure-guide .procedure-section,body.procedure-guide .procedure-accordion{max-width:100%}
+
+/* Softer guide-style accordion headings and clear open/close affordance. */
+.procedure-guide .procedure-category-trigger{color:var(--guide-primary);font-weight:650;font-size:1rem;letter-spacing:.005em}
+.procedure-guide .procedure-category-trigger .category-text{color:var(--guide-primary);font-weight:650}
+.procedure-guide .procedure-category-trigger .accordion-toggle{position:relative;display:block;flex:0 0 30px;width:30px;height:30px;border:1px solid var(--guide-border);border-radius:50%;background:#fff;color:var(--guide-primary)}
+.procedure-guide .procedure-category-trigger .accordion-toggle::before,.procedure-guide .procedure-category-trigger .accordion-toggle::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:2px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%)}
+.procedure-guide .procedure-category-trigger .accordion-toggle::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .15s}
+.procedure-guide .procedure-category-trigger[aria-expanded="true"] .accordion-toggle::after{opacity:0}
+.procedure-guide .procedure-category-trigger[aria-expanded="true"] .accordion-toggle{background:var(--guide-primary);border-color:var(--guide-primary);color:#fff}
+
+/* Procedure names inside expanded categories: avoid legacy black bold style. */
+.procedure-guide .procedure-category-panel .procedure-link{color:var(--guide-primary);font-weight:500;font-size:.97rem;line-height:1.6}
+.procedure-guide .procedure-category-panel .procedure-link .chevron{color:var(--guide-muted);font-weight:400;font-size:1.25rem}
+.procedure-guide .procedure-category-panel .procedure-link:hover,.procedure-guide .procedure-category-panel .procedure-link:focus-visible{color:var(--guide-primary);background:var(--guide-surface)}
+
+/* Single-page pilot: address and contact details procedure */
+.procedure-pilot-lead{color:var(--guide-muted);font-size:1rem;line-height:1.8;margin:0 0 24px}
+.procedure-step{min-width:0;margin:0 0 22px;padding:22px;border:1px solid var(--guide-border);border-radius:14px;background:#fff}
+.procedure-step-title{margin:0 0 16px;color:var(--guide-primary);font-size:1.1rem;line-height:1.5;font-weight:750}
+.procedure-step .method-note{line-height:1.8}
+.procedure-step .submit-options{margin:0}
+.procedure-step .submit-content{min-width:0}
+.procedure-step .method-title{margin-top:0}
+@media(max-width:600px){.procedure-step{padding:17px 15px;margin-bottom:16px}.procedure-step-title{font-size:1.02rem}}
+
+/* Pilot: sections separated by whitespace rather than nested cards. */
+.procedure-guide .procedure-step{margin:0 0 28px;padding:0 0 23px;border:0;border-bottom:1px solid var(--guide-border);border-radius:0;background:transparent;box-shadow:none}
+.procedure-guide .procedure-step:last-of-type{border-bottom:0}
+.procedure-guide .procedure-step-title{margin:0 0 14px;color:var(--guide-primary);font-size:1.13rem;font-weight:750}
+.procedure-guide .procedure-step .submit-options{margin:8px 0 0}
+.procedure-guide .procedure-step .submit-option{font-weight:650}
+.procedure-guide .procedure-step .submit-content{padding-top:0}
+@media(max-width:600px){.procedure-guide .procedure-step{padding:0 0 20px;margin-bottom:24px}}
+
+/* Remove redundant outer frame around the entire procedures experience. */
+body.procedure-guide .procedure-section{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+
+/* Method-first pilot: one choice and one visible action path. */
+.procedure-guide .procedure-action{margin-top:28px;padding-top:22px;border-top:1px solid var(--guide-border)}
+.procedure-guide .procedure-action>.procedure-step-title{margin:0 0 18px;color:var(--guide-primary);font-size:1.2rem}
+.procedure-guide .procedure-action .mail-steps{margin-top:10px}
+.procedure-guide .procedure-action .secondary-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border-radius:10px;background:var(--guide-primary);color:#fff;font-weight:700;text-decoration:none}
+.procedure-guide .procedure-action .secondary-action:hover{background:var(--guide-primary-hover);color:#fff}
+
+/* Spacious, scannable steps for the method-first pilot only. */
+.procedure-guide .procedure-action{margin-top:36px;padding-top:28px}
+.procedure-guide .procedure-action>.procedure-step-title{font-size:clamp(1.25rem,3.2vw,1.5rem);margin-bottom:24px;line-height:1.5}
+.procedure-guide .procedure-action .mail-steps{display:grid;gap:0;margin:12px 0 24px;padding:0;counter-reset:step}
+.procedure-guide .procedure-action .mail-steps>li{position:relative;min-width:0;padding:3px 0 30px 64px;margin:0;counter-increment:step}
+.procedure-guide .procedure-action .mail-steps>li:not(:last-child)::after{content:"";position:absolute;top:47px;bottom:7px;left:21px;width:2px;background:var(--guide-border)}
+.procedure-guide .procedure-action .mail-steps>li::before{content:counter(step);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--guide-primary);color:#fff;font-size:1.12rem;font-weight:800}
+.procedure-guide .procedure-action .mail-steps>li>strong{font-size:1.12rem;line-height:1.55;color:var(--guide-text);margin:4px 0 10px;font-weight:750}
+.procedure-guide .procedure-action .mail-steps .method-note{font-size:1rem;line-height:1.85;margin:8px 0 16px}
+.procedure-guide .procedure-action .secondary-action{font-size:1rem;min-height:50px;padding:13px 22px;line-height:1.5}
+.procedure-guide .procedure-action .mail-fallback{font-size:.93rem;line-height:1.7;margin-top:18px}
+.procedure-guide .procedure-action .fallback-actions{gap:10px}
+.procedure-guide .procedure-action .fax-number{font-size:1.25rem;line-height:1.6}
+.procedure-guide .procedure-action .document-highlight{padding:18px;margin:16px 0}
+.procedure-guide .procedure-action .method-title{font-size:1.12rem;line-height:1.6;margin:24px 0 12px}
+.procedure-guide .procedure-action .submit-content{font-size:1rem;line-height:1.8}
+@media(max-width:600px){.procedure-guide .procedure-action{margin-top:28px;padding-top:24px}.procedure-guide .procedure-action .mail-steps>li{padding-left:53px;padding-bottom:29px}.procedure-guide .procedure-action .mail-steps>li::before{width:38px;height:38px;font-size:1rem}.procedure-guide .procedure-action .mail-steps>li:not(:last-child)::after{left:18px;top:42px}.procedure-guide .procedure-action .mail-steps>li>strong{font-size:1.06rem}.procedure-guide .procedure-action .mail-steps .method-note{font-size:.97rem}.procedure-guide .procedure-action .secondary-action{width:100%;max-width:100%}}
+
+/* Return and refund guidance following the application steps */
+.procedure-guide .return-refund-guide{margin:34px 0 22px;padding:25px 23px;border:1px solid var(--guide-border);border-radius:15px;background:var(--guide-surface)}
+.procedure-guide .return-refund-title{margin:0 0 20px;font-size:1.18rem;line-height:1.55;color:var(--guide-primary);font-weight:800}
+.procedure-guide .return-refund-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.procedure-guide .return-refund-card{padding:18px;background:#fff;border:1px solid var(--guide-border);border-radius:11px;min-width:0}
+.procedure-guide .return-refund-card h4{margin:0 0 9px;font-size:1rem;color:var(--guide-primary);line-height:1.55}
+.procedure-guide .return-refund-card p{margin:0;font-size:.94rem;line-height:1.85;color:var(--guide-text);overflow-wrap:anywhere}
+
+@media(max-width:600px){.procedure-guide .return-refund-guide{padding:20px 15px;margin-top:27px}.procedure-guide .return-refund-cards{grid-template-columns:minmax(0,1fr)}.procedure-guide .return-refund-card{padding:16px}.procedure-guide .return-refund-title{font-size:1.1rem}}
+
+/* Subscription: E-Service first, attachment-based paper alternative */
+.procedure-guide .subscription-primary{padding:22px 24px;background:var(--guide-surface);border:1px solid var(--guide-border);border-radius:14px;margin:20px 0 28px}
+.procedure-guide .subscription-primary .procedure-step-title{margin:0 0 12px;color:var(--guide-primary);font-size:1.18rem}
+.procedure-guide .subscription-primary .eservice-link{margin:12px 0 0}
+.procedure-guide .subscription-alternative{padding-top:22px;border-top:1px solid var(--guide-border)}
+.procedure-guide .subscription-alternative>.procedure-step-title{color:var(--guide-primary);font-size:1.15rem}
+.procedure-guide .subscription-alternative .mail-steps{padding-left:0}
+@media(max-width:600px){.procedure-guide .subscription-primary{padding:18px 16px}.procedure-guide .subscription-primary .eservice-link{width:100%;justify-content:center}}
+
+/* Compact subscription alternatives and clear deadline summary */
+.procedure-guide details.subscription-alternative{border:1px solid var(--guide-border);border-radius:13px;background:#fff;padding:0;margin:0 0 30px;overflow:hidden}
+.procedure-guide .subscription-alternative-toggle{position:relative;cursor:pointer;padding:21px 50px 21px 22px;color:var(--guide-primary);font-size:1rem;font-weight:750;line-height:1.6;list-style:none}
+.procedure-guide .subscription-alternative-toggle::-webkit-details-marker{display:none}
+.procedure-guide .subscription-alternative-toggle::after{content:"＋";position:absolute;right:21px;top:50%;transform:translateY(-50%);font-size:1.35rem;font-weight:400}
+.procedure-guide .subscription-alternative[open] .subscription-alternative-toggle::after{content:"−"}
+.procedure-guide .subscription-alternative-content{border-top:1px solid var(--guide-border);padding:22px}
+.procedure-guide .subscription-alternative-content>.method-note{margin:0 0 17px;line-height:1.8}
+
+@media(max-width:600px){.procedure-guide .subscription-alternative-toggle{padding:18px 45px 18px 16px}.procedure-guide .subscription-alternative-content{padding:18px 15px}}
+
+/* Shared, compact procedure notices */
+.procedure-guide .procedure-notice{margin:14px 0 0;font-size:.85rem;line-height:1.8;color:var(--guide-muted);overflow-wrap:anywhere}
+.procedure-guide .procedure-notice.is-info{padding:0;border:0;background:transparent}
+.procedure-guide .procedure-notice.is-check{padding:3px 0 3px 12px;border:0;border-left:3px solid var(--guide-border);border-radius:0;background:transparent;color:var(--guide-text)}
+.procedure-guide .procedure-notice.is-warning{padding:9px 12px;border:0;border-left:3px solid #d8ac62;border-radius:5px;background:#fffaf1;color:#704d19}
+
+/* Compact deadline summary with section breathing room */
+.procedure-guide .subscription-deadline{margin:44px 0 42px;padding:30px 0 0;border-top:1px solid var(--guide-border)}
+.procedure-guide .subscription-deadline h3{font-size:1.12rem;line-height:1.6;margin:0 0 19px;color:var(--guide-primary)}
+.procedure-guide .subscription-deadline-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.procedure-guide .subscription-deadline-item{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px 22px;padding:17px 2px;border:0;border-bottom:1px solid var(--guide-border);border-radius:0;background:transparent}
+.procedure-guide .subscription-deadline-item span{font-size:.85rem}
+.procedure-guide .subscription-deadline-item strong{font-size:1rem;font-weight:650;color:var(--guide-primary)}
+.procedure-guide .subscription-deadline .procedure-notice{margin-top:20px;max-width:68ch}
+
+/* Detail-page rhythm: separate the action, supporting instructions and closing notes */
+.procedure-guide .procedure-action{margin-bottom:40px}
+.procedure-guide .procedure-action .submit-content{margin-top:22px}
+.procedure-guide .procedure-action .method-note{line-height:1.9}
+.procedure-guide .return-refund-guide{margin-top:52px;margin-bottom:46px}
+.procedure-guide .return-refund-title{margin-bottom:25px}
+.procedure-guide .return-refund-cards{gap:20px}
+.procedure-guide .return-refund-card{padding:23px}
+.procedure-guide .return-refund-card p{line-height:1.95}
+.procedure-guide .subscription-primary{margin-bottom:38px}
+.procedure-guide details.subscription-alternative{margin-bottom:0}
+.procedure-guide .subscription-alternative-content{padding:26px 24px 32px}
+.procedure-guide .subscription-alternative-content .submit-content{margin-top:22px}
+.procedure-guide .procedure-notice{margin-top:22px}
+.procedure-guide .procedure-area{padding-bottom:64px}
+@media(max-width:600px){
+ .procedure-guide .subscription-deadline{margin:36px 0 34px;padding-top:25px}
+ .procedure-guide .subscription-deadline-item{padding:15px 0}
+ .procedure-guide .subscription-alternative-content{padding:21px 17px 27px}
+ .procedure-guide .return-refund-guide{margin-top:40px;margin-bottom:36px}
+ .procedure-guide .return-refund-card{padding:19px}
+ .procedure-guide .procedure-area{padding-bottom:48px}
+}
+
+/* Shared concise condition layout: family shipping and identity documents */
+.procedure-guide .family-shipping-guide{margin:46px 0 42px;padding-top:28px;border-top:1px solid var(--guide-border)}
+.procedure-guide .family-shipping-guide .family-shipping-title{margin:0 0 21px;font-size:1.15rem;line-height:1.55;color:var(--guide-primary)}
+.procedure-guide .family-shipping-guide .family-shipping-conditions{display:grid;gap:0}
+.procedure-guide .family-shipping-guide .family-shipping-condition{display:grid;grid-template-columns:minmax(115px,28%) minmax(0,1fr);gap:14px 22px;padding:17px 2px;border-bottom:1px solid var(--guide-border);align-items:start}
+.procedure-guide .family-shipping-guide .family-shipping-condition strong{font-size:.94rem;line-height:1.75;color:var(--guide-primary);font-weight:650}
+.procedure-guide .family-shipping-guide .family-shipping-condition p{margin:0;font-size:.92rem;line-height:1.9;color:var(--guide-text)}
+.procedure-guide .family-shipping-guide>.procedure-notice{margin-top:20px}
+@media(max-width:600px){.procedure-guide .family-shipping-guide{margin-top:38px;padding-top:25px}.procedure-guide .family-shipping-guide .family-shipping-condition{grid-template-columns:minmax(0,1fr);gap:5px;padding:15px 0}}
+
+/* Identity document details: compact, consistent rhythm */
+.procedure-guide .family-shipping-guide .family-shipping-title:nth-of-type(2){font-size:.94rem;line-height:1.75;font-weight:650;margin:16px 0 6px}
+.procedure-guide .family-shipping-guide .family-shipping-title:nth-of-type(2)+.method-note{margin:0;font-size:.92rem;line-height:1.9}
+.procedure-guide .family-shipping-guide .family-shipping-title:nth-of-type(2)~.procedure-notice{margin-top:14px}
+.procedure-guide .family-shipping-guide+.procedure-notice{margin-top:0}
+.procedure-guide .family-shipping-guide{margin-bottom:16px}
+
+/* Subtle navigation for procedure detail pages */
+.inner-back{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;font:inherit;font-size:.82rem;font-weight:600;color:var(--guide-primary);cursor:pointer;opacity:.78;padding:6px 0;margin:2px 0 18px}
+.inner-back:hover,.inner-back:focus-visible{opacity:1;text-decoration:underline}
+.procedure-bottom-back{display:flex;justify-content:flex-end;margin-top:32px;padding-top:18px;border-top:1px solid rgba(100,120,105,.15)}
+.procedure-bottom-back .inner-back{margin:0}
+
+
+/* One shared breadcrumb, with a return action on detail pages */
+.guide-category-breadcrumb .procedure-crumb-link{border:0;background:transparent;padding:0;color:#496b89;font:inherit;cursor:pointer;text-decoration:none}
+.guide-category-breadcrumb .procedure-crumb-link:hover,.guide-category-breadcrumb .procedure-crumb-link:focus-visible{text-decoration:underline}
+
+/* Shared visual requirements across procedure pages */
+.procedure-guide .requirement-visual{margin:32px 0 20px;padding:23px 23px 25px;border:1px solid var(--guide-border);border-radius:16px;background:#fff;box-shadow:0 4px 16px rgba(0,74,173,.045)}
+.procedure-guide .requirement-visual .family-shipping-title{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:1.13rem}
+.procedure-guide .requirement-visual .family-shipping-title::before{content:"✓";display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:var(--guide-surface);color:var(--guide-primary);font-size:1rem}
+.procedure-guide .requirement-documents .family-shipping-title::before{content:"▤"}
+.procedure-guide .requirement-visual .family-shipping-conditions{gap:0}
+.procedure-guide .requirement-visual .family-shipping-condition{display:block;padding:16px 4px;border-bottom:1px solid var(--guide-border)}
+
+.procedure-guide .requirement-visual .family-shipping-condition strong{display:block;margin-bottom:5px;font-size:.98rem}
+.procedure-guide .requirement-visual .family-shipping-condition p{font-size:.9rem;line-height:1.8}
+.requirement-document-filter{margin-top:21px}
+.requirement-filter-title{font-size:.94rem;font-weight:750;color:var(--guide-primary);margin:0 0 12px}
+.requirement-filter-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.requirement-filter-button{padding:12px 10px;border:1px solid var(--guide-border);border-radius:10px;background:#fff;color:var(--guide-primary);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.requirement-filter-button[aria-pressed="true"]{background:var(--guide-surface);border-color:var(--guide-primary);box-shadow:inset 0 0 0 1px var(--guide-primary)}
+.requirement-filter-result{margin-top:12px;padding:16px 17px;background:var(--guide-surface);border-radius:11px}
+.requirement-filter-detail strong,.requirement-extra strong{font-size:.93rem;color:var(--guide-primary)}
+.requirement-filter-detail p,.requirement-extra p{margin:6px 0 0;font-size:.89rem;line-height:1.8}
+.requirement-extra{margin-top:17px;padding:15px 17px;border-left:3px solid var(--guide-border);background:#f8fafc;border-radius:0 9px 9px 0}
+@media(max-width:600px){.procedure-guide .requirement-visual{padding:19px 16px;margin:26px 0 18px}.procedure-guide .requirement-visual .family-shipping-condition{padding:15px 2px}.requirement-filter-button{padding:11px 7px}}
+
+/* Keep secondary document heading aligned with the shared title style */
+.procedure-guide .requirement-visual .family-shipping-title:nth-of-type(2){display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:1.03rem;line-height:1.55;font-weight:700}
+.procedure-guide .requirement-visual .family-shipping-title:nth-of-type(2)::before{content:"▤"}
+.procedure-guide .requirement-visual .family-shipping-condition:last-child{border-bottom:0}
+
+/* Shopping: salon first, then E-Service */
+.procedure-guide .salon-shopping-guide{display:grid;gap:14px;margin:26px 0 36px}
+.procedure-guide .salon-shopping-guide>.method-title{margin:0 0 3px}
+.procedure-guide .salon-shopping-choice{padding:21px 23px;border:1px solid var(--guide-border);border-radius:14px;background:#fff}
+.procedure-guide .salon-shopping-choice strong{display:block;font-size:1.03rem;color:var(--guide-primary);margin-bottom:7px}
+.procedure-guide .salon-shopping-choice .method-note{margin:0 0 13px;font-size:.91rem;line-height:1.8}
+.procedure-guide .salon-shopping-choice .eservice-link{margin-top:2px}
+@media(max-width:600px){.procedure-guide .salon-shopping-choice{padding:18px 16px}}
+
+/* Invoice: three independent, concise sections */
+.procedure-guide .invoice-simple .family-shipping-conditions{display:block}
+.procedure-guide .invoice-simple .family-shipping-condition{padding:13px 0}
+.procedure-guide .invoice-simple .family-shipping-condition strong{font-size:1.02rem;line-height:1.5}
+.procedure-guide .invoice-simple .family-shipping-condition p{margin:5px 0 0;font-size:.91rem;line-height:1.7}
+.procedure-guide .invoice-simple .family-shipping-condition p:empty{display:none}
+.procedure-guide .invoice-deadline .family-shipping-condition:first-child strong{font-size:1.02rem}
+.procedure-guide .invoice-deadline .family-shipping-condition:nth-child(2){padding-top:10px}
+.procedure-guide .invoice-deadline .family-shipping-condition:nth-child(2) strong{font-size:.88rem;font-weight:600}
+.procedure-guide .invoice-deadline .family-shipping-condition:nth-child(2) p{font-size:.84rem}
+.procedure-guide .invoice-documents .family-shipping-condition{padding:14px 0}

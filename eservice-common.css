@@ -4,3 +4,5 @@
 
 /* Shared outer guide chrome */
 .es-site-header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #222;color:#222}.es-site-header>div{box-sizing:border-box;max-width:780px;margin:auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.es-site-header a,.es-site-footer a{color:inherit;text-decoration:none}.es-site-header strong{font-size:16px}.es-site-header>div>a{font-size:11px;white-space:nowrap}.es-site-footer{border-top:1px solid #222;padding:20px 16px;text-align:center;font-size:12px;background:white;color:#222}.es-site-footer a{display:block;color:var(--es-teal);font-weight:600;margin-bottom:10px}.es-site-footer small{font-size:12px}.es-category[id]{scroll-margin-top:65px}
+
+.es-site-footer .es-operator{display:grid;gap:5px;line-height:1.6;text-align:center}.es-site-footer .es-operator strong{font-size:13px;color:inherit}.es-site-footer .es-operator span{font-size:11px}

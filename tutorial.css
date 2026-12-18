@@ -68,3 +68,7 @@
   .nina-tutorial-launch, .nina-tutorial-bubble { display: none !important; }
   .nina-tutorial-target { outline: none !important; }
 }
+
+.nina-tutorial-bubble [hidden] { display: none !important; }
+.nina-tutorial-action { width:100%; min-height:44px; padding:8px 10px; margin:9px 0 0; border:1px solid #41464b; border-radius:8px; color:#41464b; background:#f1f3f4; font:700 13px/1.4 system-ui,sans-serif; cursor:pointer; }
+.nina-tutorial-controls { min-height:0; }

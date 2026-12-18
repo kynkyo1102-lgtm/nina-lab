@@ -2,7 +2,8 @@
 (() => {
   'use strict';
   function mount(config) {
-    const { steps } = config;
+    const baseConfig = config;
+    let steps = config.steps;
     const launch = document.querySelector(config.launcher || '[data-tutorial-launch]');
     if (!launch || !steps?.length || launch.dataset.tutorialMounted) return;
     launch.dataset.tutorialMounted = 'true';
@@ -21,6 +22,7 @@
         <div class="nina-tutorial-reading" aria-live="polite" aria-atomic="true">
           <p class="nina-tutorial-title" id="nina-tutorial-title"></p>
           <p class="nina-tutorial-description"></p>
+          <button type="button" class="nina-tutorial-action" hidden></button>
         </div>
         <div class="nina-tutorial-controls">
           <button type="button" class="nina-tutorial-prev">← 前へ</button>
@@ -32,6 +34,8 @@
     const prev = get('.nina-tutorial-prev');
     const next = get('.nina-tutorial-next');
     const close = get('.nina-tutorial-close');
+    const action = get('.nina-tutorial-action');
+    const controls = get('.nina-tutorial-controls');
     launch.setAttribute('aria-controls', bubble.id);
     launch.setAttribute('aria-pressed', 'false');
 
@@ -74,12 +78,17 @@
     }
     function render() {
       const step = steps[index];
-      get('.nina-tutorial-count').textContent = '使い方　' + (index + 1) + ' / ' + steps.length;
+      get('.nina-tutorial-count').textContent = (config.label || '使い方') + '　' + (index + 1) + ' / ' + steps.length;
       get('.nina-tutorial-title').textContent = step.title;
       get('.nina-tutorial-description').textContent = step.description;
       get('.nina-tutorial-reading').scrollTop = 0;
       prev.disabled = index === 0;
-      next.textContent = index === steps.length - 1 ? '完了' : '次へ →';
+      next.textContent = step.nextLabel || (index === steps.length - 1 ? '完了' : '次へ →');
+      next.hidden = !!step.wait;
+      controls.hidden = prev.disabled && next.hidden;
+      action.hidden = !step.action;
+      action.textContent = step.action?.label || '';
+
     }
     function layout() {
       if (!active || editing || document.querySelector('dialog[open]')) { setVisible(false); return; }
@@ -154,10 +163,17 @@
       if (scroll) reveal(); else layout();
     }
     function end({ complete = false, focus = false } = {}) {
+      const onEnd = config.onEnd;
       active = false; editing = false; finished = complete;
       setTarget(null); setVisible(false);
       launch.setAttribute('aria-pressed', 'false');
+      if (config !== baseConfig) {
+        config = baseConfig; steps = config.steps; index = 0; context = null;
+        finished = false; hasOpened = false;
+      }
       if (focus) launch.focus({ preventScroll: true });
+      if (onEnd) onEnd({ complete });
+
     }
     function nearest() {
       if (window.scrollY < 30 || finished) return 0;
@@ -178,14 +194,16 @@
     launch.addEventListener('click', () => {
       if (active && !bubble.hidden) { end({ focus: true }); return; }
       editing = false;
-      const i = !hasOpened && window.scrollY < 30 ? 0 : nearest();
+      const i = config.resumeIndex ? config.resumeIndex(index) : !hasOpened && window.scrollY < 30 ? 0 : nearest();
       hasOpened = true;
       show(i);
     });
     close.addEventListener('click', () => end({ focus: true }));
+    action.addEventListener('click', () => steps[index].action?.run?.());
     if (config.completeEvent) document.addEventListener(config.completeEvent, () => { if (active) end({ complete: true }); });
     prev.addEventListener('click', () => show(index - 1));
     next.addEventListener('click', () => {
+      if (steps[index].wait) return;
       if (index === steps.length - 1) end({ complete: true, focus: true });
       else show(index + 1);
     });
@@ -194,7 +212,7 @@
     });
     document.addEventListener('click', e => {
       // Observe the real tap; never cancel it or dispatch any simulated form action.
-      if (!active || !(e.target instanceof Element) || bubble.contains(e.target) || launch.contains(e.target)) return;
+      if (!active || config.followTaps === false || !(e.target instanceof Element) || bubble.contains(e.target) || launch.contains(e.target)) return;
       const hit = steps.map((step, i) => {
         const node = e.target.closest(step.tap ? step.target + ', ' + step.tap : step.target);
         return visible(node) ? { node, i } : null;
@@ -228,8 +246,23 @@
         if (el) observer.observe(el);
       });
     }
-    return { start: () => show(0), stop: () => end(), isActive: () => active };
+    return {
+      start: (i = 0) => show(i),
+      stop: () => end(),
+      isActive: () => active,
+      getIndex: () => index,
+      getMode: () => config.mode || 'basic',
+      jump: i => { if (active) show(i); },
+      refresh: () => { if (active) { render(); layout(); } },
+      setMode: (mode, i = 0) => {
+        // Keep one shared bubble/listener set when switching to a purpose-specific guide.
+        setTarget(null); setVisible(false);
+        config = { ...baseConfig, ...mode };
+        steps = config.steps; context = null; editing = false;
+        show(i);
+      }
+    };
   }
   window.NinaTutorial = { mount };
-  if (window.NinaTutorialPage) mount(window.NinaTutorialPage);
+  if (window.NinaTutorialPage) window.NinaTutorial.controller = mount(window.NinaTutorialPage);
 })();

@@ -4,11 +4,7 @@
   const $ = id => document.getElementById(id);
   const one = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const data = [
-    { name: 'OX-288', price: 13800, points: 10000 },
-    { name: 'OX-288 (ゼリータイプ)', price: 14200, points: 10000 },
-    { name: 'ボアソン', price: 10800, points: 10000 }
-  ]; // Example numbers already shown in the public lab guide.
+  const data = NinaLabSamples.products;
   const money = value => value.toLocaleString('ja-JP');
   const memberKey = 'ninaLabTutorialMembersV1';
   const safeText = value => String(value ?? '').replace(/[\r\n]/g, ' ').trim();
@@ -217,42 +213,74 @@
   });
 
   // This format is documented by the public lab transfer demonstration.
-  const transferPrefix = 'NINA_ORDER_TRANSFER_V1:';
+  // Only transfer example product data between lab pages, never member or checkout data.
+  const setTransferText = raw => {
+    $('transferPaste').value = raw;
+    $('transferPaste').dispatchEvent(new Event('input', {bubbles:true}));
+  };
   $('transferSample').addEventListener('click', () => {
-    $('transferPaste').value = transferPrefix + JSON.stringify({version:1,groups:[{label:'注文（例）',items:[{name:'OX-288',qty:2}]}]});
+    setTransferText(NinaLabSamples.encode([{label:'注文（例）',items:[{name:'OX-288',qty:2}]}]));
   });
+  const query = new URLSearchParams(location.search);
+  if (query.get('guide') === 'transfer') {
+    try {
+      const payload = sessionStorage.getItem(NinaLabSamples.handoffKey);
+      if (payload) {
+        NinaLabSamples.parse(payload);
+        $('transferFromCalc').hidden = false;
+        $('transferFromCalc').addEventListener('click', () => setTransferText(payload));
+        sessionStorage.removeItem(NinaLabSamples.handoffKey);
+      }
+    } catch (_) { /* Normal long-press paste remains available. */ }
+  }
   $('transferImport').addEventListener('click', () => {
     const output = $('transferOptions'), raw = $('transferPaste').value.trim();
     output.replaceChildren();
     try {
-      if (!raw.startsWith(transferPrefix)) throw Error('注文用データが見つかりません。');
-      const parsed = JSON.parse(raw.slice(transferPrefix.length));
-      if (parsed.version !== 1 || !Array.isArray(parsed.groups) || !parsed.groups.length || parsed.groups.length > 10) throw Error('注文用データの形式を確認してください。');
-      for (const group of parsed.groups) {
-        if (!Array.isArray(group.items) || !group.items.length || group.items.length > 50 || group.items.some(i => !data.some(p => p.name === i.name) || !Number.isInteger(i.qty) || i.qty < 1 || i.qty > 40)) throw Error('labの3商品・数量1〜40の範囲でお試しください。');
-      }
+      const parsed = NinaLabSamples.parse(raw);
       const label = document.createElement('label'); label.textContent = '取り込み先の注文ポジション';
       const targets = document.createElement('select'); targets.className = 'nina-transfer-target';
-      function refresh() {
+      const assigned = new Map(), buttons = [];
+      function refresh(selected = targets.value) {
         targets.replaceChildren();
         boxes().forEach((box,i) => targets.append(new Option('ポジション #' + (i+1), box.dataset.positionId)));
         targets.append(new Option('＋ 新しいポジションを追加', 'new'));
+        if ([...targets.options].some(o=>o.value===selected)) targets.value = selected;
+      }
+      function updateButtons() {
+        buttons.forEach((button,i) => {
+          const base = safeText(parsed.groups[i].label || '注文');
+          const actual = boxes().findIndex(b=>b.dataset.positionId===assigned.get(i));
+          button.textContent = actual >= 0 ? base + ' → ポジション #' + (actual+1) + ' に取り込み済み ✓' : base + ' を取り込む';
+          button.classList.toggle('transfer-assigned',actual>=0);
+        });
       }
       refresh(); label.append(targets); output.append(label);
-      parsed.groups.forEach(group => {
-        const button = document.createElement('button'); button.type = 'button'; button.className = 'sub-btn'; button.textContent = safeText(group.label || '注文') + ' を取り込む';
+      parsed.groups.forEach((group,groupIndex) => {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'sub-btn';
+        button.dataset.transferGroup = String(groupIndex); buttons.push(button);
+        button.textContent = safeText(group.label || '注文') + ' を取り込む';
         button.addEventListener('click', () => {
-          const box = boxes().find(b => b.dataset.positionId === targets.value);
-          if (!box) { addPosition({items:group.items}); refresh(); }
+          let box = boxes().find(b => b.dataset.positionId === targets.value);
+          if (!box) { box = addPosition({items:group.items}); refresh(box.dataset.positionId); }
           else {
             if (orderFor(box).items.length && !confirm('このポジションの商品を置き換えますか？')) return;
             one('.lab-items',box).replaceChildren(); group.items.forEach(item => newItem(box,item)); update();
           }
-          button.textContent = safeText(group.label || '注文') + ' を取り込み済み ✓';
+          // A position can contain only the most recently applied group.
+          for (const [i,id] of assigned) if (id === box.dataset.positionId) assigned.delete(i);
+          assigned.set(groupIndex, box.dataset.positionId);
+          updateButtons();
+          const remaining = parsed.groups.map((g,i)=>({label:safeText(g.label || '注文'),index:i}))
+            .filter(g=>!assigned.has(g.index) || !boxes().some(b=>b.dataset.positionId===assigned.get(g.index)));
+          document.dispatchEvent(new CustomEvent('nina:transfer-applied',{detail:{
+            groupIndex, count:parsed.groups.length, remaining, positionId:box.dataset.positionId
+          }}));
         });
         output.append(button);
       });
-    } catch (e) { const msg = document.createElement('p'); msg.textContent = e.message; output.append(msg); }
+      document.dispatchEvent(new CustomEvent('nina:transfer-parsed',{detail:{count:parsed.groups.length,labels:parsed.groups.map(g=>safeText(g.label||'注文'))}}));
+    } catch (e) { const msg = document.createElement('p'); msg.textContent = e.message; msg.setAttribute('role','alert'); output.append(msg); }
   });
   one('.btn-copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('output_text').value); }

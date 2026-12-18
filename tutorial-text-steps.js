@@ -23,9 +23,9 @@
       step(5, '#target_month'),
       {
         title: '計算した商品を取り込む',
-        description: '計算サポートツールでコピーしたデータがあれば、ここを開いて貼り付け、取り込み先のポジションを選びます。直接入力する場合はそのまま次へ進めます。',
-        target: '.nina-transfer-details > summary',
-        tap: '.nina-transfer-details textarea, .nina-transfer-details button, .nina-transfer-target'
+        description: '計算サポートツールでコピーした商品と個数を、再入力せずに注文書へ反映できます。直接入力する場合は次へ進みます。',
+        action: { label: '取り込みの詳しい使い方', run: () => window.NinaTransferGuide?.start() },
+        target: '.nina-transfer-details > summary'
       },
       step(6, '.line-member-select-row', {
         tap: '.lab-member-code, .lab-member-name, .lab-custom-position',

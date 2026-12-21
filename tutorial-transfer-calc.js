@@ -8,7 +8,7 @@
     {target:'#calculate',title:'計算する',description:split?'ロボットに振り分けてもらうボタンを押します。':'ロボットに計算してもらうボタンを押します。',wait:true},
     {target:'#calcResultSummary',title:'計算結果を確認する',description:split?'左右の商品・個数と金額・ポイントを確認しましょう。':'選ばれた商品・個数と金額・ポイントを確認しましょう。'},
     {target:'#calcCopy',title:'注文用データをコピーする',description:split?'左右の注文用データをまとめてコピーします。商品と個数だけがコピーされます。':'「この組み合わせを注文用にコピー」を押します。商品と個数だけがコピーされます。',wait:true},
-    {target:'#openOrder',title:'テキスト注文を開く',description:'コピーしたデータを取り込むため、テキスト注文へ進みます。注文画面でもガイドが続きます。',wait:true}
+    {target:'#openOrder',title:flow.orderName+'を開く',description:'コピーしたデータを取り込むため、'+flow.orderName+'へ進みます。注文画面でもガイドが続きます。',wait:true}
   ];
   const guide=window.NinaTutorial.mount({
     mode:'transfer-calc',label:'計算ガイド',launcher:'[data-tutorial-launch]',topBoundary:'.app-header',bottomBoundary:'.lab-calc-footer',
@@ -17,7 +17,7 @@
   document.addEventListener('nina:calc-result',()=>guide.jump(2));
   document.addEventListener('nina:calc-copy',e=>{
     steps[4].description=e.detail.copied
-      ? 'コピーできました。テキスト注文へ進むと、取り込みの案内が自動で始まります。'
+      ? 'コピーできました。'+flow.orderName+'へ進むと、取り込みの案内が自動で始まります。'
       : '自動コピーできなかった場合は、表示されたデータを手動でコピーします。注文画面でも検証データを入力できます。';
     guide.jump(4);
   });

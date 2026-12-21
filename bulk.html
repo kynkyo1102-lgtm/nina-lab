@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>画像注文書（lab検証）｜Place de Nina</title><link rel="stylesheet" href="demo-style.css"><link rel="stylesheet" href="demo-css-app-shell.css"><link rel="stylesheet" href="demo-css-bulk-shell.css"><link rel="stylesheet" href="demo-css-bulk-page.css"><link rel="stylesheet" href="demo-css-order-cards-shared.css"><link rel="stylesheet" href="tutorial.css?v=2"><link rel="stylesheet" href="lab-bulk-order.css?v=2"></head><body class="app-page bulk-order-page" data-lab-preview>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>画像注文書（lab検証）｜Place de Nina</title><link rel="stylesheet" href="demo-style.css"><link rel="stylesheet" href="demo-css-app-shell.css"><link rel="stylesheet" href="demo-css-bulk-shell.css"><link rel="stylesheet" href="demo-css-bulk-page.css"><link rel="stylesheet" href="demo-css-order-cards-shared.css"><link rel="stylesheet" href="tutorial.css?v=2"><link rel="stylesheet" href="lab-bulk-order.css?v=transfer1"></head><body class="app-page bulk-order-page" data-lab-preview>
 
   <header class="app-header">
     <div class="app-brand"><a class="app-brand-name" href="web-guide.html">Place de Nina</a><span class="app-brand-shop">検証用</span></div>
@@ -88,7 +88,7 @@
         <div class="card-box bulk-step-card bulk-products-card">
         <div class="section-title">2. 商品を選択</div>
         <div class="sub-instruction">ご希望商品の数量を選択してください</div>
-        <div class="bulk-dropdown-items"><div id="productPickerRows"></div><button type="button" class="sub-btn mt-8" id="addProductPicker">＋ 商品を追加</button></div><table class="product-table" style="display:none">
+        <section class="lab-bulk-transfer"><details class="nina-transfer-details"><summary>計算サポートツールからの取り込み</summary><div class="lab-bulk-transfer-body"><p>計算サポートツールでコピーした商品と個数をまとめて入力できます。</p><button type="button" id="transferGuideStart" class="nina-tutorial-launch">? 取り込みガイド</button><a href="web-guide-order-tips.html?to=bulk">計算から試す ›</a><label for="transferPaste">① 下の枠を長押しして「貼り付け」</label><textarea id="transferPaste" rows="3" placeholder="ここを長押しして貼り付け"></textarea><button type="button" id="transferFromCalc" hidden>検証データを入力する</button><button type="button" id="transferImport" class="sub-btn">② 商品を取り込む</button><p id="transferStatus" role="status"></p><div id="transferOptions"></div><small>商品と個数のみを取り込みます。会員情報は含まれません。</small></div></details></section><div class="bulk-dropdown-items"><div id="productPickerRows"></div><button type="button" class="sub-btn mt-8" id="addProductPicker">＋ 商品を追加</button></div><table class="product-table" style="display:none">
           <thead>
             <tr>
               <th>商品名</th>
@@ -215,8 +215,8 @@
   </main>
 
 <script src="lab-samples.js?v=1"></script>
-<script src="lab-bulk-order.js?v=2"></script>
+<script src="lab-bulk-order.js?v=transfer1"></script>
 <script src="web-guide-bulk-steps.js?v=detail2"></script>
-<script src="tutorial-bulk-steps.js?v=3"></script>
+<script src="tutorial-bulk-steps.js?v=transfer1"></script>
 <script src="tutorial.js?v=3"></script>
-<script src="tutorial-bulk-flow.js?v=2"></script></body></html>
+<script src="tutorial-bulk-flow.js?v=transfer1"></script><script src="tutorial-transfer-bulk.js?v=1"></script></body></html>

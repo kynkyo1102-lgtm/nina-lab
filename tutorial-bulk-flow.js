@@ -3,7 +3,7 @@
   'use strict';
   const guide=window.NinaTutorial?.controller, i=window.NinaBulkGuideIndices;
   if(!guide)return;
-  const jump=key=>{if(guide.isActive())guide.jump(i[key]);};
+  const jump=key=>{if(guide.isActive()&&guide.getMode()==='basic')guide.jump(i[key]);};
   const count=()=>window.NinaBulkLab.orderCount();
   document.addEventListener('nina:bulk-member-saved',()=>jump('preset'));
   document.addEventListener('nina:bulk-order-added',()=>jump('review'));
@@ -20,12 +20,12 @@
     regMemberIdMain:{from:i.regCode,to:'regName',valid:x=>/^\d{3,12}$/.test(x)},
     regFullName:{from:i.regCode,last:i.regName,to:'regSave',valid:x=>!!x},
     memberIdMain:{from:i.code,to:'name',valid:x=>/^\d{3,12}$/.test(x)},
-    fullName:{from:i.code,last:i.name,to:'product',valid:x=>!!x}
+    fullName:{from:i.code,last:i.name,to:'transfer',valid:x=>!!x}
   };
   document.addEventListener('focusout',e=>{
     const entry=seq[e.target.id];if(!entry||!entry.valid(e.target.value.trim()))return;
     requestAnimationFrame(()=>{
-      if(!guide.isActive())return;
+      if(!guide.isActive()||guide.getMode()!=='basic')return;
       const current=guide.getIndex();if(current<entry.from||current>(entry.last??entry.from))return;
       const active=document.activeElement;
       if(active?.matches('input:not([type=button]):not([type=checkbox]):not([type=radio]), textarea'))return;
@@ -33,7 +33,7 @@
     });
   });
   document.getElementById('presetMemberSelect').addEventListener('change',e=>{
-    if(guide.isActive()&&guide.getIndex()===i.preset&&e.target.value)jump(count()?'code':'month');
+    if(guide.isActive()&&guide.getMode()==='basic'&&guide.getIndex()===i.preset&&e.target.value)jump(count()?'code':'month');
   });
   if(new URLSearchParams(location.search).get('guide')==='1')requestAnimationFrame(()=>guide.start());
 })();

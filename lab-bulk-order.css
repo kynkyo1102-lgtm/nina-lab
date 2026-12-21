@@ -54,3 +54,14 @@ body.bulk-order-page[data-lab-preview]{overflow-x:clip}
 }
 .bulk-order-page[data-lab-preview] #formSection #orderListContainer.display-none{display:none!important}
 .bulk-order-page[data-lab-preview] #displayTotalLabel{font-size:12px!important;font-weight:700}
+
+.lab-bulk-transfer{margin:16px 0;padding:12px;border:1px solid #b8d7c5;border-radius:12px;background:#f0f8f2;color:#245b40}
+.lab-bulk-transfer summary{font-size:15px;font-weight:700;cursor:pointer}
+.lab-bulk-transfer-body{padding-top:10px;display:grid;gap:10px;font-size:14px}
+.lab-bulk-transfer-body p{margin:0;line-height:1.5}
+.lab-bulk-transfer-body textarea{width:100%;box-sizing:border-box;font-size:16px;border:2px solid #a4ccb3;border-radius:9px;padding:12px}
+.lab-bulk-transfer-body button,.lab-bulk-transfer-body a{min-height:44px;max-width:100%;white-space:normal}
+.lab-bulk-transfer-body #transferImport{background:#438b62;color:#fff;border:1px solid #438b62;font-weight:700}
+#transferOptions{display:grid;gap:8px}
+#transferOptions button{width:100%;text-align:left}
+.lab-bulk-transfer [hidden]{display:none!important}

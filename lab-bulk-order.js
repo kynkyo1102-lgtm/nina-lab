@@ -5,6 +5,7 @@
   const productData = NinaLabSamples.products, yen = n => '¥'+n.toLocaleString('ja-JP'), pt = n => n.toLocaleString('ja-JP')+'PT';
   const values = id => $(id).value.trim(), rows = () => [...document.querySelectorAll('.bulk-picker-row')];
   const orders = [], savedKey = 'ninaLabBulkExampleMembersV1';
+  let importGroups=[], pendingGroup=null, generation=0;
   let members = [], stage = 'orders', imageUrl = null;
   const el = (tag, text, cls) => {const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
   const add = (target,tag,text,cls) => {const n=el(tag,text,cls);target.append(n);return n;};
@@ -103,7 +104,7 @@
       add(info,'div',t.count+'点　'+yen(t.price)+'（'+pt(t.points)+'）','bulk-added-order-total');
       info.addEventListener('click',()=>fillReview(order));info.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fillReview(order);}});
       const del=add(row,'button','削除','bulk-added-order-delete');del.type='button';del.setAttribute('aria-label',order.name+'の注文を削除');
-      del.addEventListener('click',()=>{if(!confirm('この会員の確定済み注文を削除しますか？'))return;orders.splice(i,1);renderOrders();if(!orders.length&&stage==='payment')setStage('orders');update();fire('order-deleted');});
+      del.addEventListener('click',()=>{if(!confirm('この会員の確定済み注文を削除しますか？'))return;orders.splice(i,1);renderTransfer();renderOrders();if(!orders.length&&stage==='payment')setStage('orders');update();fire('order-deleted');});
     });
     const t=total();$('orderCount').textContent=String(orders.length);
     $('bulkOrdersGrandTotal').textContent='全体の合計 '+t.count+'点　'+yen(t.price)+'（'+pt(t.points)+'）';toggle('orderListContainer',orders.length>0);
@@ -121,9 +122,11 @@
   $('bulkFooterAdd').addEventListener('click',()=>{
     if(!draftValid())return;
     const order=current();
+    if(pendingGroup!==null) order.transfer={generation,index:pendingGroup};
     orders.push(order);
+    const imported=pendingGroup;pendingGroup=null;renderTransfer();
     $('bulkOrderAddedNotice').textContent=order.name+'の注文を追加しました。';
-    resetDraft();renderOrders();scrollTo($('orderListContainer'));fire('order-added',{index:orders.length-1});
+    resetDraft();renderOrders();scrollTo($('orderListContainer'));fire('order-added',{index:orders.length-1,imported,remaining:remainingGroups()});
   });
   $('bulkGoPayment').addEventListener('click',()=>{
     if(!orders.length)return;
@@ -227,7 +230,41 @@
     }catch(e){$('bulkExportStatus').textContent='画像を生成できませんでした。PDF（印刷画面）でも確認できます。';}
     finally{btn.disabled=false;}
   }
+  function remainingGroups(){
+    return importGroups.map((g,index)=>({index,label:g.label})).filter(g=>!orders.some(o=>o.transfer?.generation===generation&&o.transfer.index===g.index));
+  }
+  function renderTransfer(){
+    const root=$('transferOptions');root.replaceChildren();
+    const remaining=remainingGroups();
+    importGroups.forEach((g,index)=>{
+      const b=add(root,'button',g.label+'（'+g.items.reduce((n,x)=>n+x.qty,0)+'個）を取り込む','sub-btn');
+      b.type='button';b.dataset.transferGroup=String(index);
+      if(!remaining.some(x=>x.index===index)){b.textContent+=' ✓ 確定済み';b.disabled=true;}
+      if(pendingGroup===index)b.textContent+='・入力中';
+      b.addEventListener('click',()=>{
+        if(pendingGroup!==null&&pendingGroup!==index&&current().items.length){$('transferStatus').textContent='先に入力中の会員の注文を確定してください。';return;}
+        if(current().items.length&&!confirm('現在入力中の商品を、この結果の商品と個数に置き換えますか？'))return;
+        $('productPickerRows').replaceChildren();g.items.forEach(item=>addRow(item));pendingGroup=index;renderTransfer();update();
+        $('transferStatus').textContent=g.label+'の商品を入力しました。会員番号・氏名・月度を確認し、注文を確定しましょう。';
+        fire('transfer-applied',{index,label:g.label});
+      });
+    });
+  }
+  $('transferImport').addEventListener('click',()=>{
+    try{
+      const parsed=NinaLabSamples.parse($('transferPaste').value);
+      if(pendingGroup!==null&&current().items.length){$('transferStatus').textContent='先に入力中の会員の注文を確定してください。';return;}
+      importGroups=parsed.groups.map(g=>({label:String(g.label||'注文'),items:g.items}));generation++;pendingGroup=null;renderTransfer();
+      $('transferStatus').textContent='取り込む商品を選んでください。';
+      fire('transfer-parsed',{remaining:remainingGroups()});
+    }catch(e){$('transferStatus').textContent=e.message;}
+  });
+  let payload='';
+  if(new URLSearchParams(location.search).get('guide')==='transfer'){
+    try{payload=sessionStorage.getItem(NinaLabSamples.handoffKey)||'';NinaLabSamples.parse(payload);sessionStorage.removeItem(NinaLabSamples.handoffKey);$('transferFromCalc').hidden=false;}catch(_){payload='';}
+  }
+  $('transferFromCalc').addEventListener('click',()=>{if(!payload)return;$('transferPaste').value=payload;$('transferPaste').dispatchEvent(new Event('input',{bubbles:true}));});
   const menu=one('.app-menu-toggle');menu.addEventListener('click',()=>{const nav=$('app-site-menu');nav.hidden=!nav.hidden;menu.setAttribute('aria-expanded',String(!nav.hidden));});
   renderMembers();addRow();renderOrders();payment();
-  window.NinaBulkLab={getStage:()=>stage,orderCount:()=>orders.length};
+  window.NinaBulkLab={getStage:()=>stage,orderCount:()=>orders.length,remainingGroups,pendingGroup:()=>pendingGroup};
 })();

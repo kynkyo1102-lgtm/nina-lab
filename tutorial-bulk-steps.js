@@ -13,6 +13,7 @@
   step('month',3,'#month',{description:'今回注文する月度を選びます。最初の会員の注文を確定すると、発注月度は全員共通になります。'});
   step('code',4,'#memberIdMain',{tap:'#memberIdSub',description:'購入する会員番号とポジション（00・01など）を入力します。保存済み会員を選んだ場合も内容を確認しましょう。'});
   step('name',4,'#fullName',{title:'購入会員の氏名',description:'注文する方の氏名を入力・確認します。'});
+  step('transfer',5,'.nina-transfer-details > summary',{title:'計算結果を取り込む（任意）',description:'計算サポートツールでコピーした商品と個数を入力できます。直接商品を選ぶ場合は次へ進みます。',action:{label:'取り込みの使い方',run:()=>window.NinaBulkTransferGuide.start()}});
   step('product',5,'.item-select',{context:['.bulk-picker-row','.bulk-products-card']});
   step('qty',6,'.qty-select',{context:['.bulk-picker-row','.bulk-products-card'],tap:'#addProductPicker',description:'数量を選びます。別の商品は「＋ 商品を追加」で入力し、合計金額とポイントを確認しましょう。'});
   step('confirm',7,'#bulkFooterAdd',{fixed:true,wait:true,description:'会員情報・月度・商品を入力すると押せるようになります。内容を確認し、この会員の注文を確定します。'});

@@ -3,6 +3,10 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const mode = new URLSearchParams(location.search).get('from') === 'split' ? 'split' : 'pt';
+  const destination = new URLSearchParams(location.search).get('to')==='bulk'?'bulk':'text';
+  const orderName=destination==='bulk'?'画像注文書':'テキスト注文';
+  $('calcOrderLabel').textContent='2. '+orderName; $('openOrder').textContent=orderName+'へ進む ›';
+  document.querySelectorAll('a[href^="web-guide-order-tips.html"]').forEach(a=>a.href='web-guide-order-tips.html?to='+destination);
   const data = NinaLabSamples.products, money = n => n.toLocaleString('ja-JP');
   const calcResult = $('calcResult'), copyFeedback = $('copyFeedback');
   let result = null, encoded = '', copied = null, stage = 0;
@@ -82,8 +86,8 @@
   $('openOrder').addEventListener('click',()=>{
     if(!result)return;
     try{sessionStorage.setItem(NinaLabSamples.handoffKey,encoded);}catch(_){}
-    const q=new URLSearchParams({guide:'transfer',from:mode,calcMonth:$('calcMonth').value,v:'transfer2'});
-    location.href='single.html?'+q;
+    const q=new URLSearchParams({guide:'transfer',from:mode,calcMonth:$('calcMonth').value,v:'transfer3'});
+    location.href=(destination==='bulk'?'bulk.html':'single.html')+'?'+q;
   });
-  window.NinaCalcTransfer = {mode,getStage:()=>stage,wasCopied:()=>copied};
+  window.NinaCalcTransfer = {mode,destination,orderName,getStage:()=>stage,wasCopied:()=>copied};
 })();

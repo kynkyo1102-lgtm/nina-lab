@@ -5,7 +5,7 @@
   function step(key,i,target,extra={}){indices[key]=steps.length;steps.push({title:manual[i][0],description:manual[i][1],target,...extra});}
   const jump=key=>window.NinaTutorial?.controller?.jump(indices[key]);
   const open='.bulk-member-utility';
-  step('register',0,'.summary-preset',{action:{label:'登録せずに進む',run:()=>jump('preset')}});
+  step('register',0,'.summary-preset',{description:'よく注文する会員を登録すると便利です。',action:{label:'登録せずに進む',run:()=>jump('preset')}});
   step('regCode',1,'#regMemberIdMain',{open,title:'登録する会員番号',description:'ポジション（00・01など）を除いた会員番号を入力します。'});
   step('regName',1,'#regFullName',{open,title:'登録する氏名',description:'会員の氏名を入力します。'});
   step('regSave',1,'.btn-save-member',{open,description:'「この会員情報を保存する」を押すと、次回から登録した会員を選べます。登録しない場合は次へ進みます。'});

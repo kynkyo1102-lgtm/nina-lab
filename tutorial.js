@@ -82,7 +82,7 @@
       get('.nina-tutorial-title').textContent = step.title;
       get('.nina-tutorial-description').textContent = step.description;
       get('.nina-tutorial-reading').scrollTop = 0;
-      prev.disabled = index === 0;
+      prev.disabled = index === 0 || !!step.disableBack;
       next.textContent = step.nextLabel || (index === steps.length - 1 ? '完了' : '次へ →');
       next.hidden = !!step.wait;
       controls.hidden = prev.disabled && next.hidden;
@@ -201,7 +201,7 @@
     close.addEventListener('click', () => end({ focus: true }));
     action.addEventListener('click', () => steps[index].action?.run?.());
     if (config.completeEvent) document.addEventListener(config.completeEvent, () => { if (active) end({ complete: true }); });
-    prev.addEventListener('click', () => show(index - 1));
+    prev.addEventListener('click', () => { if (!steps[index].disableBack) show(index - 1); });
     next.addEventListener('click', () => {
       if (steps[index].wait) return;
       if (index === steps.length - 1) end({ complete: true, focus: true });
@@ -266,3 +266,4 @@
   window.NinaTutorial = { mount };
   if (window.NinaTutorialPage) window.NinaTutorial.controller = mount(window.NinaTutorialPage);
 })();
+

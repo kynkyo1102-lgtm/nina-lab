@@ -5,6 +5,6 @@ body{margin:20px;font:14px/1.5 system-ui,sans-serif;background:#eef0f2;color:#32
 h1{font-size:20px;margin:0 0 6px}p{margin:0 0 16px}main{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 h2{font-size:14px;margin:0 0 8px}iframe{display:block;border:0;outline:1px solid #adb3ba;background:white}
 </style></head><body>
-<h1>チュートリアル：スマホ幅の表示テスト</h1><p>開発確認用。各画面で操作できます。<a href="?page=order">テキスト注文</a> ／ <a href="?page=pt">ポイント計算</a> ／ <a href="?page=split">振り分け計算</a></p>
+<h1>チュートリアル：スマホ幅の表示テスト</h1><p>開発確認用。各画面で操作できます。<a href="?page=order">テキスト注文</a> ／ <a href="?page=bulk">画像注文書</a> ／ <a href="?page=pt">ポイント計算</a> ／ <a href="?page=split">振り分け計算</a></p>
 <main><section><h2>320 × 568</h2><iframe id="small" title="320×568の表示確認" width="320" height="568" src="single.html?v=transfer2"></iframe></section>
-<section><h2>390 × 844</h2><iframe id="normal" title="390×844の表示確認" width="390" height="844" src="single.html?v=transfer2"></iframe></section></main><script>const page=new URLSearchParams(location.search).get("page");if(page==="pt"||page==="split"){document.querySelectorAll("iframe").forEach(f=>f.src="lab-transfer-calc.html?from="+page+"&to=text&v=transfer2");}</script></body></html>
+<section><h2>390 × 844</h2><iframe id="normal" title="390×844の表示確認" width="390" height="844" src="single.html?v=transfer2"></iframe></section></main><script>const page=new URLSearchParams(location.search).get("page");if(page==="bulk"){document.querySelectorAll("iframe").forEach(f=>f.src="bulk.html?v=bulk1");}else if(page==="pt"||page==="split"){document.querySelectorAll("iframe").forEach(f=>f.src="lab-transfer-calc.html?from="+page+"&to=text&v=transfer2");}</script></body></html>

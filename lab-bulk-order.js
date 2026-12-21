@@ -67,7 +67,8 @@
     $('productPickerRows').replaceChildren();addRow();update();
   }
   function update(){
-    const o=current(),t=money(o.items);
+    const o=current(),confirmed=orders.length>0&&!hasDraft(),t=confirmed?total():money(o.items);
+    $('displayTotalLabel').textContent=confirmed?'確定済み合計':'入力中の合計';
     $('displayPrice').textContent=yen(t.price);$('displayPt').textContent=pt(t.points);$('displaySubtotal').textContent=yen(t.price);
     $('bulkFooterAdd').disabled=!draftValid();
     toggle('bulkGoPayment',orders.length>0);

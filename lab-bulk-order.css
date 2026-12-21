@@ -52,3 +52,5 @@ body.bulk-order-page[data-lab-preview]{overflow-x:clip}
  .bulk-order-page #completeSection .order-image-sheet{padding:0!important;border:0!important;box-shadow:none!important}
  .bulk-combined-member{break-inside:avoid}
 }
+.bulk-order-page[data-lab-preview] #formSection #orderListContainer.display-none{display:none!important}
+.bulk-order-page[data-lab-preview] #displayTotalLabel{font-size:12px!important;font-weight:700}

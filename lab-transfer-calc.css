@@ -39,3 +39,10 @@ body.lab-calc-page{background:#f7f9fc url('demo-robot-lab-pattern.svg') repeat c
 .lab-calc-order{background:#315b43}
 .lab-calc-footer{position:fixed;z-index:1000;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d8dfe7;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,calc((100vw - 728px)/2)) max(10px,env(safe-area-inset-bottom));box-shadow:0 -3px 14px #344c6218}
 .lab-calc-footer>a{color:#40566c;font-size:13px;text-decoration:none}
+
+.lab-calc-transfer{margin-top:14px;padding:12px;border-radius:9px;background:#f0f8f2;border:1px solid #bed2c3}
+.lab-calc-transfer-note{font-size:13px;line-height:1.65;color:#315b43;margin:0 0 8px}
+.lab-calc-transfer .lab-calc-primary{margin-top:8px}
+.lab-calc-order-links{display:grid;grid-template-columns:1fr;gap:8px}
+.lab-calc-order-links .lab-calc-primary{margin:0;min-height:46px}
+@media(min-width:480px){.lab-calc-order-links{grid-template-columns:repeat(2,minmax(0,1fr))}}

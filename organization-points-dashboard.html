@@ -404,48 +404,197 @@ main{max-width:1100px}
 .branch-context{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #d5dfd7;border-radius:8px;padding:10px;margin:10px 0}
 .branch-context strong{font-size:15px;color:#294535}
 .branch-context button{min-height:38px;border-radius:6px;font-size:13px;color:#285a3a;border-color:#b7cbbb}
+/* Content rhythm: each topic has its own heading, surface and breathing room. */
+body{background:#f4f6f4}
+main{max-width:1040px;padding:24px 20px}
+#importPanel{border:0;background:transparent;padding:0;box-shadow:none;border-radius:0}
+#importPanel .import-hero{padding:0;background:transparent;border:0}
+.entry-section{background:#fff;border:1px solid #dce2dd;border-radius:15px;padding:30px 28px;margin:0 auto 24px;max-width:720px;text-align:left}
+.entry-section h2{font-size:23px;font-weight:750;line-height:1.45;color:#26382b;margin:0 0 18px;letter-spacing:-.01em}
+.entry-main{text-align:center}
+.entry-main h2{font-size:26px;margin:0 0 22px}
+.mobile-break{display:none}
+.entry-refresh{display:flex;gap:12px;align-items:center;max-width:540px;margin:0 auto 28px;padding:16px 14px;background:#f3f5f3;border-radius:9px;text-align:left}
+.refresh-icon{font-size:25px;line-height:1;color:#557363;font-weight:500;flex:none}
+.entry-refresh strong{display:block;font-size:15px;color:#374d3f;line-height:1.5}
+.entry-refresh p{font-size:13px;color:#596a60;line-height:1.6;margin:3px 0 0}
+.entry-load{border-top:1px solid #e0e6e1;padding-top:26px}
+.entry-load h3{font-size:18px;margin:0 0 16px;color:#2b3c30}
+#importPanel .import-actions #pick{background:#2c6545;border-radius:10px;box-shadow:none;min-height:60px;max-width:420px;width:100%;font-size:18px}
+#importPanel .import-actions{margin:0 auto;max-width:440px}
+#importPanel .import-format{font-size:13px;margin:12px 0 0;color:#57665c}
+#importPanel .import-privacy{max-width:460px;font-size:14px;line-height:1.65;margin:16px auto 0;color:#536258}
+.entry-section .service-example{margin:0 auto;max-width:520px;border:0;border-radius:11px;background:#f3f6f3;padding:16px}
+.preview-dash{padding:0}
+.preview-dash>div:first-child{background:#fff;border:1px solid #d6e0d7;border-radius:8px;padding:14px}
+.preview-dash small{font-size:14px;color:#516458}
+.preview-dash strong{font-size:23px;color:#2a3f30;line-height:1.3;margin-top:5px}
+.preview-sides{gap:12px;margin-top:14px}
+.preview-sides>div{padding:14px 7px;background:#fff;border-radius:8px}
+.preview-sides>div:last-child{background:#f8faf8;border-color:#a8bba9}
+.preview-sides span{display:block;color:#4a6750;font-weight:700;margin-top:5px}
+.preview-caption{margin:14px 0 0;color:#66766c;font-size:13px;text-align:center}
+.entry-section .service-flow{margin:0;max-width:none;gap:12px}
+.entry-section .service-flow>div{border:0;background:#f3f6f3;padding:18px 8px;min-width:0;gap:11px;border-radius:10px}
+.entry-section .service-flow b{width:30px;height:30px}
+.entry-section .service-flow div span{font-size:14px;line-height:1.55;text-align:center}
+.entry-section .service-flow>span{font-size:20px;color:#8a998e}
+#importPanel .guide{max-width:720px;margin:36px auto 0;border:0;background:transparent;border-radius:0;padding:0}
+#importPanel .guide>summary{padding:6px 4px 15px;border:0;display:flex;align-items:flex-start;flex-direction:column;gap:7px}
+#importPanel .guide>summary span{font-size:24px;font-weight:750;color:#293b2f}
+#importPanel .guide>summary small{font-size:14px;color:#5f6e64;margin:0;line-height:1.5;order:0;flex-basis:auto}
+#importPanel .wizard{background:transparent;border:0;padding:0;box-shadow:none}
+#importPanel .wizard-step{border:1px solid #dce2dd;background:white;border-radius:14px;margin:0 0 24px;padding:24px;box-shadow:none}
+#importPanel .wizard-step h3{font-size:21px;line-height:1.4;color:#2d4a37;margin:0 0 12px}
+#importPanel .wizard-step p{font-size:15px;line-height:1.75;margin:12px 0}
+#importPanel .walk-visual{margin:18px 0;padding:18px;background:#f2f5f2;border-color:#d9e2d9;border-radius:12px}
+#importPanel .walk-screen{border-color:#c5d5c7;border-radius:9px}
+#importPanel .walk-action{background:#376847}
+#importPanel .walk-mark{background:#e0eee3;border-color:#8fac96;color:#244f33}
+#importPanel .walk-tip{background:#f1f5f1;color:#344c3b;padding:12px;border-radius:8px}
+#importPanel .walk-link{color:#2d6745}
+#importPanel .wizard-primary{background:#2c6545;border-radius:9px;min-height:52px;font-size:16px}
+#importPanel .privacy-detail{background:#fff;border:1px solid #dce2dd;border-radius:12px;padding:18px;margin-top:24px}
+#importPanel .privacy-detail summary{font-size:16px;color:#344f3d;font-weight:700}
+#importPanel .privacy-detail p{font-size:14px;line-height:1.75}
+#view{padding:0 4px}
+.app-data{margin:0 0 18px}
+.app-member{background:#fff;border:1px solid #dce2dd;border-radius:14px;padding:20px 20px 18px;margin-bottom:24px}
+#view .app-member .focus-bar{padding:0;margin:0 0 20px}
+#view .app-member .focus-label{font-size:14px;display:block;margin:0 0 7px;color:#54645a}
+#view .app-member .focus-bar strong{font-size:23px}
+#view .app-member .search-box{margin:0}
+#view .search-box .tools{gap:8px}
+.app-search-label{font-size:14px}
+#view .search-box input[type=search]{min-height:51px}
+#view .view-switch{margin:0 0 24px;padding:5px}
+.overview-wrap{margin:0}
+#dashboard{gap:24px}
+.dash-section{padding:24px;border-radius:14px;border-color:#dce2dd}
+.dash-section h2{font-size:21px;line-height:1.45;margin:0 0 20px}
+.dash-conditions{border:0;padding:0}
+.dash-condition{padding:8px 10px;gap:9px}
+.dash-condition>span:first-child{font-size:14px}
+.dash-condition strong{font-size:23px}
+.dash-state{font-size:14px}
+.dash-sides{gap:14px}
+.dash-side,.dash-side.is-smaller{padding:17px 14px;gap:5px}
+.dash-side-title{font-size:16px}
+.dash-point{line-height:1.3}
+.dash-unit{margin-bottom:8px}
+.dash-track{height:8px;margin:7px 0 4px}
+.dash-small-label{font-size:14px;margin:5px 0;min-height:23px}
+.dash-side-link{font-size:14px;padding-top:12px;margin-top:5px}
+.dash-difference{margin-top:15px;padding-top:14px;border-top:1px solid #e1e6e2;font-size:14px}
+.dash-goal-label{font-size:15px;gap:9px;margin:0 0 20px}
+.dash-goal-label select{min-height:50px;padding:12px}
+.dash-gap{padding:16px 12px;gap:9px}
+.dash-gap span{font-size:14px}
+.dash-gap strong{font-size:19px}
+.dash-note{font-size:14px;line-height:1.7;margin:15px 0 0}
+.dash-disclosure{margin-top:12px;font-size:14px}
+.dash-disclosure summary{min-height:40px;padding:8px 0}
+.relations-section .dash-menu-group{border:0;padding:0;border-radius:0}
+.dash-menu>summary{min-height:67px;gap:14px;padding:15px 1px}
+.dash-menu:first-child>summary{border-top:1px solid #e0e5e1}
+.dash-menu-info{font-size:14px}
+.dash-menu[open]{padding-bottom:20px}
+.dash-menu .dash-subtitle{margin:8px 0 14px;line-height:1.65}
+.dash-members{margin-top:16px;gap:8px}
+.dash-member{min-height:62px;padding:12px 4px}
+.dash-chain{gap:8px;margin-top:14px}
+#view .filter-details{margin:0 0 18px}
+#view .data-status{margin:16px 0}
+#view .data-legend{margin:14px 0 18px;line-height:1.7}
+#view .sheet-toolbar{gap:10px;margin:12px 0}
+#view .sheet-instructions{padding:14px 12px;gap:14px 10px;margin:18px 0 10px;border-radius:9px}
+#view .fold-hint{margin:12px 0 16px;line-height:1.65}
+#view .map-controls{margin:12px 0 16px;gap:10px}
+#view .map-help{margin:14px 0;line-height:1.7}
+#view .explain,#view .data-note{padding:16px 4px 0;margin:24px 0 0;border-color:#dce2dd}
+@media(max-width:860px){
+ main{padding:16px 12px}
+ .entry-section{padding:23px 18px;margin-bottom:22px;border-radius:13px}
+ .entry-section h2{font-size:21px;margin-bottom:17px}
+ .entry-main h2{font-size:24px;margin-bottom:22px}
+ .mobile-break{display:block}
+ .entry-refresh{padding:13px 12px;margin-bottom:24px}
+ .entry-refresh strong{font-size:14px}
+ .entry-refresh p{font-size:13px}
+ .entry-load{padding-top:22px}
+ .entry-section .service-example{padding:12px}
+ .preview-dash strong{font-size:20px}
+ .preview-sides{gap:9px}
+ .entry-section .service-flow{gap:6px}
+ .entry-section .service-flow>div{padding:14px 5px;gap:9px}
+ .entry-section .service-flow div span{font-size:12px}
+ .entry-section .service-flow>span{font-size:16px}
+ #importPanel .guide{margin-top:30px}
+ #importPanel .guide>summary span{font-size:22px}
+ #importPanel .wizard-step{padding:20px 16px;margin-bottom:22px}
+ #importPanel .wizard-step h3{font-size:19px}
+ #importPanel .walk-visual{padding:12px;margin:16px 0}
+ #view{margin-inline:0;padding:0}
+ .app-member{padding:18px 15px;margin-bottom:22px}
+ #view .app-member .focus-bar strong{font-size:20px}
+ #view .app-member .focus-bar{margin-bottom:18px}
+ #view .view-switch{margin-bottom:22px}
+ #dashboard{gap:22px}
+ .dash-section{padding:20px 15px}
+ .dash-section h2{font-size:19px;margin-bottom:17px}
+ .dash-condition{gap:7px;padding:7px 5px}
+ .dash-condition>span:first-child{font-size:12px}
+ .dash-condition strong{font-size:18px}
+ .dash-state{font-size:12px}
+ .dash-sides{gap:10px}
+ .dash-side,.dash-side.is-smaller{padding:14px 10px;gap:3px}
+ .dash-side-title{font-size:15px}
+ .dash-point{font-size:clamp(20px,6.3vw,30px)}
+ .dash-side-link{font-size:13px;padding-top:10px}
+ .dash-small-label{font-size:12px}
+ .dash-gap{padding:14px 9px}
+ .dash-gap strong{font-size:17px}
+ .dash-goal-label{margin-bottom:16px}
+ .dash-note{font-size:13px}
+ .dash-menu>summary{min-height:64px;font-size:15px}
+ .dash-menu-info{font-size:12px}
+ #view .sheet-instructions{padding:12px 8px;gap:12px 6px}
+}
+.preview-sides{position:relative;margin-top:24px;padding-top:8px}.preview-sides:before{content:"";position:absolute;left:25%;right:25%;top:-8px;height:16px;border-top:1px solid #9eafa1;border-left:1px solid #9eafa1;border-right:1px solid #9eafa1;pointer-events:none}.preview-sides:after{content:"";position:absolute;left:50%;top:-24px;height:16px;border-left:1px solid #9eafa1;pointer-events:none}
 </style></head><body>
-<header><div class="headline"><div><h1>組織ポイント比較ビューア</h1><p>左右のポイントと紹介状況を見比べる</p></div><div class="font-controls" role="group" aria-label="文字の大きさ"><span>文字</span><button id="fontNormal" type="button" aria-pressed="true">標準</button><button id="fontLarge" type="button" aria-pressed="false">大きく</button></div></div></header>
+<header><div class="headline"><div><h1>組織ポイント比較ビューア</h1></div><div class="font-controls" role="group" aria-label="文字の大きさ"><span>文字</span><button id="fontNormal" type="button" aria-pressed="true">標準</button><button id="fontLarge" type="button" aria-pressed="false">大きく</button></div></div></header>
 <main><section class="panel" id="importPanel">
 <div class="import-hero">
-<div class="service-intro">
-<p class="service-label">E-Serviceの組織図を見やすくする補助ツール</p>
-<h2>ポイントの流れが、ひと目でわかる。</h2>
-<p class="import-lead">公式のE-Serviceで確認できる組織図を、左右のポイントを比較しやすい画面に並べ直します。自己購入、アクティブ紹介者、ポイントのつながりを確認できます。</p>
-<div class="service-important"><strong>最新の組織図を見るには、毎回データの取得が必要です。</strong><p>E-Serviceとは連携せず、自動更新されません。正式なポイント・資格・ボーナスは公式で確認してください。</p></div>
-</div><h2 class="import-action-title">組織データを読み込む</h2>
-<p class="import-lead">取得したファイルをお持ちの方はこちら。</p>
-<div class="import-actions"><button id="pick" type="button"><span class="pick-icon" aria-hidden="true">＋</span>ファイルを選択</button><input type="file" id="file" accept=".html,.htm,.txt" hidden><button id="clear" type="button" disabled>データを消去</button></div>
-<p class="import-format">HTML・TXT対応</p><p class="import-privacy"><span aria-hidden="true">🔒</span> 会員データは端末内で処理します。送信・保存はしません。</p>
-<div id="error" role="alert"></div><div id="info" class="muted"></div><div class="service-preview"><div class="service-example" aria-label="表示例（架空のデータ）">
-<p>左右比較のイメージ（架空データ）</p><div class="preview-dash"><div><small>自己購入</small><strong>12,000 PT</strong></div><div class="preview-sides"><div><small>左グループ</small><strong>48,000 PT</strong></div><div><small>右グループ</small><strong>32,000 PT</strong><span>少ない側</span></div></div></div>
+<section class="entry-section entry-main" aria-labelledby="entryTitle"><h2 id="entryTitle">E-Serviceの組織図を<br class="mobile-break">見やすくするツール</h2><div class="entry-refresh"><span class="refresh-icon" aria-hidden="true">↻</span><div><strong>最新データは毎回取得してください</strong><p>公式サイトとは連携せず、自動更新されません。</p></div></div>
+<div class="entry-load"><h3>ファイルを読み込む</h3><div class="import-actions"><button id="pick" type="button"><span class="pick-icon" aria-hidden="true">＋</span>ファイルを選択</button><input type="file" id="file" accept=".html,.htm,.txt" hidden><button id="clear" type="button" disabled>データを消去</button></div><p class="import-format">HTML・TXT対応</p><p class="import-privacy">会員データは端末内のみで処理・表示し、送信・保存しません。</p><div id="error" role="alert"></div><div id="info" class="muted"></div></div></section>
+<section class="entry-section" aria-labelledby="previewTitle"><h2 id="previewTitle">表示イメージ</h2><div class="service-example" aria-label="表示例（架空のデータ）">
+<div class="preview-dash"><div><small>自己購入</small><strong>12,000 PT</strong></div><div class="preview-sides"><div><small>左グループ</small><strong>48,000 PT</strong></div><div><small>右グループ</small><strong>32,000 PT</strong><span>少ない側</span></div></div></div>
+</div><p class="preview-caption">架空のデータによる表示例</p></section>
+<section class="entry-section" aria-labelledby="flowTitle"><h2 id="flowTitle">利用の流れ</h2><div class="service-flow"><div><b>1</b><span>公式E-Service<br>データ取得</span></div><span aria-hidden="true">→</span><div><b>2</b><span>ファイルを<br>読み込む</span></div><span aria-hidden="true">→</span><div><b>3</b><span>組織の状況を<br>確認する</span></div></div></section>
 </div>
-<div class="service-flow"><div><b>1</b><span>公式E-Serviceで<br>データを取得</span></div><span aria-hidden="true">→</span><div><b>2</b><span>ここでファイルを<br>読み込む</span></div><span aria-hidden="true">→</span><div><b>3</b><span>左右の状況を<br>確認する</span></div></div>
-</div>
-</div>
-<details class="guide" id="guide" open><summary><span>ファイルの作り方</span><small>初めての方・最新データを取り直す方はこちら</small></summary>
+<details class="guide" id="guide" open><summary><span>ファイルの準備</span><small>パソコンで操作してください</small></summary>
 <div class="wizard">
-<div class="wizard-top"><strong>パソコンで準備</strong><span>5つの手順</span></div>
 
-<section class="wizard-step" data-step="0"><h3>① 組織図を開こう</h3><p>E-Serviceにログインして、メニューの「組織図」を押します。</p>
+
+<section class="wizard-step" data-step="0"><h3>① 組織図を開く</h3><p>E-Serviceにログインして、メニューの「組織図」を押します。</p>
 <div class="walk-visual"><div class="walk-screen"><div class="walk-title">組織図の検索条件</div><div class="walk-field"><span>表示形式</span><b class="walk-mark">● リスト型</b></div><div class="walk-field"><span>月度・対象者</span><b>確認したい対象を選ぶ</b></div><div class="walk-field"><span>抽出階層</span><b class="walk-mark">できるだけ大きい数</b></div><div class="walk-action">検索する</div></div></div>
 <p class="walk-tip"><strong>大事：</strong>全階層が選べるなら全階層を。選べない場合は最大の階層にしてください。</p><a class="walk-link" href="https://kynkyo1102-lgtm.github.io/salon-order/eservice-organization-route.html?topic=open" target="_blank" rel="noopener noreferrer">組織図の開き方を詳しく見る ↗</a></section>
-<section class="wizard-step" data-step="1"><h3>② 「検証」を開こう</h3><p>リストが表示されたら、パソコンのマウスで画面を右クリックします。</p>
+<section class="wizard-step" data-step="1"><h3>② 「検証」を開く</h3><p>リストが表示されたら、パソコンのマウスで画面を右クリックします。</p>
 <div class="walk-visual"><div class="walk-screen walk-browser"><div class="walk-title">リスト型組織図（イメージ）</div><div class="walk-table"><span>会員名</span><span>自己購入PT</span><span>サンプル A</span><span>10,000</span><span>サンプル B</span><span>0</span></div><div class="walk-context"><div>戻る</div><div>再読み込み</div><div>印刷</div><div class="walk-mark">検証</div></div><span class="walk-click">右クリック</span></div></div><p>出てきたメニューの一番下付近にある <strong>「検証」</strong> を押します。</p><p class="muted">Chrome・Edgeの場合。ブラウザによって位置は異なります。</p></section>
-<section class="wizard-step" data-step="2"><h3>③ 画面の中身をコピーしよう</h3><p>文字がたくさん出てきても大丈夫。次の場所だけ探してください。</p>
+<section class="wizard-step" data-step="2"><h3>③ HTMLをコピーする</h3><p>Elements（要素）の一番上にあるHTMLを選びます。</p>
 <div class="walk-visual"><div class="walk-screen"><div class="walk-tabs"><b class="walk-mark">Elements（要素）</b><span>Console</span></div><div class="walk-code"><b class="walk-mark">&lt;html&gt;</b><span>　&lt;head&gt; …</span><span>　&lt;body&gt; …</span></div><div class="walk-arrow">最上部の &lt;html&gt; を右クリック ↓</div><div class="walk-menu"><span>Copy（コピー）　›</span><b class="walk-mark">Copy outerHTML</b></div></div></div>
 <p><strong>Copy → Copy outerHTML</strong> を押したらコピー完了です。別フレームの場合はリストを含む &lt;html&gt; を選んでください。</p></section>
-<section class="wizard-step" data-step="3"><h3>④ コピーした内容を保存しよう</h3><p>メモ帳などを開き、コピーした文字を貼り付けます。</p>
+<section class="wizard-step" data-step="3"><h3>④ テキストファイルに保存</h3><p>メモ帳などを開き、コピーした文字を貼り付けます。</p>
 <div class="walk-visual"><div class="walk-screen"><div class="walk-title">メモ帳</div><div class="walk-code"><span>&lt;html&gt;…</span><span>&lt;table&gt;…</span><span>&lt;/html&gt;</span></div><div class="walk-arrow">「名前を付けて保存」を選ぶ ↓</div><div class="walk-field"><span>ファイル名</span><b class="walk-mark">好きな名前</b></div><div class="walk-field"><span>文字コード</span><b>UTF-8</b></div><div class="walk-action">保存</div></div></div>
 <p>ファイル名は何でもOK。テキスト（.txt）形式で保存してください。</p></section>
-<section class="wizard-step" data-step="4"><h3>⑤ ファイルを読み込もう</h3><p>さっき保存したTXTファイルを選びます。</p>
+<section class="wizard-step" data-step="4"><h3>⑤ ファイルを読み込む</h3><p>さっき保存したTXTファイルを選びます。</p>
 <div class="walk-visual"><div class="walk-screen"><div class="walk-file">TXT<br><strong>保存したファイル</strong></div><div class="walk-arrow">↓</div><div class="walk-action">組織ポイント一覧</div><div class="walk-table"><span>会員名</span><span>自己購入PT</span><span>サンプル A</span><span>10,000</span><span>サンプル B</span><span>0</span></div></div></div>
 <button id="pickAgain" type="button" class="wizard-primary">ファイルを選択する</button><p class="muted">スマホで見る場合は、自分の端末へ安全に移したファイルを選んでください。</p></section>
 <p class="muted walk-caption">画面は説明用のイメージです。</p>
 </div><details class="privacy-detail"><summary>取得範囲と個人情報について</summary><p>読み込めるのはE-Serviceで表示したポジションだけです。最大階層でも続きがある場合は、頂点者を切り替えて別途取得してください。</p><p>公式のCSVダウンロード機能やスマホだけでのHTML取得は未確認です。取得したファイルは個人情報を含むので、共有・公開せず、不用になったら削除してください。</p></details></details>
 </section><section class="panel" id="view" hidden>
-<details class="app-data" id="appData"><summary><span id="sourceSummary">読み込んだデータ</span><span class="app-data-action">データ設定 ▾</span></summary><div class="app-data-content"><p>自動更新されません。最新データはE-Serviceから取り直してください。</p><div id="coverage" class="coverage-callout" hidden role="status"></div><div class="app-data-buttons"><button id="appPick" type="button">ファイルを選び直す</button><button id="appClear" type="button">データを消去</button></div></div></details><div class="focus-bar"><div class="tools"><div><span class="focus-label">現在のポジション</span><strong id="focusName"></strong></div><button id="backRoot" type="button" hidden>最初の組織へ戻る</button></div><div class="stats" id="stats"></div></div>
-<div class="search-box" id="searchBox"><div class="tools"><label id="searchLabel" class="app-search-label" for="search">会員を切り替える</label><input type="search" id="search" autocomplete="off" placeholder="会員番号・名前で検索" aria-label="会員番号・名前で検索" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"></div><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><div class="view-switch" role="group" aria-label="表示形式"><button id="overviewMode" type="button" aria-pressed="true">左右比較</button><button id="listMode" type="button" aria-pressed="false"><span aria-hidden="true">▤</span> 一覧表</button><button id="mapMode" type="button" aria-pressed="false"><span aria-hidden="true">▦</span> マップ</button></div>
+<details class="app-data" id="appData"><summary><span id="sourceSummary">読み込んだデータ</span><span class="app-data-action">データ設定 ▾</span></summary><div class="app-data-content"><p>自動更新されません。最新データはE-Serviceから取り直してください。</p><div id="coverage" class="coverage-callout" hidden role="status"></div><div class="app-data-buttons"><button id="appPick" type="button">ファイルを選び直す</button><button id="appClear" type="button">データを消去</button></div></div></details><section class="app-member" aria-label="表示中の会員"><div class="focus-bar"><div class="tools"><div><span class="focus-label">表示中の会員</span><strong id="focusName"></strong></div><button id="backRoot" type="button" hidden>最初の組織へ戻る</button></div><div class="stats" id="stats"></div></div>
+<div class="search-box" id="searchBox"><div class="tools"><label id="searchLabel" class="app-search-label" for="search">会員を切り替える</label><input type="search" id="search" autocomplete="off" placeholder="会員番号・名前で検索" aria-label="会員番号・名前で検索" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"></div><div id="suggestions" class="suggestions" role="listbox" hidden></div></div></section><div class="view-switch" role="group" aria-label="表示形式"><button id="overviewMode" type="button" aria-pressed="true">左右比較</button><button id="listMode" type="button" aria-pressed="false"><span aria-hidden="true">▤</span> 一覧表</button><button id="mapMode" type="button" aria-pressed="false"><span aria-hidden="true">▦</span> マップ</button></div>
 <details class="filter-details"><summary><span aria-hidden="true">☰</span> 絞り込み・並べ替え <span class="filter-indicator" id="filterIndicator" hidden>設定中</span></summary><div class="filters"><label>表示する傘下<select id="branch"><option value="">左右すべて</option><option value="L">頂点の左傘下</option><option value="R">頂点の右傘下</option></select></label><label>活動状況<select id="filter"><option value="">すべて</option><option value="buy">自己購入あり</option><option value="noBuy">自己購入なし</option><option value="own10">自己購入10,000PT以上</option><option value="ownUnder10">自己購入10,000PT未満</option><option value="intro">アクティブ紹介者あり</option><option value="intro2">アクティブ紹介者2人以上</option><option value="active">会員資格あり</option><option value="inactive">会員資格なし（退会を除く）</option><option value="risk">今月が購入期限</option></select></label><label>並べ替え<select id="sort"><option value="">組織順</option><option value="id">会員番号順</option><option value="intro">アクティブ紹介者数が多い順</option><option value="own">自己購入PTが多い順</option><option value="left">左傘下PTが多い順</option><option value="right">右傘下PTが多い順</option><option value="min">少ない側の傘下PTが多い順</option></select></label></div>
 <div class="checkline"><label><input id="hideRetired" type="checkbox" checked>退会を非表示</label><label><input id="directOnly" type="checkbox">直紹介のみ</label><button id="reset" type="button">条件をリセット</button></div></details>
 <section id="overviewWrap" class="overview-wrap" aria-label="左右比較"><div id="dashboard"></div></section><div id="branchContext" class="branch-context" hidden><strong id="branchContextLabel"></strong><button id="branchReset" type="button">左右すべてを見る</button></div><div class="data-status"><strong id="status" aria-live="polite"></strong><span id="directInfo"></span><span id="riskInfo"></span></div><div class="data-legend"><span><i class="active-swatch" aria-hidden="true"></i>緑の会員：自己購入10,000PT以上</span><span><b>★</b> 直紹介</span><span><b class="legend-warn">⚠</b> 今月が購入期限</span><span><b>退</b> 退会</span></div>
@@ -543,17 +692,17 @@ function dashMenu(key,title,detail,opened){const d=el('details',undefined,'dash-
 function renderDashboard(scope,root){
  const box=$('dashboard');const same=box.dataset.root===root.id;const opened=new Set(same?Array.from(box.querySelectorAll('details[open]'),d=>d.dataset.key):[]);box.dataset.root=root.id;box.replaceChildren();const frag=document.createDocumentFragment();
  const own=num(root.own),left=num(root.left),right=num(root.right),intro=num(root.intro),valid=yes(root.qual),knownQual=valid||root.qual==='×'||retired(root),allKnown=Number.isFinite(left)&&Number.isFinite(right);
- const condition=dashSection('現在のポイント');const checks=el('div',undefined,'dash-conditions');checks.append(dashCondition('自己購入',value(root,'own')+' PT',Number.isFinite(own)?own>=10000:null),dashCondition('ACT紹介者',Number.isFinite(intro)?intro+'人':'—',Number.isFinite(intro)?intro>=1:null),dashCondition('会員資格',valid&&!retired(root)?'有効':knownQual?'無効':'—',knownQual?valid&&!retired(root):null));condition.append(checks);
- const compare=el('div',undefined,'dash-compare');compare.append(el('h3','左右のグループポイント'),el('p','タップするとグループの会員一覧を開きます。','dash-subtitle'));
+ const condition=dashSection('基本条件');const checks=el('div',undefined,'dash-conditions');checks.append(dashCondition('自己購入',value(root,'own')+' PT',Number.isFinite(own)?own>=10000:null),dashCondition('ACT紹介者',Number.isFinite(intro)?intro+'人':'—',Number.isFinite(intro)?intro>=1:null),dashCondition('会員資格',valid&&!retired(root)?'有効':knownQual?'無効':'—',knownQual?valid&&!retired(root):null));condition.append(checks,el('p','取得データ上の目安です。','dash-note'));frag.append(condition);
+ const compare=dashSection('左右のグループポイント');
  const sideGrid=el('div',undefined,'dash-sides'),scale=Math.max(1,Number.isFinite(left)?left:0,Number.isFinite(right)?right:0);
  for(const [side,label,pt,other] of [['L','左グループ',left,right],['R','右グループ',right,left]]){const d=dashButton('',()=>dashSideList(side),'dash-side dash-side-button'+(allKnown&&pt<other?' is-smaller':''));d.setAttribute('aria-label',label+'の会員一覧を見る');d.append(el('span',label,'dash-side-title'),el('strong',fmt(pt),'dash-point'),el('span','PT','dash-unit'));const track=el('div',undefined,'dash-track'),bar=el('div',undefined,'dash-bar');bar.style.width=(Number.isFinite(pt)?pt/scale*100:0)+'%';track.append(bar);d.append(track);d.append(el('span',allKnown&&pt<other?'少ない側':allKnown&&pt===other?'同じポイント':'','dash-small-label'));d.append(el('span','会員一覧を見る ›','dash-side-link'));sideGrid.append(d)}
- compare.append(sideGrid);if(allKnown){const diff=el('div',undefined,'dash-difference');diff.append(el('span','左右の差'),el('b',fmt(Math.abs(left-right))+' PT'));compare.append(diff)}condition.append(compare,el('p','表示はポジション単位の取得データです。正式な取得条件はE-Serviceで確認してください。','dash-note'));frag.append(condition);
+ compare.append(sideGrid);if(allKnown){const diff=el('div',undefined,'dash-difference');diff.append(el('span','左右の差'),el('b',fmt(Math.abs(left-right))+' PT'));compare.append(diff)}frag.append(compare);
  const target=dashSection('売上基準までの差');const label=el('label','比べる基準','dash-goal-label'),select=el('select');select.setAttribute('aria-label','売上基準');for(const [v,t] of goals){const o=el('option',t);o.value=v;select.append(o)}select.value=dashGoal;select.onchange=()=>{dashGoal=select.value;renderDashboard(scope,root)};label.append(select);target.append(label);
  const goal=Number(dashGoal),grid=el('div',undefined,'dash-sides');for(const [label,pt] of [['左',left],['右',right]]){const d=el('div',undefined,'dash-gap');d.append(el('span',label+'グループ'),el('strong',Number.isFinite(pt)?pt>=goal?'売上基準達成':'あと '+fmt(goal-pt)+' PT':'未確認',Number.isFinite(pt)&&pt>=goal?'dash-positive':''));grid.append(d)}target.append(grid);
- const selectedGoal=goals.find(g=>g[0]===dashGoal);target.append(el('p','必要ACT紹介者数の目安：'+(selectedGoal?.[2]||1)+'人以上。売上基準との差のみを表示します。','dash-note'));const extra=el('details',undefined,'dash-disclosure');extra.append(el('summary','判定について'),el('p','繰越・本店と支店の合算・系列条件・資格等は別途確認が必要です。ボーナスや昇格の確定判定ではありません。','dash-note'));target.append(extra);frag.append(target);
+ const selectedGoal=goals.find(g=>g[0]===dashGoal);target.append(el('p','必要ACT紹介者数の目安：'+(selectedGoal?.[2]||1)+'人以上','dash-note'));const extra=el('details',undefined,'dash-disclosure');extra.append(el('summary','判定について'),el('p','表示は取り込んだポジション単位の数値です。繰越・本店と支店の合算・系列条件・資格等は別途確認が必要です。正式な取得条件はE-Serviceで確認してください。ボーナスや昇格の確定判定ではありません。','dash-note'));target.append(extra);frag.append(target);
  const found=rows.filter(r=>r.id!==root.id&&r.sponsorId===root.id&&!retired(r));const known=rows.some(r=>r.sponsorId!==undefined);const related=dashMenu('direct','直紹介した会員',known?found.length+'件':'未確認',opened);related.append(el('p',known?'読み込んだ範囲で確認できた直紹介：'+found.length+'件（退会を除く）':'紹介関係を確認できる情報がありません。','dash-subtitle'));related.append(el('p','配置の左右とは別の関係です。✓ は自己購入10,000PT以上。公式のアクティブ紹介者数は上の数値を確認してください。','dash-note'));const directList=el('div',undefined,'dash-members');for(const r of found)directList.append(dashMember(r,''));related.append(directList);const menus=el('div',undefined,'dash-menu-group');menus.append(related);
  const flow=dashMenu('flow','ポイントの流れ','上位への経路',opened);flow.append(el('p','配置上のつながりを、選んだ会員から上位へたどります。','dash-subtitle'));const meta=listTreeMeta(rows);let current=rows.find(r=>r.id===root.id);const chain=el('div',undefined,'dash-chain');if(current){chain.append(dashMember(current,'選択中'));let m=meta.get(current.id),count=0;while(m?.parent&&count<100){const parent=m.parent;const arrow=el('div','↓ 上位の'+(current.side==='L'?'左':current.side==='R'?'右':'不明')+'グループにつながる','dash-chain-arrow');chain.append(arrow,dashMember(parent,'上位'));current=parent;m=meta.get(parent.id);count++}if(count===0)chain.append(el('p','取得範囲の頂点です。ほかの会員を選ぶと、その人から上位へのつながりを表示します。','dash-note'))}flow.append(chain,el('p','配置経路の表示です。実際の計上額やボーナスを計算するものではありません。','dash-note'));menus.append(flow);
- const m=listTreeMeta(scope);const next=scope.slice(1).filter(r=>m.get(r.id)?.parent?.id===root.id);const children=dashMenu('children','直下のポジション',next.length+'件',opened);if(next.length){for(const r of next)children.append(dashMember(r,r.side==='R'?'右':'左'))}else children.append(el('p','取得範囲に直下のポジションはありません。','dash-note'));menus.append(children);frag.append(menus);
+ const m=listTreeMeta(scope);const next=scope.slice(1).filter(r=>m.get(r.id)?.parent?.id===root.id);const children=dashMenu('children','直下のポジション',next.length+'件',opened);if(next.length){for(const r of next)children.append(dashMember(r,r.side==='R'?'右':'左'))}else children.append(el('p','取得範囲に直下のポジションはありません。','dash-note'));menus.append(children);const relations=dashSection('紹介・配置関係');relations.className+=' relations-section';relations.append(menus);frag.append(relations);
  box.replaceChildren(frag);
 }
 function render(){if(!rows.length)return;const scope=scopedRows(rows,rootId),root=scope[0];$('sourceSummary').textContent=(sourceMonth===null?'月度不明':sourceLabel(sourceMonth))+' ・ '+rows.length+'件';$('focusName').textContent=root.name+'（'+root.id+'）';$('focusName').className=activePurchase(root)?'active-identity':'';$('focusName').title=activePurchase(root)?activeHint:'';$('backRoot').hidden=!rootId;

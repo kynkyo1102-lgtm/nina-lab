@@ -18,7 +18,7 @@ function htmlParts(bytes){
  else b=latinToBytes(data);
  parts.push(decodeText(b,charset?.[1]||charset?.[2]));
  }
- for(const line of lines){if(line==='--'+key||line==='--'+key+'--'){if(body!==null)add(body.join('\n'));body=line.endsWith('--')?null:[]}else if(body!==null)body.push(line)}
+ for(const line of lines){if(line==='--'+key||line==='--'+key+'--'){if(body!==null)add(body.join('\n'));body=line==='--'+key+'--'?null:[]}else if(body!==null)body.push(line)}
  if(body!==null)add(body.join('\n'));return parts;
 }
 function inspect(text){

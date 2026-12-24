@@ -1,0 +1,41 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>組織図保存ファイルの検証</title><style>*{box-sizing:border-box}body{font:16px/1.7 system-ui,sans-serif;color:#26382b;background:#f3f5f3;margin:0;padding:24px 16px}main{max-width:620px;margin:auto;background:white;border:1px solid #d3dcd5;padding:24px;border-radius:16px}h1{font-size:24px;line-height:1.4;margin:0 0 16px}p{margin:14px 0}button{font:700 18px system-ui;background:#2d6745;color:white;padding:18px;border:0;border-radius:10px;width:100%;margin:10px 0}dl{display:grid;grid-template-columns:1fr auto;gap:12px;border-top:1px solid #ddd;padding-top:16px}dt,dd{margin:0}dd{font-weight:700}#result{white-space:pre-wrap;font-weight:700;color:#2d6745}small{color:#647168}.warn{color:#9a4822}</style><main><h1>組織図保存ファイルの検証</h1><p>Chromeのダウンロード機能で保存したページを選んでください。</p><p><strong>名前や会員番号は表示しません。</strong> ファイルの解析と件数確認はこの端末だけで行います。外部送信や保存はしません。</p><button id="pick">保存したファイルを選択</button><input type="file" id="file" hidden><p id="result" role="status"></p><dl id="details" hidden></dl><small>検証専用ページ。正式なビューアにはまだ対応していません。個人情報を含む保存ファイルは共有せず、不要になったら削除してください。</small></main><script>
+const $=id=>document.getElementById(id);
+const bytesToLatin=b=>{let s='';for(let i=0;i<b.length;i+=16384)s+=String.fromCharCode(...b.subarray(i,i+16384));return s};
+const latinToBytes=s=>Uint8Array.from(s,c=>c.charCodeAt(0)&255);
+function decodeText(bytes,charset){if(charset){try{return new TextDecoder(charset).decode(bytes)}catch{}}try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{return new TextDecoder('shift_jis').decode(bytes)}}
+function htmlParts(bytes){
+ const raw=bytesToLatin(bytes).replace(/\r\n/g,'\n');
+ const begin=raw.indexOf('\n\n'),head=begin>=0?raw.slice(0,begin):'';
+ const unfolded=head.replace(/\n[ \t]+/g,' ');
+ const boundary=unfolded.match(/boundary\s*=\s*(?:"([^"]+)"|([^;\s]+))/i);
+ if(!boundary)return [decodeText(bytes)];
+ const key=boundary[1]||boundary[2],parts=[];
+ const lines=raw.split('\n');let body=null;
+ function add(x){if(!x)return;const at=x.indexOf('\n\n');if(at<0)return;const h=x.slice(0,at).replace(/\n[ \t]+/g,' ');if(!/content-type:\s*(?:text\/html|application\/xhtml\+xml)\b/i.test(h))return;
+ const charset=h.match(/charset\s*=\s*(?:"([^"]+)"|([^;\s]+))/i),enc=h.match(/content-transfer-encoding:\s*([^\s;]+)/i)?.[1]?.toLowerCase();let data=x.slice(at+2);
+ let b;if(enc==='base64'){try{b=latinToBytes(atob(data.replace(/\s/g,'')))}catch{return}}
+ else if(enc==='quoted-printable'){data=data.replace(/=\n/g,'').replace(/=([\da-f]{2})/gi,(_,v)=>String.fromCharCode(parseInt(v,16)));b=latinToBytes(data)}
+ else b=latinToBytes(data);
+ parts.push(decodeText(b,charset?.[1]||charset?.[2]));
+ }
+ for(const line of lines){if(line==='--'+key||line==='--'+key+'--'){if(body!==null)add(body.join('\n'));body=line.endsWith('--')?null:[]}else if(body!==null)body.push(line)}
+ if(body!==null)add(body.join('\n'));return parts;
+}
+function inspect(text){
+ const t=document.createElement('template');t.innerHTML=text;const root=t.content;
+ const left=Array.from(root.querySelectorAll('tr[id^="Lrow_"]')).filter(l=>/^Lrow_\d+$/.test(l.id));
+ const right=new Map(Array.from(root.querySelectorAll('tr[id^="Rrow_"]')).map(r=>[r.id.slice(5),r]));
+ let valid=0,sponsor=0;for(const l of left){const i=l.id.slice(5),r=right.get(i);
+ const name=l.querySelector('.node-name')?.textContent.trim();
+ if(/^\d+\s+.+?\s*［[LR]］$/.test(name||'')&&Number.isInteger(Number(l.dataset.level))&&r?.querySelectorAll('td').length===15)valid++;
+ if(Array.from(l.querySelectorAll('a[href]')).some(a=>/^javascript:list\.rowSelect\(\d+\);?$/.test(a.getAttribute('href'))))sponsor++;
+ }
+ const scriptCount=Array.from(root.querySelectorAll('script')).reduce((n,s)=>n+Array.from(s.textContent.matchAll(/\blist\.addNode\(/g)).length,0);
+ return {left:left.length,right:right.size,valid,sponsor,scriptCount,month:!!root.querySelector('.top-box .message')};
+}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;$('result').textContent='確認中…';$('details').hidden=true;try{if(f.size>100*1024*1024)throw Error('ファイルが大きすぎます');const parts=htmlParts(new Uint8Array(await f.arrayBuffer())),stats=parts.map(inspect).sort((a,b)=>b.valid-a.valid||b.left-a.left),best=stats[0]||{left:0,right:0,valid:0,sponsor:0,scriptCount:0,month:false};
+ $('result').textContent=best.valid>0?'基本データを読み取れました！':'組織図のデータを確認できませんでした。';
+ const d=$('details');d.replaceChildren();for(const [k,v] of [['HTMLパート数',parts.length],['組織図の左行',best.left+'件'],['組織図の右行',best.right+'件'],['読み取り可能なポジション',best.valid+'件'],['紹介者へのリンク',best.sponsor+'件'],['紹介関係の補助情報',best.scriptCount+'件'],['月度情報',best.month?'あり':'なし']]){const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;d.append(a,b)}d.hidden=false;
+ }catch(e){$('result').textContent='確認できませんでした：'+e.message}$('file').value=''};
+</script></html>

@@ -1,1 +1,0 @@
-const menu=document.getElementById('siteMenu'),toggle=document.getElementById('menuToggle');toggle.onclick=()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))};

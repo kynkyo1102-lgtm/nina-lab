@@ -3,133 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7dce8">
+<meta name="theme-color" content="#f8e3ec">
 <title>新着メールがあります。</title>
 <style>
-:root{--pink:#e9a9c5;--pink2:#f7dce8;--pink3:#c9799f;--silver:#c9cbd0;--ink:#4c3944;--lcd:#e9f2df;--lcd-ink:#52634c}
+:root{--pink:#e9abc4;--pink-light:#fff0f6;--pink-dark:#b9688d;--metal:#c7c5ca;--lcd:#eaf2df;--lcd-ink:#4d6048}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;background:radial-gradient(circle at 50% 20%,#fff 0,#fff4f8 35%,#f2dbe5 100%);font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:22px 14px}
-.page{width:min(100%,430px);text-align:center}
-.kicker{font-size:11px;letter-spacing:.22em;color:#9b7184;margin-bottom:12px}
-h1{font-size:18px;font-weight:600;letter-spacing:.08em;margin:0 0 18px}
-.phone-wrap{perspective:1000px;width:min(100%,300px);margin:0 auto 18px;filter:drop-shadow(0 18px 16px #9d668033)}
-.phone{position:relative;width:100%;margin:auto}
-.outer{width:190px;height:300px;margin:auto;border:2px solid #b9aab2;border-radius:27px;background:linear-gradient(115deg,#fff3f8 0%,#e7a9c5 24%,#f9dce8 49%,#d58cab 75%,#fff0f6 100%);box-shadow:inset 2px 2px 4px #fff, inset -3px -3px 7px #a65d7c55,0 5px 9px #8e526633;position:relative;padding:12px;transition:transform .55s ease,opacity .4s}
-.outer:before{content:"";position:absolute;inset:7px;border:1px solid #ffffff99;border-radius:21px;pointer-events:none}
-.outer-screen{height:100%;border-radius:16px;background:linear-gradient(145deg,#f8e7ee,#c783a1);border:1px solid #a96c87;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#70485b}
-.brand{font-size:11px;letter-spacing:.2em;font-weight:bold}
-.subscreen{width:118px;height:42px;border:3px solid #a8a2a8;border-radius:7px;background:linear-gradient(#e8f3e4,#cbdcc4);box-shadow:inset 0 1px 5px #71816b55;display:grid;place-items:center;font-size:11px;color:#50634d}
-.camera{position:absolute;top:15px;right:25px;width:7px;height:7px;border-radius:50%;background:#65536a;box-shadow:0 0 0 2px #e8c6d5}
-.hinge{height:13px;width:175px;margin:-1px auto;background:linear-gradient(#9c8b95,#f7dce8 45%,#a88d9a);border-radius:0 0 8px 8px;border:1px solid #b99eaa;border-top:0;position:relative;z-index:2}
-.inner{width:260px;margin:-1px auto 0;padding:12px 13px 14px;border:2px solid #b9aab2;border-radius:18px 18px 25px 25px;background:linear-gradient(120deg,#fff0f6,#e6a6c2 38%,#f9dce8 70%,#d48aa9);box-shadow:inset 2px 2px 4px #fff,inset -3px -3px 7px #a65d7c55;transform-origin:top;transition:opacity .45s,transform .55s}
-.phone.closed .inner,.phone.closed .hinge{opacity:0;transform:rotateX(-90deg);pointer-events:none;height:0;margin:0;padding:0;border:0}
-.phone.closed .outer{height:300px}
-.phone.open .outer{height:68px;width:260px;border-radius:15px 15px 8px 8px;padding:5px 12px}
-.phone.open .outer-screen{border-radius:8px;flex-direction:row;gap:10px}
-.phone.open .outer-screen .brand{font-size:9px}
-.phone.open .subscreen{width:75px;height:30px;font-size:9px}
-.phone.open .camera{top:9px;right:18px}
-.phone.open .hinge{height:9px;width:245px}
-.screen{height:142px;background:linear-gradient(150deg,#f5faef,#dce9d3);border:4px solid #8d8790;border-radius:7px;box-shadow:inset 0 0 8px #87947d66;padding:7px 9px;color:var(--lcd-ink);text-align:left;position:relative;overflow:hidden}
-.status{display:flex;justify-content:space-between;font-size:9px;border-bottom:1px solid #9aaa91;padding-bottom:4px}
-.lcd-content{height:99px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:5px}
-.lcd-title{font-size:17px;font-weight:bold;letter-spacing:.06em}
-.lcd-sub{font-size:10px}
-.keys{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px 12px;margin:11px auto 0;width:190px}
-.key{height:25px;border-radius:12px;border:1px solid #b7839b;background:linear-gradient(#fff5f9,#d88eae);box-shadow:0 2px 2px #9d587455;color:#75465c;font-size:10px;display:grid;place-items:center;text-shadow:0 1px #fff}
-.key.center{background:linear-gradient(#fff,#d5b7c5);font-weight:bold}
-.softkeys{display:flex;justify-content:space-between;font-size:9px;color:#75465c;margin:8px 7px 0}
-.action{appearance:none;border:0;border-radius:999px;background:#b9688e;color:white;padding:13px 25px;font-size:14px;letter-spacing:.06em;box-shadow:0 4px 0 #8e4b6b;cursor:pointer}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 12%,#fff 0,#fff7fa 42%,#eed5e0 100%);font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:#59424d;display:flex;justify-content:center;padding:28px 14px 40px}
+.page{width:min(100%,390px);text-align:center}
+.kicker{font-size:10px;letter-spacing:.2em;color:#a17b8b;margin:0 0 9px}
+h1{font-size:17px;font-weight:600;letter-spacing:.08em;margin:0 0 22px}
+.stage{perspective:1100px;width:220px;margin:0 auto 20px;filter:drop-shadow(0 18px 17px #8d52652b)}
+.phone{width:220px;position:relative}
+.lid{height:270px;width:220px;position:relative;transform-origin:bottom center;transform:rotateX(0);transition:transform .9s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d;z-index:2}
+.phone.open .lid{transform:rotateX(0deg)}
+.lid-front,.lid-inside{position:absolute;inset:0;border:2px solid #b98ba0;border-radius:25px 25px 8px 8px;background:linear-gradient(120deg,#fff4f8 0%,#e6a3be 24%,#fbe4ed 48%,#d58ba9 76%,#fff0f6 100%);box-shadow:inset 2px 2px 5px #fff,inset -3px -3px 8px #a45c7b55;backface-visibility:hidden}
+.lid-front{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.lid-front:before,.base:before{content:"";position:absolute;inset:7px;border:1px solid #ffffffa8;border-radius:18px;pointer-events:none}
+.logo{font-size:11px;letter-spacing:.22em;font-weight:700;color:#81556a}
+.outer-display{width:112px;height:45px;border:3px solid #aaa5aa;border-radius:7px;background:linear-gradient(#eaf3e5,#cbdcc3);box-shadow:inset 0 1px 6px #65745c66;display:grid;place-items:center;color:#53634d;font-size:11px}
+.lens{position:absolute;top:18px;right:22px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9c7d0,#38434c 65%);box-shadow:0 0 0 3px #edcbd8}
+.lid-inside{transform:rotateX(180deg);padding:17px 16px 15px;border-radius:25px 25px 8px 8px}
+.screen-frame{height:100%;padding:9px;border-radius:12px;background:linear-gradient(135deg,#e5e1e5,#a8a3aa 48%,#e8e4e8);box-shadow:inset 0 1px 3px #fff,0 1px 2px #806c77}
+.lcd{height:100%;border:2px solid #7c8279;border-radius:4px;background:var(--lcd);color:var(--lcd-ink);padding:7px 8px;text-align:left;box-shadow:inset 0 0 9px #84977a66;overflow:hidden}
+.status{height:17px;display:flex;justify-content:space-between;align-items:flex-start;font-size:9px;border-bottom:1px solid #b8c5af;padding-bottom:4px}
+.screen-content{padding-top:9px;font-size:11px;line-height:1.55}
+.screen-title{text-align:center;font-weight:bold;font-size:13px;margin:2px 0 9px}
+.mail-row{background:#d7e4cc;border:1px solid #aab99f;padding:5px 5px;margin:5px 0;font-size:10px}
+.mail-row strong{display:block;font-size:11px}
+.mail-meta{font-size:9px;color:#687b60}
+.mail-text{font-size:10px;line-height:1.65;white-space:pre-line}
+.base{height:250px;width:220px;margin-top:-2px;position:relative;border:2px solid #b98ba0;border-radius:8px 8px 27px 27px;background:linear-gradient(120deg,#fff1f6 0%,#e4a0bb 25%,#f9e0e9 52%,#d58ba9 78%,#fff0f6 100%);box-shadow:inset 2px 2px 5px #fff,inset -3px -3px 8px #a45c7b55;padding:16px 19px 15px}
+.hinge{height:12px;width:210px;margin:-1px auto 0;position:relative;z-index:3;background:linear-gradient(#927f89,#f7dce7 45%,#a98d9a);border:1px solid #ad929e;border-radius:0 0 7px 7px}
+.speaker{height:5px;width:46px;border-radius:5px;background:linear-gradient(#9d8793,#f7dce7);margin:0 auto 10px;border:1px solid #bd9eac}
+.softkeys{display:flex;justify-content:space-between;font-size:8px;color:#70475a;margin:0 2px 8px}
+.nav{width:66px;height:47px;border-radius:17px;margin:0 auto 8px;background:linear-gradient(#fff8fb,#c88aa5);border:1px solid #ae718b;box-shadow:0 2px 3px #874c6555;display:grid;place-items:center;color:#70475a;font-size:12px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 12px;width:150px;margin:auto}
+.key{height:25px;border:1px solid #b77d96;border-radius:13px;background:linear-gradient(#fff8fb,#d58eaa);box-shadow:0 2px 2px #8d4e6855;color:#75465c;font-size:10px;display:flex;align-items:center;justify-content:center;text-shadow:0 1px #fff}
+.key small{font-size:6px;margin-left:3px}
+.action{border:0;border-radius:999px;background:#b9688e;color:white;padding:12px 24px;font-size:13px;letter-spacing:.05em;box-shadow:0 4px 0 #8e4b6b;cursor:pointer}
 .action:active{transform:translateY(2px);box-shadow:0 2px 0 #8e4b6b}
-.hint{font-size:12px;color:#8d6879;min-height:20px;margin:11px 0 0}
-.mail-card{display:none;text-align:left;background:#fffdfd;border:1px solid #e8cbd8;border-radius:13px;padding:16px 17px;margin:18px auto 0;box-shadow:0 8px 24px #a96b8520;animation:rise .45s ease;max-width:390px}
-.mail-card.show{display:block}
-.mail-top{font-size:11px;color:#967587;border-bottom:1px solid #f0dfe6;padding-bottom:9px;display:flex;justify-content:space-between;gap:8px}
-.mail-subject{font-size:15px;font-weight:bold;margin:12px 0 13px}
-.mail-body{font-size:13px;line-height:2;color:#574650;white-space:pre-line}
-.signature{text-align:right;margin-top:14px;font-size:12px}
-@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-.ring{animation:ring .28s ease-in-out 5}
-@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(1.2deg)}75%{transform:rotate(-1.2deg)}}
-.foot{font-size:10px;color:#aa8998;margin-top:22px;letter-spacing:.06em}
-@media(min-width:600px){body{padding:32px}.page{width:430px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.hint{font-size:11px;color:#8d6879;min-height:18px;margin:12px 0 0}
+.mail-full{display:none;text-align:left;background:#fffdfd;border:1px solid #e8cbd8;border-radius:12px;padding:14px 16px;margin:18px auto 0;box-shadow:0 8px 24px #a96b8520}
+.mail-full.show{display:block}
+.mail-full .mail-top{font-size:10px;color:#967587;border-bottom:1px solid #f0dfe6;padding-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.mail-full .subject{font-size:14px;font-weight:bold;margin:11px 0}
+.mail-full .body{font-size:12px;line-height:1.9;white-space:pre-line}
+.signature{text-align:right;margin-top:12px;font-size:11px}
+.foot{font-size:9px;color:#aa8998;margin-top:20px;letter-spacing:.06em}
+.phone.closed .lid{transform:rotateX(-180deg)}
+.phone.closed .lid-inside{visibility:hidden}
+.phone.closed .base{border-radius:8px 8px 27px 27px}
+.phone.open .lid{transform:rotateX(0deg)}
+.phone.closed .hinge{height:5px}
+.phone.closed .base{height:0;opacity:0;overflow:hidden;padding:0;border:0}
+.phone.closed .lid-front{border-radius:25px}
+.phone.closed .lid{height:270px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <main class="page">
-  <div class="kicker">MOBILE MAIL SERVICE / 2007</div>
-  <h1>新着メールが届いています。</h1>
-  <div class="phone-wrap">
-    <div class="phone closed ring" id="phone">
-      <div class="outer">
-        <div class="outer-screen">
-          <span class="brand">FOMA</span>
-          <div class="subscreen" id="subscreen">MAIL 1</div>
-          <span class="brand">2007</span>
-        </div>
-        <span class="camera"></span>
+<p class="kicker">MOBILE MAIL SERVICE / 2007</p>
+<h1>新着メールが届いています。</h1>
+<div class="stage">
+  <div class="phone closed" id="phone">
+    <div class="lid">
+      <div class="lid-front">
+        <span class="logo">docomo</span>
+        <div class="outer-display" id="outerDisplay">新着メール 1件</div>
+        <span class="logo">FOMA</span>
+        <span class="lens"></span>
       </div>
-      <div class="hinge"></div>
-      <div class="inner">
-        <div class="screen">
-          <div class="status"><span>◀ docomo　📶</span><span>電池 ▰▰▰</span></div>
-          <div class="lcd-content" id="lcd">
-            <div class="lcd-title">新着メール 1件</div>
-            <div class="lcd-sub">メールが届きました</div>
+      <div class="lid-inside">
+        <div class="screen-frame">
+          <div class="lcd">
+            <div class="status"><span>◀ docomo　📶</span><span>▰▰▰</span></div>
+            <div class="screen-content" id="lcdContent">
+              <div class="screen-title">受信メール</div>
+              <div class="mail-row"><strong>謹賀新年</strong><span>杉本景香　01/01 0:00</span></div>
+              <div class="mail-meta">新着メール 1件</div>
+            </div>
           </div>
-        </div>
-        <div class="softkeys"><span>メール</span><span>決定</span><span>戻る</span></div>
-        <div class="keys">
-          <div class="key">MENU</div><div class="key center">▲</div><div class="key">戻る</div>
-          <div class="key">1</div><div class="key center">2</div><div class="key">3</div>
-          <div class="key">4</div><div class="key center">5</div><div class="key">6</div>
-          <div class="key">7</div><div class="key center">8</div><div class="key">9</div>
-          <div class="key">＊</div><div class="key center">0</div><div class="key">＃</div>
         </div>
       </div>
     </div>
+    <div class="hinge"></div>
+    <div class="base">
+      <div class="speaker"></div>
+      <div class="softkeys"><span>メール</span><span>決定</span><span>戻る</span></div>
+      <div class="nav">▲　●　▼</div>
+      <div class="keypad">
+        <div class="key">1 <small>あ</small></div><div class="key">2 <small>か</small></div><div class="key">3 <small>さ</small></div>
+        <div class="key">4 <small>た</small></div><div class="key">5 <small>な</small></div><div class="key">6 <small>は</small></div>
+        <div class="key">7 <small>ま</small></div><div class="key">8 <small>や</small></div><div class="key">9 <small>ら</small></div>
+        <div class="key">＊</div><div class="key">0 <small>わ</small></div><div class="key">＃</div>
+      </div>
+    </div>
   </div>
-  <button class="action" id="openBtn" type="button">携帯を開く</button>
-  <p class="hint" id="hint">着信しています……</p>
-  <section class="mail-card" id="mail" aria-live="polite">
-    <div class="mail-top"><span>受信メール　📩</span><span>2007/01/01 00:00</span></div>
-    <div class="mail-subject">件名：謹賀新年</div>
-    <div class="mail-body">あけましておめでとうございます。
+</div>
+<button class="action" id="action">携帯を開く</button>
+<p class="hint" id="hint">着信しています……</p>
+<div class="mail-full" id="mailFull">
+  <div class="mail-top"><span>受信メール</span><span>2007/01/01 00:00</span></div>
+  <div class="subject">謹賀新年</div>
+  <div class="body">あけましておめでとうございます。
 
 旧年中は大変お世話になり、ありがとうございました。
 
 皆さまにとって、笑顔あふれる素敵な一年となりますよう、心よりお祈り申し上げます。
 
 本年もどうぞよろしくお願いいたします。 ✨</div>
-    <div class="signature">杉本景香</div>
-  </section>
-  <div class="foot">2007.01.01　—　A MESSAGE FROM THE PAST</div>
+  <div class="signature">杉本景香</div>
+</div>
+<div class="foot">2007.01.01　—　A MESSAGE FROM THE PAST</div>
 </main>
 <script>
 const phone=document.getElementById('phone');
-const openBtn=document.getElementById('openBtn');
+const action=document.getElementById('action');
 const hint=document.getElementById('hint');
-const mail=document.getElementById('mail');
-const lcd=document.getElementById('lcd');
-let opened=false;
-openBtn.addEventListener('click',()=>{
+const lcdContent=document.getElementById('lcdContent');
+const mailFull=document.getElementById('mailFull');
+let opened=false,read=false;
+action.addEventListener('click',()=>{
   if(!opened){
     opened=true;
-    phone.classList.remove('closed','ring');
+    phone.classList.remove('closed');
     phone.classList.add('open');
-    document.getElementById('subscreen').textContent='MAIL';
-    lcd.innerHTML='<div class="lcd-title">新着メール 1件</div><div class="lcd-sub">杉本景香 さんから届いています</div>';
-    openBtn.textContent='メールを読む';
-    hint.textContent='受信メールを確認してください。';
-  }else{
-    mail.classList.add('show');
-    lcd.innerHTML='<div class="lcd-title">謹賀新年</div><div class="lcd-sub">2007/01/01 00:00　受信</div>';
-    openBtn.textContent='メールを開きました';
-    openBtn.disabled=true;
-    openBtn.style.opacity='.55';
+    action.textContent='メールを読む';
+    hint.textContent='液晶に届いたメールが表示されています。';
+    lcdContent.innerHTML='<div class="screen-title">受信メール</div><div class="mail-row"><strong>▶ 謹賀新年</strong><span>杉本景香　01/01 0:00</span></div><div class="mail-meta">選択して決定</div>';
+    document.getElementById('outerDisplay').textContent='MAIL';
+  }else if(!read){
+    read=true;
+    lcdContent.innerHTML='<div class="screen-title">謹賀新年</div><div class="mail-meta">差出人：杉本景香</div><div class="mail-meta">2007/01/01 00:00</div><div class="mail-text">あけましておめでとうございます。<br>旧年中は大変お世話になり、ありがとうございました。<br>皆さまにとって、笑顔あふれる素敵な一年となりますよう、心よりお祈り申し上げます。<br>本年もどうぞよろしくお願いいたします。 ✨</div>';
+    mailFull.classList.add('show');
+    action.textContent='メールを開きました';
+    action.disabled=true;
+    action.style.opacity='.55';
     hint.textContent='20年越しの新年のご挨拶です。';
-    mail.scrollIntoView({behavior:'smooth',block:'nearest'});
+    mailFull.scrollIntoView({behavior:'smooth',block:'nearest'});
   }
 });
 </script>

@@ -95,7 +95,7 @@ function drawFlock(){
  const patterns=['1111/1001/1001/1001/1111','1111/0001/1111/1000/1111','1111/1000/1111/0001/1111','1111/0001/0010/0100/0100'];
  const xStarts=[18,120,222,324];
  patterns.forEach((p,d)=>{
-  p.split('/').forEach((row,y)=>[...row].forEach((v,x)=>{if(v==='1'){const use=document.createElementNS('http://www.w3.org/2000/svg','g');use.setAttribute('transform','translate('+(xStarts[d]+x*17)+','+(12+y*23)+') scale(.16)');use.innerHTML=sheepSVG();g.appendChild(use)}})
+  p.split('/').forEach((row,y)=>[...row].forEach((v,x)=>{if(v==='1'){const use=document.createElementNS('http://www.w3.org/2000/svg','g');use.setAttribute('transform','translate('+(xStarts[d]+x*17)+','+(12+y*23)+') scale(.16)');use.innerHTML=sheepSVG();g.appendChild(use)}}))
  });
 }
 function reset(){collected=0;countEl.textContent='0';finish.classList.remove('show');instruction.textContent='ひつじをつかんで、柵の中に入れてね。';placeSheep()}

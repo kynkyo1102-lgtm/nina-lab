@@ -2,126 +2,105 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101321">
-<title>2027 — Generative New Year</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#d9edcf">
+<title>ひつじを集めよう！｜2027</title>
 <style>
-:root{color-scheme:dark;--bg:#101321;--ink:#f5f3ff;--muted:#a9abc1;--line:#ffffff20}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-body{overflow:hidden}
-main{height:100svh;min-height:560px;display:flex;flex-direction:column;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#252747 0%,#15192b 42%,#0d1020 100%)}
-header{position:relative;z-index:2;padding:clamp(20px,4vw,38px) 22px 8px;text-align:center}
-.eyebrow{font-size:10px;letter-spacing:.34em;color:#b8b9d5}
-h1{font-size:clamp(28px,6vw,48px);font-weight:800;letter-spacing:.12em;margin:9px 0 4px}
-.sub{font-size:12px;color:var(--muted);letter-spacing:.12em}
-#stage{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y}
-.content{position:relative;z-index:2;margin:auto 18px 0;padding:0 0 max(22px,env(safe-area-inset-bottom));text-align:center;pointer-events:none}
-.message{font-size:clamp(19px,4vw,27px);font-weight:700;letter-spacing:.12em;text-shadow:0 2px 18px #0008;min-height:1.6em}
-.hint{font-size:11px;color:#b7bad0;margin:8px 0 18px;letter-spacing:.08em}
-.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;pointer-events:auto}
-button{border:1px solid #ffffff38;background:#ffffff10;color:#fff;padding:12px 18px;border-radius:999px;font:600 12px inherit;letter-spacing:.08em;backdrop-filter:blur(12px);cursor:pointer;transition:transform .2s,background .2s}
-button:active{transform:scale(.96)}
-button.primary{background:#eeeaff;color:#17182b;border-color:#eeeaff}
-footer{position:absolute;z-index:2;top:18px;right:18px;color:#777b9d;font-size:9px;letter-spacing:.18em}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+:root{--grass:#d9edcf;--deep:#34533e;--cream:#fffaf0;--brown:#765033;--pink:#f3b9ad}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;color:var(--deep);background:var(--grass);touch-action:none}
+#game{height:100svh;min-height:520px;position:relative;overflow:hidden;background:linear-gradient(#d9edcf 0 65%,#b9dba9 65% 100%);isolation:isolate}
+.sky{position:absolute;inset:0 0 35%;background:radial-gradient(ellipse at 18% 22%,#fff9 0 4%,transparent 4.5%),radial-gradient(ellipse at 78% 17%,#fff8 0 5%,transparent 5.5%);pointer-events:none}
+header{position:absolute;z-index:5;top:max(16px,env(safe-area-inset-top));left:0;right:0;text-align:center;padding:0 14px;pointer-events:none}
+.kicker{font-size:10px;letter-spacing:.24em;font-weight:800;opacity:.65}
+h1{font-size:clamp(25px,6vw,38px);margin:5px 0 3px;letter-spacing:.08em}
+#instruction{font-size:13px;font-weight:650;margin:0}
+.counter{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:7px 14px;border-radius:99px;background:#fff9;box-shadow:0 3px 12px #526b4430;font-size:13px;font-weight:800}
+#count{font-variant-numeric:tabular-nums;font-size:18px}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none}
+.pen{position:absolute;z-index:1;left:50%;bottom: max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(76vw,360px);height:112px;border:7px solid #a8794e;border-bottom-width:10px;border-radius:12px 12px 18px 18px;background:#f4e3bfaa;box-shadow:inset 0 0 0 4px #fff5,0 8px 0 #91643e;pointer-events:none}
+.pen:before,.pen:after{content:"";position:absolute;inset:0 25% 0 25%;border-left:6px solid #a8794e;border-right:6px solid #a8794e}
+.pen:after{inset:0 0 0 0;border:0;background:repeating-linear-gradient(90deg,transparent 0 48px,#a8794e 49px 55px,transparent 56px 100px);opacity:.8}
+.pen-label{position:absolute;z-index:3;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 119px);left:0;right:0;text-align:center;font-size:11px;letter-spacing:.14em;font-weight:800;color:#54734c;pointer-events:none}
+#sheepLayer{position:absolute;inset:0;z-index:4;pointer-events:none}
+.sheep{position:absolute;width:66px;height:62px;display:grid;place-items:center;cursor:grab;touch-action:none;pointer-events:auto;user-select:none;filter:drop-shadow(0 4px 2px #56694b25);transition:filter .12s}
+.sheep svg{width:100%;height:100%;overflow:visible;pointer-events:none}
+.sheep.dragging{z-index:20;cursor:grabbing;filter:drop-shadow(0 9px 5px #56694b45);transform:scale(1.12)}
+.sheep.captured{display:none}
+#toast{position:absolute;z-index:6;top:42%;left:50%;transform:translate(-50%,-50%) scale(.8);background:#fffdf3;padding:13px 20px;border-radius:20px;box-shadow:0 8px 28px #425b3a30;font-weight:800;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#finish{position:absolute;z-index:10;inset:0;background:#e9f4df;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#finish.show{display:flex;animation:fade .6s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#finish h2{font-size:clamp(42px,12vw,76px);line-height:1;margin:0 0 10px;color:#47684a;letter-spacing:.04em}
+#finish p{font-size:17px;font-weight:800;line-height:1.8;margin:8px 0 20px}
+#flock{width:min(88vw,470px);height:auto;margin:6px 0 14px}
+button{border:0;border-radius:99px;padding:13px 24px;background:#47684a;color:white;font:700 14px system-ui;box-shadow:0 4px 0 #2d4932;cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #2d4932}
+.small{font-size:10px;opacity:.55;margin-top:15px}
+@media(max-height:650px){.sheep{width:56px;height:54px}.pen{height:90px}.pen-label{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 96px)}}
 </style>
 </head>
 <body>
-<main>
-<canvas id="stage" aria-label="数字が落下して2027を形作るインタラクティブアート"></canvas>
-<header><div class="eyebrow">A LITTLE UNNECESSARY TECHNOLOGY</div><h1>NEW YEAR / 2027</h1><div class="sub">GENERATIVE PHYSICS EXPERIMENT</div></header>
-<footer>VOL. 2027</footer>
-<section class="content">
-<div class="message" id="message">数字をタップしてみて。</div>
-<div class="hint" id="hint">画面をタップすると、数字が弾けます。</div>
-<div class="controls"><button class="primary" id="form">2027を生成する</button><button id="scatter">もう一度散らかす</button></div>
-</section>
+<main id="game">
+<div class="sky"></div>
+<header><div class="kicker">A VERY IMPORTANT NEW YEAR MISSION</div><h1>ひつじを集めよう！</h1><p id="instruction">ひつじをつかんで、柵の中に入れてね。</p><div class="counter">ひつじ <span id="count">0</span> / 12 匹</div></header>
+<div class="pen"></div><div class="pen-label">ここに いれてね！</div>
+<div id="sheepLayer"></div><div id="toast">ナイスキャッチ！</div>
+<canvas id="field"></canvas>
+<section id="finish"><div class="kicker">MISSION COMPLETE</div><h2>2027</h2><svg id="flock" viewBox="0 0 420 150" aria-label="羊たちでできた2027"><g id="flockSheep"></g></svg><p>ひつじ、全員集合。<br>あけましておめでとうございます！</p><button id="again">もう一回あつめる</button><div class="small">こんなことに全力を使いました。</div></section>
 </main>
 <script>
 (()=>{
-const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d');
-const message=document.getElementById('message'),hint=document.getElementById('hint');
-const palette=['#ff6b8a','#ffbd69','#ffe66d','#7ee8c7','#70c7ff','#b69cff','#ff9de2'];
-let w=0,h=0,dpr=1,balls=[],targets=[],mode='fall',last=0,elapsed=0,autoTimer=0;
-const rand=(a,b)=>a+Math.random()*(b-a);
-function resize(){
- dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
- canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
- canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
- makeTargets();
-}
-function makeTargets(){
- const off=document.createElement('canvas'),ow=Math.min(680,w-36),oh=Math.min(240,h*.32);
- off.width=ow;off.height=oh;const c=off.getContext('2d');
- c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
- let fs=Math.min(oh*.8,ow*.235);c.font='900 '+fs+'px system-ui, sans-serif';c.fillText('2027',ow/2,oh/2+fs*.02);
- const data=c.getImageData(0,0,ow,oh).data;targets=[];
- const step=Math.max(5,Math.floor(ow/100));
- for(let y=0;y<oh;y+=step)for(let x=0;x<ow;x+=step)if(data[(y*ow+x)*4+3]>120)targets.push({x:w/2-ow/2+x,y:h*.49-oh/2+y});
-}
-function addBall(x,y,vx,vy){
- const r=rand(5,10);
- balls.push({x,y,vx,vy,r,baseR:r,rot:rand(0,6.28),spin:rand(-.08,.08),digit:String(Math.floor(rand(0,10))),color:palette[Math.floor(Math.random()*palette.length)],tx:x,ty:y});
-}
-function seed(){
- balls=[];const count=Math.min(230,Math.max(110,Math.floor(w*h/4200)));
- for(let i=0;i<count;i++)addBall(rand(15,w-15),rand(-h*.8,h*.45),rand(-1.5,1.5),rand(-1,2));
- mode='fall';elapsed=0;message.textContent='数字をタップしてみて。';hint.textContent='画面をタップすると、数字が弾けます。';
- clearTimeout(autoTimer);autoTimer=setTimeout(form,5200);
-}
-function form(){
- if(mode==='form')return;mode='form';clearTimeout(autoTimer);
- // Give every particle a target on the 2027 glyph; repeat targets if necessary.
- balls.forEach((b,i)=>{const t=targets[Math.floor(i*targets.length/balls.length)]||{x:w/2,y:h*.5};b.tx=t.x;b.ty=t.y;});
- message.textContent='数字を再配置しています。';hint.textContent='物理演算を実行中……';
- setTimeout(()=>{if(mode==='form'){message.textContent='2027';hint.textContent='あけましておめでとうございます。';}},2400);
-}
-function scatter(){
- mode='fall';balls.forEach(b=>{b.vx+=rand(-8,8);b.vy-=rand(4,12);b.tx=rand(0,w);b.ty=rand(0,h);});message.textContent='再計算中。';hint.textContent='もう一度、好きなところをタップ。';clearTimeout(autoTimer);
-}
-function burst(x,y){
- balls.forEach(b=>{const dx=b.x-x,dy=b.y-y,dist=Math.hypot(dx,dy)||1;if(dist<125){const force=(1-dist/125)*13;b.vx+=dx/dist*force;b.vy+=dy/dist*force;b.spin+=rand(-.3,.3);}});
- if(mode==='form'){message.textContent='あっ。';hint.textContent='せっかく並べたのに。';}
-}
-function drawBall(b){
- ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);
- ctx.shadowColor=b.color;ctx.shadowBlur=12;ctx.fillStyle=b.color;
- ctx.beginPath();ctx.arc(0,0,b.r,0,Math.PI*2);ctx.fill();
- ctx.shadowBlur=0;ctx.fillStyle='#17182a';ctx.font='800 '+Math.max(8,b.r*1.25)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.digit,0,.5);
- ctx.restore();
-}
-function frame(t){
- const dt=Math.min((t-last)/16.67||1,2);last=t;
- ctx.clearRect(0,0,w,h);
- // Subtle star field
- ctx.fillStyle='#ffffff';for(let i=0;i<28;i++){const x=(i*173.7)%w,y=(i*97.3)%h;ctx.globalAlpha=.12+Math.sin(t*.001+i)*.08;ctx.fillRect(x,y,1,1);}ctx.globalAlpha=1;
- const floor=h*.82;
- for(let i=0;i<balls.length;i++){
-  const b=balls[i];
-  if(mode==='form'){
-   b.vx+=(b.tx-b.x)*.018*dt;b.vy+=(b.ty-b.y)*.018*dt;b.vx*=.88;b.vy*=.88;b.rot+=(0-b.rot)*.08;
-  }else{
-   b.vy+=.22*dt;b.vx*=.997;b.vy=Math.min(b.vy,12);
-   if(b.y+b.r>floor){b.y=floor-b.r;b.vy*=-.72;b.vx*=.985;if(Math.abs(b.vy)<.7)b.vy=0;}
-   if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.8;}if(b.x>w-b.r){b.x=w-b.r;b.vx=-Math.abs(b.vx)*.8;}
-   b.rot+=b.spin*dt;
-  }
-  b.x+=b.vx*dt;b.y+=b.vy*dt;
-  if(mode!=='form'){
-   for(let j=i+1;j<balls.length;j++){const o=balls[j],dx=o.x-b.x,dy=o.y-b.y,dist=Math.hypot(dx,dy),min=b.r+o.r;if(dist>0&&dist<min){const nx=dx/dist,ny=dy/dist,push=(min-dist)*.5;b.x-=nx*push;b.y-=ny*push;o.x+=nx*push;o.y+=ny*push;const rel=(o.vx-b.vx)*nx+(o.vy-b.vy)*ny;if(rel<0){b.vx+=nx*rel*.55;b.vy+=ny*rel*.55;o.vx-=nx*rel*.55;o.vy-=ny*rel*.55;}}}
-  }
-  drawBall(b);
+const layer=document.getElementById('sheepLayer'),countEl=document.getElementById('count'),toast=document.getElementById('toast'),finish=document.getElementById('finish'),instruction=document.getElementById('instruction');
+const total=12, sheep=[];let collected=0,active=null,offset={x:0,y:0},toastTimer=0;
+const sheepSVG=(variant=0)=>'<svg viewBox="0 0 100 90" aria-hidden="true"><g stroke="#795333" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffaf1" d="M22 61c-9-1-14-8-12-17 1-7 6-11 12-12 0-11 9-18 20-16 5-10 18-12 26-5 10-4 21 2 22 12 10 2 15 11 11 20 4 9-2 19-12 20-4 9-15 12-23 7-9 7-21 5-26-2-8 2-15-1-18-7z"/><path fill="#f4d7b4" d="M29 35c-9-8-19-5-20 5-1 9 8 15 18 12M72 35c9-8 19-5 20 5 1 9-8 15-18 12"/><path fill="#f5dfc5" d="M35 69l-2 12q5 5 10 0l1-10M64 70l2 11q5 5 10 0l-2-12"/></g><g fill="#62442f"><circle cx="42" cy="47" r="3.2"/><circle cx="61" cy="47" r="3.2"/></g><path d="M48 55q4 5 8 0" fill="none" stroke="#795333" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="52" cy="62" rx="7" ry="4" fill="#f2c2ad" opacity=".65"/></svg>';
+function placeSheep(){
+ layer.innerHTML='';sheep.length=0;
+ const W=innerWidth,H=innerHeight,top=Math.max(160,H*.23),bottom=H*.68;
+ for(let i=0;i<total;i++){
+  const el=document.createElement('div');el.className='sheep';el.innerHTML=sheepSVG(i%3);el.setAttribute('role','button');el.setAttribute('aria-label','ひつじをつかんで柵に入れる');
+  const x=18+Math.random()*(W-90),y=top+Math.random()*Math.max(30,bottom-top);
+  const s={el,x,y,homeX:x,homeY:y,captured:false,drift:(Math.random()-.5)*.35};sheep.push(s);layer.appendChild(el);position(s);
+  el.addEventListener('pointerdown',startDrag);
  }
- if(mode==='fall'&&t>5200+startTime){form();}
- requestAnimationFrame(frame);
 }
-let startTime=0;
-canvas.addEventListener('pointerdown',e=>{burst(e.clientX,e.clientY);});
-document.getElementById('form').addEventListener('click',form);
-document.getElementById('scatter').addEventListener('click',scatter);
-addEventListener('resize',resize);
-resize();seed();startTime=performance.now();requestAnimationFrame(frame);
+function position(s){s.el.style.left=s.x+'px';s.el.style.top=s.y+'px'}
+function startDrag(e){
+ const s=sheep.find(v=>v.el===e.currentTarget);if(!s||s.captured||active)return;
+ active=s;s.el.classList.add('dragging');s.el.setPointerCapture(e.pointerId);
+ const r=s.el.getBoundingClientRect();offset.x=e.clientX-r.left;offset.y=e.clientY-r.top;
+ s.el.addEventListener('pointermove',moveDrag);s.el.addEventListener('pointerup',endDrag,{once:true});s.el.addEventListener('pointercancel',endDrag,{once:true});
+}
+function moveDrag(e){if(!active)return;active.x=e.clientX-offset.x;active.y=e.clientY-offset.y;position(active)}
+function endDrag(e){
+ if(!active)return;const s=active;s.el.classList.remove('dragging');s.el.removeEventListener('pointermove',moveDrag);
+ const pen=document.querySelector('.pen').getBoundingClientRect(),r=s.el.getBoundingClientRect();
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ if(cx>pen.left-12&&cx<pen.right+12&&cy>pen.top-22&&cy<pen.bottom+25){
+  s.captured=true;s.el.classList.add('captured');collected++;countEl.textContent=collected;
+  toast.textContent=['ナイスキャッチ！','いい感じ！','あと少し！'][Math.floor(Math.random()*3)];toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),700);
+  if(collected===total)setTimeout(complete,650);
+ }else{
+  s.x=s.homeX;s.y=s.homeY;position(s);
+ }
+ active=null;
+}
+function complete(){
+ instruction.textContent='全員、無事に保護しました。';drawFlock();finish.classList.add('show');
+}
+function drawFlock(){
+ const g=document.getElementById('flockSheep');g.innerHTML='';
+ const digits=['1111 1001 1001 1001 1111','1111 0001 1111 1000 1111','1111 1000 1111 0001 1111','1111 0001 0010 0100 0100'];
+ // Decorative tiny sheep arranged into a readable 2027 silhouette.
+ const patterns=['1111/1001/1001/1001/1111','1111/0001/1111/1000/1111','1111/1000/1111/0001/1111','1111/0001/0010/0100/0100'];
+ const xStarts=[18,120,222,324];
+ patterns.forEach((p,d)=>{
+  p.split('/').forEach((row,y)=>[...row].forEach((v,x)=>{if(v==='1'){const use=document.createElementNS('http://www.w3.org/2000/svg','g');use.setAttribute('transform','translate('+(xStarts[d]+x*17)+','+(12+y*23)+') scale(.16)');use.innerHTML=sheepSVG();g.appendChild(use)}})
+ });
+}
+function reset(){collected=0;countEl.textContent='0';finish.classList.remove('show');instruction.textContent='ひつじをつかんで、柵の中に入れてね。';placeSheep()}
+document.getElementById('again').addEventListener('click',reset);
+placeSheep();addEventListener('resize',()=>{if(!active&&!finish.classList.contains('show'))placeSheep()});
 })();
 </script>
 </body>

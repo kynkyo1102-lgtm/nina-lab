@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101321">
+<title>2027 — Generative New Year</title>
+<style>
+:root{color-scheme:dark;--bg:#101321;--ink:#f5f3ff;--muted:#a9abc1;--line:#ffffff20}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{overflow:hidden}
+main{height:100svh;min-height:560px;display:flex;flex-direction:column;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#252747 0%,#15192b 42%,#0d1020 100%)}
+header{position:relative;z-index:2;padding:clamp(20px,4vw,38px) 22px 8px;text-align:center}
+.eyebrow{font-size:10px;letter-spacing:.34em;color:#b8b9d5}
+h1{font-size:clamp(28px,6vw,48px);font-weight:800;letter-spacing:.12em;margin:9px 0 4px}
+.sub{font-size:12px;color:var(--muted);letter-spacing:.12em}
+#stage{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y}
+.content{position:relative;z-index:2;margin:auto 18px 0;padding:0 0 max(22px,env(safe-area-inset-bottom));text-align:center;pointer-events:none}
+.message{font-size:clamp(19px,4vw,27px);font-weight:700;letter-spacing:.12em;text-shadow:0 2px 18px #0008;min-height:1.6em}
+.hint{font-size:11px;color:#b7bad0;margin:8px 0 18px;letter-spacing:.08em}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;pointer-events:auto}
+button{border:1px solid #ffffff38;background:#ffffff10;color:#fff;padding:12px 18px;border-radius:999px;font:600 12px inherit;letter-spacing:.08em;backdrop-filter:blur(12px);cursor:pointer;transition:transform .2s,background .2s}
+button:active{transform:scale(.96)}
+button.primary{background:#eeeaff;color:#17182b;border-color:#eeeaff}
+footer{position:absolute;z-index:2;top:18px;right:18px;color:#777b9d;font-size:9px;letter-spacing:.18em}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="stage" aria-label="数字が落下して2027を形作るインタラクティブアート"></canvas>
+<header><div class="eyebrow">A LITTLE UNNECESSARY TECHNOLOGY</div><h1>NEW YEAR / 2027</h1><div class="sub">GENERATIVE PHYSICS EXPERIMENT</div></header>
+<footer>VOL. 2027</footer>
+<section class="content">
+<div class="message" id="message">数字をタップしてみて。</div>
+<div class="hint" id="hint">画面をタップすると、数字が弾けます。</div>
+<div class="controls"><button class="primary" id="form">2027を生成する</button><button id="scatter">もう一度散らかす</button></div>
+</section>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d');
+const message=document.getElementById('message'),hint=document.getElementById('hint');
+const palette=['#ff6b8a','#ffbd69','#ffe66d','#7ee8c7','#70c7ff','#b69cff','#ff9de2'];
+let w=0,h=0,dpr=1,balls=[],targets=[],mode='fall',last=0,elapsed=0,autoTimer=0;
+const rand=(a,b)=>a+Math.random()*(b-a);
+function resize(){
+ dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+ makeTargets();
+}
+function makeTargets(){
+ const off=document.createElement('canvas'),ow=Math.min(680,w-36),oh=Math.min(240,h*.32);
+ off.width=ow;off.height=oh;const c=off.getContext('2d');
+ c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
+ let fs=Math.min(oh*.8,ow*.235);c.font='900 '+fs+'px system-ui, sans-serif';c.fillText('2027',ow/2,oh/2+fs*.02);
+ const data=c.getImageData(0,0,ow,oh).data;targets=[];
+ const step=Math.max(5,Math.floor(ow/100));
+ for(let y=0;y<oh;y+=step)for(let x=0;x<ow;x+=step)if(data[(y*ow+x)*4+3]>120)targets.push({x:w/2-ow/2+x,y:h*.49-oh/2+y});
+}
+function addBall(x,y,vx,vy){
+ const r=rand(5,10);
+ balls.push({x,y,vx,vy,r,baseR:r,rot:rand(0,6.28),spin:rand(-.08,.08),digit:String(Math.floor(rand(0,10))),color:palette[Math.floor(Math.random()*palette.length)],tx:x,ty:y});
+}
+function seed(){
+ balls=[];const count=Math.min(230,Math.max(110,Math.floor(w*h/4200)));
+ for(let i=0;i<count;i++)addBall(rand(15,w-15),rand(-h*.8,h*.45),rand(-1.5,1.5),rand(-1,2));
+ mode='fall';elapsed=0;message.textContent='数字をタップしてみて。';hint.textContent='画面をタップすると、数字が弾けます。';
+ clearTimeout(autoTimer);autoTimer=setTimeout(form,5200);
+}
+function form(){
+ if(mode==='form')return;mode='form';clearTimeout(autoTimer);
+ // Give every particle a target on the 2027 glyph; repeat targets if necessary.
+ balls.forEach((b,i)=>{const t=targets[Math.floor(i*targets.length/balls.length)]||{x:w/2,y:h*.5};b.tx=t.x;b.ty=t.y;});
+ message.textContent='数字を再配置しています。';hint.textContent='物理演算を実行中……';
+ setTimeout(()=>{if(mode==='form'){message.textContent='2027';hint.textContent='あけましておめでとうございます。';}},2400);
+}
+function scatter(){
+ mode='fall';balls.forEach(b=>{b.vx+=rand(-8,8);b.vy-=rand(4,12);b.tx=rand(0,w);b.ty=rand(0,h);});message.textContent='再計算中。';hint.textContent='もう一度、好きなところをタップ。';clearTimeout(autoTimer);
+}
+function burst(x,y){
+ balls.forEach(b=>{const dx=b.x-x,dy=b.y-y,dist=Math.hypot(dx,dy)||1;if(dist<125){const force=(1-dist/125)*13;b.vx+=dx/dist*force;b.vy+=dy/dist*force;b.spin+=rand(-.3,.3);}});
+ if(mode==='form'){message.textContent='あっ。';hint.textContent='せっかく並べたのに。';}
+}
+function drawBall(b){
+ ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);
+ ctx.shadowColor=b.color;ctx.shadowBlur=12;ctx.fillStyle=b.color;
+ ctx.beginPath();ctx.arc(0,0,b.r,0,Math.PI*2);ctx.fill();
+ ctx.shadowBlur=0;ctx.fillStyle='#17182a';ctx.font='800 '+Math.max(8,b.r*1.25)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.digit,0,.5);
+ ctx.restore();
+}
+function frame(t){
+ const dt=Math.min((t-last)/16.67||1,2);last=t;
+ ctx.clearRect(0,0,w,h);
+ // Subtle star field
+ ctx.fillStyle='#ffffff';for(let i=0;i<28;i++){const x=(i*173.7)%w,y=(i*97.3)%h;ctx.globalAlpha=.12+Math.sin(t*.001+i)*.08;ctx.fillRect(x,y,1,1);}ctx.globalAlpha=1;
+ const floor=h*.82;
+ for(let i=0;i<balls.length;i++){
+  const b=balls[i];
+  if(mode==='form'){
+   b.vx+=(b.tx-b.x)*.018*dt;b.vy+=(b.ty-b.y)*.018*dt;b.vx*=.88;b.vy*=.88;b.rot+=(0-b.rot)*.08;
+  }else{
+   b.vy+=.22*dt;b.vx*=.997;b.vy=Math.min(b.vy,12);
+   if(b.y+b.r>floor){b.y=floor-b.r;b.vy*=-.72;b.vx*=.985;if(Math.abs(b.vy)<.7)b.vy=0;}
+   if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.8;}if(b.x>w-b.r){b.x=w-b.r;b.vx=-Math.abs(b.vx)*.8;}
+   b.rot+=b.spin*dt;
+  }
+  b.x+=b.vx*dt;b.y+=b.vy*dt;
+  if(mode!=='form'){
+   for(let j=i+1;j<balls.length;j++){const o=balls[j],dx=o.x-b.x,dy=o.y-b.y,dist=Math.hypot(dx,dy),min=b.r+o.r;if(dist>0&&dist<min){const nx=dx/dist,ny=dy/dist,push=(min-dist)*.5;b.x-=nx*push;b.y-=ny*push;o.x+=nx*push;o.y+=ny*push;const rel=(o.vx-b.vx)*nx+(o.vy-b.vy)*ny;if(rel<0){b.vx+=nx*rel*.55;b.vy+=ny*rel*.55;o.vx-=nx*rel*.55;o.vy-=ny*rel*.55;}}}
+  }
+  drawBall(b);
+ }
+ if(mode==='fall'&&t>5200+startTime){form();}
+ requestAnimationFrame(frame);
+}
+let startTime=0;
+canvas.addEventListener('pointerdown',e=>{burst(e.clientX,e.clientY);});
+document.getElementById('form').addEventListener('click',form);
+document.getElementById('scatter').addEventListener('click',scatter);
+addEventListener('resize',resize);
+resize();seed();startTime=performance.now();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

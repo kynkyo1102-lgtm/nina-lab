@@ -15,7 +15,7 @@ h1{font-size:17px;font-weight:600;letter-spacing:.08em;margin:0 0 22px}
 .stage{perspective:1100px;width:220px;margin:0 auto 20px;filter:drop-shadow(0 18px 17px #8d52652b)}
 .phone{width:220px;position:relative}
 .lid{height:270px;width:220px;position:relative;transform-origin:bottom center;transform:rotateX(0);transition:transform .9s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d;z-index:2}
-.phone.open .lid{transform:rotateX(0deg)}
+.phone.open .lid{transform:rotateX(180deg)}
 .lid-front,.lid-inside{position:absolute;inset:0;border:2px solid #b98ba0;border-radius:25px 25px 8px 8px;background:linear-gradient(120deg,#fff4f8 0%,#e6a3be 24%,#fbe4ed 48%,#d58ba9 76%,#fff0f6 100%);box-shadow:inset 2px 2px 5px #fff,inset -3px -3px 8px #a45c7b55;backface-visibility:hidden}
 .lid-front{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
 .lid-front:before,.base:before{content:"";position:absolute;inset:7px;border:1px solid #ffffffa8;border-radius:18px;pointer-events:none}
@@ -50,7 +50,7 @@ h1{font-size:17px;font-weight:600;letter-spacing:.08em;margin:0 0 22px}
 .mail-full .body{font-size:12px;line-height:1.9;white-space:pre-line}
 .signature{text-align:right;margin-top:12px;font-size:11px}
 .foot{font-size:9px;color:#aa8998;margin-top:20px;letter-spacing:.06em}
-.phone.closed .lid{transform:rotateX(-180deg)}
+.phone.closed .lid{transform:rotateX(0deg)}
 .phone.closed .lid-inside{visibility:hidden}
 .phone.closed .base{border-radius:8px 8px 27px 27px}
 .phone.open .lid{transform:rotateX(0deg)}
@@ -103,18 +103,6 @@ h1{font-size:17px;font-weight:600;letter-spacing:.08em;margin:0 0 22px}
 </div>
 <button class="action" id="action">携帯を開く</button>
 <p class="hint" id="hint">着信しています……</p>
-<div class="mail-full" id="mailFull">
-  <div class="mail-top"><span>受信メール</span><span>2007/01/01 00:00</span></div>
-  <div class="subject">謹賀新年</div>
-  <div class="body">あけましておめでとうございます。
-
-旧年中は大変お世話になり、ありがとうございました。
-
-皆さまにとって、笑顔あふれる素敵な一年となりますよう、心よりお祈り申し上げます。
-
-本年もどうぞよろしくお願いいたします。 ✨</div>
-  <div class="signature">杉本景香</div>
-</div>
 <div class="foot">2007.01.01　—　A MESSAGE FROM THE PAST</div>
 </main>
 <script>
@@ -122,7 +110,7 @@ const phone=document.getElementById('phone');
 const action=document.getElementById('action');
 const hint=document.getElementById('hint');
 const lcdContent=document.getElementById('lcdContent');
-const mailFull=document.getElementById('mailFull');
+
 let opened=false,read=false;
 action.addEventListener('click',()=>{
   if(!opened){
@@ -136,12 +124,12 @@ action.addEventListener('click',()=>{
   }else if(!read){
     read=true;
     lcdContent.innerHTML='<div class="screen-title">謹賀新年</div><div class="mail-meta">差出人：杉本景香</div><div class="mail-meta">2007/01/01 00:00</div><div class="mail-text">あけましておめでとうございます。<br>旧年中は大変お世話になり、ありがとうございました。<br>皆さまにとって、笑顔あふれる素敵な一年となりますよう、心よりお祈り申し上げます。<br>本年もどうぞよろしくお願いいたします。 ✨</div>';
-    mailFull.classList.add('show');
+
     action.textContent='メールを開きました';
     action.disabled=true;
     action.style.opacity='.55';
     hint.textContent='20年越しの新年のご挨拶です。';
-    mailFull.scrollIntoView({behavior:'smooth',block:'nearest'});
+
   }
 });
 </script>

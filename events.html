@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f5f1">
+<title>ちいさな季節の演出｜nina lab</title>
+<style>
+:root{--ink:#514b48;--muted:#938984;--paper:#fffdfa;--line:#eee7e1;--accent:#d9a7ad}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3ef;color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+main{width:min(100% - 28px,760px);margin:24px auto 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--muted);font-size:11px;letter-spacing:.16em;font-weight:800}
+h1{font-size:clamp(24px,6vw,34px);letter-spacing:.04em;margin:0 0 7px}
+.lead{font-size:13px;color:var(--muted);margin:0 0 22px;line-height:1.8}
+.stage{position:relative;min-height:340px;overflow:hidden;border-radius:25px;background:linear-gradient(145deg,#fffaf8,#f3e9e6);border:1px solid #eee2de;box-shadow:0 12px 35px #55443b0d}
+.stage:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#fff9;right:-80px;top:-110px}
+.stage-inner{position:relative;z-index:1;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 20px}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:#a58f8a;font-weight:800}
+.stage h2{font-size:clamp(30px,8vw,46px);margin:12px 0 8px;letter-spacing:.06em}
+.stage p{font-size:13px;line-height:1.9;color:#837873;margin:0}
+.stamp{font-size:42px;margin-top:17px;filter:drop-shadow(0 5px 7px #7e625322);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}
+.particle{position:absolute;z-index:2;pointer-events:none;top:-35px;animation:fall linear infinite;opacity:.82}
+@keyframes fall{to{transform:translate3d(var(--drift),390px,0) rotate(420deg);opacity:.08}}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px}
+.panel h3{font-size:12px;margin:0 0 11px;color:#857a74;letter-spacing:.08em}
+.choices{display:flex;flex-wrap:wrap;gap:7px}
+button{font:inherit;cursor:pointer;border:1px solid #e9e1dc;background:#fff;border-radius:99px;padding:8px 11px;color:#625b56;font-size:12px;transition:.18s}
+button:hover{border-color:#cda8a8;background:#fff9f8}
+button.active{background:#745f5d;color:white;border-color:#745f5d}
+.note{margin-top:15px;font-size:11px;color:#a19892;line-height:1.8;text-align:center}
+@media(max-width:520px){.controls{grid-template-columns:1fr}.stage,.stage-inner{min-height:320px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span>NINA LAB / EXPERIMENT</span><span>NO. 01</span></div>
+<h1>ちいさな季節の演出</h1>
+<p class="lead">ページを開いたとき、ほんの少しだけ季節を感じる。<br>大げさにしない、飾りくらいのアニメーションを試しています。</p>
+<section class="stage" id="stage" aria-live="polite">
+<div class="stage-inner">
+<div class="eyebrow" id="eyebrow">SEASONAL DECORATION</div>
+<h2 id="heading">冬の午後</h2>
+<p id="description">静かな雪が、画面の向こうでふわり。</p>
+<div class="stamp" id="stamp">❄️</div>
+</div>
+</section>
+<div class="controls">
+<section class="panel"><h3>季節の演出</h3><div class="choices" id="seasonChoices">
+<button class="active" data-kind="season" data-value="winter">冬・雪</button>
+<button data-kind="season" data-value="spring">春・桜</button>
+<button data-kind="season" data-value="rain">梅雨・雨</button>
+<button data-kind="season" data-value="summer">夏・花火</button>
+<button data-kind="season" data-value="autumn">秋・紅葉</button>
+</div></section>
+<section class="panel"><h3>年間イベント</h3><div class="choices" id="eventChoices">
+<button data-kind="event" data-value="newyear">お正月</button>
+<button data-kind="event" data-value="valentine">バレンタイン</button>
+<button data-kind="event" data-value="tanabata">七夕</button>
+<button data-kind="event" data-value="halloween">ハロウィン</button>
+<button data-kind="event" data-value="christmas">クリスマス</button>
+</div></section>
+</div>
+<p class="note">ボタンを押すと演出を切り替えられます。実際の表示期間やデザインは、ここで雰囲気を見てから調整します。</p>
+</main>
+<script>
+(()=>{
+const configs={
+winter:{type:'season',eyebrow:'SEASONAL DECORATION',title:'冬の午後',desc:'静かな雪が、画面の向こうでふわり。',stamp:'❄️',bits:['❄','❅','✳'],bg:'linear-gradient(145deg,#f8fcff,#e8f1f5)',color:'#9bb8c9'},
+spring:{type:'season',eyebrow:'SEASONAL DECORATION',title:'春の気配',desc:'桜の花びらが、ゆっくり舞う。',stamp:'🌸',bits:['🌸','✿','❀'],bg:'linear-gradient(145deg,#fff9fb,#f8e8ef)',color:'#d99caf'},
+rain:{type:'season',eyebrow:'SEASONAL DECORATION',title:'雨の日',desc:'窓の外に、細い雨が降っています。',stamp:'☂️',bits:['💧','⋆','雨'],bg:'linear-gradient(145deg,#f8fbff,#e7eef5)',color:'#9db4ca'},
+summer:{type:'season',eyebrow:'SEASONAL DECORATION',title:'夏の夜',desc:'遠くで小さな花火がひらく。',stamp:'🎆',bits:['✦','✧','・'],bg:'linear-gradient(145deg,#252c4a,#45486c)',color:'#f5d99a',dark:true},
+autumn:{type:'season',eyebrow:'SEASONAL DECORATION',title:'秋の午後',desc:'色づいた葉っぱがひとひら。',stamp:'🍂',bits:['🍁','🍂','❧'],bg:'linear-gradient(145deg,#fff9f1,#f2e2d1)',color:'#c68d60'},
+newyear:{type:'event',eyebrow:'YEARLY EVENT',title:'あけまして',desc:'小さな縁起物が、ちょこん。',stamp:'🎍',bits:['✧','🎍','✦'],bg:'linear-gradient(145deg,#fffaf3,#f5e9d8)',color:'#c69d6b'},
+valentine:{type:'event',eyebrow:'YEARLY EVENT',title:'Happy Valentine',desc:'ハートがひとつ、ふわり。',stamp:'♡',bits:['♡','♥','୨୧'],bg:'linear-gradient(145deg,#fff8fa,#f8e5eb)',color:'#d994a8'},
+tanabata:{type:'event',eyebrow:'YEARLY EVENT',title:'七夕の夜',desc:'小さな星が、そっと流れる。',stamp:'⭐',bits:['✦','✧','⋆'],bg:'linear-gradient(145deg,#242c4d,#485174)',color:'#f6df9e',dark:true},
+halloween:{type:'event',eyebrow:'YEARLY EVENT',title:'Trick or Treat',desc:'小さなおばけが遊びにきた。',stamp:'👻',bits:['👻','✦','🎃'],bg:'linear-gradient(145deg,#fff8f0,#f2e6db)',color:'#bc8c68'},
+christmas:{type:'event',eyebrow:'YEARLY EVENT',title:'Merry Christmas',desc:'静かなきらめきと、冬の空気。',stamp:'🎄',bits:['❄','✧','🎄'],bg:'linear-gradient(145deg,#f5fbf7,#e3eee8)',color:'#8eae9a'}
+};
+const stage=document.getElementById('stage'),heading=document.getElementById('heading'),description=document.getElementById('description'),stamp=document.getElementById('stamp'),eyebrow=document.getElementById('eyebrow');
+let timers=[];
+function clearBits(){stage.querySelectorAll('.particle').forEach(x=>x.remove());}
+function render(key){
+ const c=configs[key];clearBits();stage.style.background=c.bg;heading.textContent=c.title;description.textContent=c.desc;stamp.textContent=c.stamp;eyebrow.textContent=c.eyebrow;
+ stage.style.color=c.dark?'#fff': '#514b48';heading.style.color=c.dark?'#fff':'#514b48';description.style.color=c.dark?'#e8e5ed':'#837873';eyebrow.style.color=c.dark?'#e6d9ac':'#a58f8a';
+ for(let i=0;i<17;i++){const p=document.createElement('span');p.className='particle';p.textContent=c.bits[i%c.bits.length];p.style.left=(Math.random()*100)+'%';p.style.fontSize=(12+Math.random()*13)+'px';p.style.color=c.color;p.style.animationDuration=(5+Math.random()*7)+'s';p.style.animationDelay=(-Math.random()*9)+'s';p.style.setProperty('--drift',((Math.random()-.5)*100)+'px');stage.appendChild(p);}
+ document.querySelectorAll('button[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.value===key));
+}
+document.querySelectorAll('button[data-kind]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.value)));
+render('winter');
+})();
+</script>
+</body>
+</html>

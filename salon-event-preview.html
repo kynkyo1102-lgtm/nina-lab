@@ -553,80 +553,61 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
 (async()=>{const root=document.getElementById('home-schedule-items');try{const res=await fetch('./schedule/events.json',{cache:'no-store'});if(!res.ok)throw Error('schedule');const events=await res.json();const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const sorted=events.filter(e=>e&&e.start&&e.title).sort((a,b)=>a.start.localeCompare(b.start));const campaigns=sorted.filter(e=>e.type==='キャンペーン'&&e.start<=today&&(e.end||e.start)>=today);const next=sorted.find(e=>e.type!=='キャンペーン'&&(e.end||e.start)>=today);const rows=[...campaigns.map(e=>[e,'開催中']),...(next?[[next,next.start.replaceAll('-','/')]]:[])];if(!rows.length){root.textContent='現在、ご案内中の予定はありません。';return;}root.replaceChildren();for(const [e,label] of rows){const row=document.createElement('div');row.className='home-schedule-row';const small=document.createElement('small');small.textContent=label;row.append(small,document.createTextNode(e.title));root.append(row)}}catch(e){console.warn('スケジュール取得失敗',e)}})();
 </script>
 <style id="nina-event-preview-css">
-#nina-event-layer{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden;display:none}
-#nina-event-layer.is-active{display:block}
-.nina-event-particle{position:absolute;top:-8vh;left:var(--x);font-size:var(--size);opacity:var(--opacity);color:var(--tone);animation:nina-event-fall var(--duration) linear var(--delay) infinite;filter:drop-shadow(0 1px 2px #ffffff55);will-change:transform}
-@keyframes nina-event-fall{0%{transform:translate3d(0,-8vh,0) rotate(0deg)}100%{transform:translate3d(var(--drift),112vh,0) rotate(var(--spin))}}
-#nina-event-controls{position:fixed;right:14px;bottom:18px;z-index:10000;font-family:"Noto Sans JP",sans-serif;color:#514b48}
-#nina-event-toggle{border:1px solid #d8c8c2;background:#fffdf9eF;color:#514b48;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:700;box-shadow:0 4px 18px #30251d22;cursor:pointer}
-#nina-event-panel{display:none;width:min(280px,calc(100vw - 28px));margin-top:8px;padding:14px;background:#fffdf9f5;border:1px solid #e9dfd9;border-radius:16px;box-shadow:0 8px 28px #30251d24;backdrop-filter:blur(10px)}
-#nina-event-panel.is-open{display:block}
-#nina-event-panel strong{display:block;font-size:12px;margin:0 0 9px}
-#nina-event-panel .nina-event-group{margin-top:11px}
-#nina-event-panel .nina-event-label{font-size:10px;color:#958780;font-weight:700;margin-bottom:6px}
-#nina-event-panel .nina-event-options{display:flex;flex-wrap:wrap;gap:6px}
-#nina-event-panel button[data-event]{border:1px solid #e6ddd7;background:#fff;color:#625b56;border-radius:99px;padding:7px 9px;font-size:11px;cursor:pointer}
-#nina-event-panel button[data-event].active{background:#78635f;color:#fff;border-color:#78635f}
-@media(prefers-reduced-motion:reduce){.nina-event-particle{animation:none!important;display:none!important}}
+#nina-event-decoration{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden;display:none}
+#nina-event-decoration.is-active{display:block}
+#nina-event-decoration .ornament{position:absolute;pointer-events:none;user-select:none}
+#nina-event-decoration.valentine .bow{top:12px;left:50%;transform:translateX(-50%);font-size:31px;color:#d98da4;text-shadow:0 2px 8px #fff;opacity:.9}
+#nina-event-decoration.valentine .heart{right:clamp(12px,3vw,42px);top:22%;font-size:22px;color:#df9caf;opacity:.72;animation:valentine-pulse 3s ease-in-out infinite}
+#nina-event-decoration.valentine .heart.second{top:auto;bottom:24%;right:auto;left:clamp(12px,3vw,42px);font-size:16px;animation-delay:1.2s}
+#nina-event-decoration.halloween .moon{top:18px;right:clamp(16px,4vw,52px);font-size:35px;color:#d6a45e;filter:drop-shadow(0 0 10px #e9b96b55)}
+#nina-event-decoration.halloween .pumpkin{bottom:18px;right:clamp(14px,3vw,40px);font-size:29px;opacity:.88}
+#nina-event-decoration.halloween .bat{top:86px;left:clamp(14px,4vw,50px);font-size:20px;color:#82718f;opacity:.75}
+#nina-event-decoration.christmas .garland{top:0;left:0;right:0;height:36px;border-top:3px solid #78947b;border-radius:0 0 50% 50%;background:radial-gradient(circle at 8% 25px,#d7b66b 0 3px,transparent 4px),radial-gradient(circle at 24% 14px,#b86d68 0 3px,transparent 4px),radial-gradient(circle at 42% 27px,#d7b66b 0 3px,transparent 4px),radial-gradient(circle at 60% 15px,#b86d68 0 3px,transparent 4px),radial-gradient(circle at 78% 26px,#d7b66b 0 3px,transparent 4px),radial-gradient(circle at 94% 13px,#b86d68 0 3px,transparent 4px);opacity:.85}
+#nina-event-decoration.christmas .star{top:48px;right:clamp(16px,4vw,48px);font-size:23px;color:#c5a45d;text-shadow:0 0 12px #e5d29a}
+#nina-event-decoration.newyear .mizuhiki{top:14px;right:clamp(12px,3vw,38px);width:68px;height:68px;border:2px solid #b94d4d;border-radius:50%;box-shadow:inset 0 0 0 3px #fff8ed,inset 0 0 0 5px #c6a15c;opacity:.88}
+#nina-event-decoration.newyear .mizuhiki:before,#nina-event-decoration.newyear .mizuhiki:after{content:"";position:absolute;left:50%;top:50%;width:40px;height:2px;background:#b94d4d;transform:translate(-50%,-50%) rotate(45deg)}
+#nina-event-decoration.newyear .mizuhiki:after{transform:translate(-50%,-50%) rotate(-45deg)}
+#nina-event-decoration.newyear .plum{left:clamp(12px,3vw,38px);bottom:18px;font-size:27px;color:#b85d62;text-shadow:0 1px 5px #fff;opacity:.85}
+@keyframes valentine-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(max-width:600px){#nina-event-decoration.christmas .garland{height:28px}#nina-event-decoration.newyear .mizuhiki{width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){#nina-event-decoration .heart{animation:none}}
 </style>
-<div id="nina-event-layer" aria-hidden="true"></div>
+<div id="nina-event-decoration" aria-hidden="true"></div>
 <div id="nina-event-controls">
-  <button id="nina-event-toggle" type="button" aria-expanded="false">✦ 演出テスト</button>
+  <button id="nina-event-toggle" type="button" aria-expanded="false">✦ イベント装飾</button>
   <div id="nina-event-panel">
-    <strong>季節・年間イベントの演出</strong>
-    <div class="nina-event-group"><div class="nina-event-label">季節</div><div class="nina-event-options">
+    <strong>イベント装飾のテスト</strong>
+    <div class="nina-event-options">
       <button type="button" data-event="none" class="active">なし</button>
-      <button type="button" data-event="snow">雪</button>
-      <button type="button" data-event="sakura">桜</button>
-      <button type="button" data-event="rain">雨</button>
-      <button type="button" data-event="autumn">紅葉</button>
-      <button type="button" data-event="stars">星</button>
-    </div></div>
-    <div class="nina-event-group"><div class="nina-event-label">年間イベント</div><div class="nina-event-options">
-      <button type="button" data-event="heart">バレンタイン</button>
-      <button type="button" data-event="ghost">ハロウィン</button>
+      <button type="button" data-event="valentine">バレンタイン</button>
+      <button type="button" data-event="halloween">ハロウィン</button>
       <button type="button" data-event="christmas">クリスマス</button>
       <button type="button" data-event="newyear">お正月</button>
-    </div></div>
+    </div>
   </div>
 </div>
 <script id="nina-event-preview-script">
-(()=> {
- const layer=document.getElementById('nina-event-layer');
+(()=>{
+ const layer=document.getElementById('nina-event-decoration');
  const toggle=document.getElementById('nina-event-toggle');
  const panel=document.getElementById('nina-event-panel');
  if(!layer||!toggle||!panel)return;
- const effects={
-  none:{chars:[],tone:'#fff'},
-  snow:{chars:['❄','❅','❆','·'],tone:'#fff'},
-  sakura:{chars:['🌸','✿','❀','花'],tone:'#e8a7bb'},
-  rain:{chars:['·','╱','⋰'],tone:'#a9c7df'},
-  autumn:{chars:['🍂','🍁','❧'],tone:'#c88b55'},
-  stars:{chars:['✦','✧','⋆','·'],tone:'#f5df9a'},
-  heart:{chars:['♡','♥','୨୧'],tone:'#e69caf'},
-  ghost:{chars:['👻','✦','🎃'],tone:'#d6b5ed'},
-  christmas:{chars:['❄','✧','🎄'],tone:'#a8cbb7'},
-  newyear:{chars:['✧','🎍','❀'],tone:'#d6b27b'}
+ const decorations={
+  valentine:[['bow','♡'],['heart','♥'],['heart second','♡']],
+  halloween:[['moon','☾'],['pumpkin','🎃'],['bat','✦']],
+  christmas:[['garland',''],['star','✧']],
+  newyear:[['mizuhiki',''],['plum','梅']]
  };
- function setEffect(name){
-  const config=effects[name]||effects.none;
+ function setEvent(name){
   layer.replaceChildren();
-  if(name==='none'){layer.classList.remove('is-active')}
-  else{
-   layer.classList.add('is-active');
-   for(let i=0;i<22;i++){
-    const p=document.createElement('span');
-    p.className='nina-event-particle';
-    p.textContent=config.chars[i%config.chars.length];
-    p.style.setProperty('--x',(Math.random()*100)+'vw');
-    p.style.setProperty('--size',(11+Math.random()*13)+'px');
-    p.style.setProperty('--opacity',(0.35+Math.random()*0.5));
-    p.style.setProperty('--tone',config.tone);
-    p.style.setProperty('--duration',(9+Math.random()*11)+'s');
-    p.style.setProperty('--delay',(-Math.random()*18)+'s');
-    p.style.setProperty('--drift',((Math.random()-.5)*90)+'px');
-    p.style.setProperty('--spin',((Math.random()-.5)*520)+'deg');
-    layer.appendChild(p);
+  layer.className='';
+  if(name!=='none'&&decorations[name]){
+   layer.classList.add('is-active',name);
+   for(const [cls,content] of decorations[name]){
+    const item=document.createElement('span');
+    item.className='ornament '+cls;
+    item.textContent=content;
+    layer.appendChild(item);
    }
   }
   panel.querySelectorAll('[data-event]').forEach(b=>b.classList.toggle('active',b.dataset.event===name));
@@ -636,9 +617,8 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
   panel.classList.toggle('is-open',open);
   toggle.setAttribute('aria-expanded',String(open));
  });
- panel.querySelectorAll('[data-event]').forEach(b=>b.addEventListener('click',()=>setEffect(b.dataset.event)));
- setEffect('none');
+ panel.querySelectorAll('[data-event]').forEach(b=>b.addEventListener('click',()=>setEvent(b.dataset.event)));
+ setEvent('none');
 })();
-</script>
-\n</body>
+</script>\n</body>
 </html>

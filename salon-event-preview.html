@@ -218,7 +218,29 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
   </header>
 
 <aside class="salon-live" id="salon-live" aria-label="サロンの営業状況と熊本の天気" data-status="checking">
-  <div class="salon-sky" aria-hidden="true"><div class="salon-stars"></div><div class="salon-sun"></div><div class="salon-cloud one"></div><div class="salon-cloud two"></div><div class="salon-cloud three"></div><div class="salon-rain"></div><div class="salon-snow"></div></div>
+  <div class="salon-sky" aria-hidden="true">
+    <div class="salon-stars"></div><div class="salon-sun"></div>
+    <div class="salon-cloud one"></div><div class="salon-cloud two"></div><div class="salon-cloud three"></div>
+    <div class="salon-rain"></div><div class="salon-snow"></div>
+    <svg class="event-sky-art" id="event-sky-art" viewBox="0 0 900 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="halloween-art">
+        <g class="sky-bat bat-one" fill="#34334d">
+          <path d="M0 18 C10 5 17 7 23 17 C29 7 38 5 48 18 L42 16 L44 29 L34 24 L24 34 L14 24 L4 29 L6 16Z"/>
+          <circle cx="24" cy="20" r="3" fill="#f6d9a0"/>
+        </g>
+        <g class="sky-bat bat-two" fill="#45415f">
+          <path d="M0 13 C8 3 15 4 20 13 C25 4 33 3 41 13 L36 12 L37 23 L29 19 L20 27 L12 19 L4 23 L5 12Z"/>
+        </g>
+        <g class="sky-pumpkin" transform="translate(0 0)">
+          <path d="M0 14 C-5 2 -1 -5 8 -7 C7 0 5 4 0 14" fill="#64835d" stroke="#49694b" stroke-width="1.5"/>
+          <path d="M-29 18 C-29 2 -18 -8 -6 -8 C1 -15 14 -12 20 -5 C33 1 35 20 27 31 C18 43 -17 43 -27 30 C-30 26 -31 22 -29 18Z" fill="#ef9b42" stroke="#b96b32" stroke-width="2"/>
+          <path d="M-8 -7 C-14 2 -14 29 -7 38 M7 -9 C1 1 2 31 8 39" fill="none" stroke="#d77f36" stroke-width="2" opacity=".8"/>
+          <path d="M-17 13 L-9 19 L-17 21Z M10 19 L18 13 L17 22Z" fill="#493b45"/>
+          <path d="M-12 29 Q0 17 13 29 Q2 38 -12 29Z" fill="#493b45"/>
+        </g>
+      </g>
+    </svg>
+  </div>
   <div class="salon-live-inner">
     <div><p class="salon-scene-label">TODAY IN KUMAMOTO</p><div class="salon-live-status"><span class="salon-live-dot" aria-hidden="true"></span><span id="salon-live-status-text">営業状況を確認中</span></div><div class="salon-live-sub" id="salon-live-status-sub">通常営業時間 11:00〜17:00</div><div class="salon-live-line-note">LINEのお問い合わせはいつでも受付中</div></div>
     <div class="salon-weather-row"><div class="salon-live-weather" aria-label="熊本市の現在の天気" hidden><span class="salon-live-weather-icon" id="salon-live-weather-icon" aria-hidden="true">🌤️</span><div><div id="salon-live-weather-text">天気を取得中</div><div class="salon-live-weather-caption">熊本市の空模様</div></div></div></div>
@@ -553,63 +575,45 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
 (async()=>{const root=document.getElementById('home-schedule-items');try{const res=await fetch('./schedule/events.json',{cache:'no-store'});if(!res.ok)throw Error('schedule');const events=await res.json();const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const sorted=events.filter(e=>e&&e.start&&e.title).sort((a,b)=>a.start.localeCompare(b.start));const campaigns=sorted.filter(e=>e.type==='キャンペーン'&&e.start<=today&&(e.end||e.start)>=today);const next=sorted.find(e=>e.type!=='キャンペーン'&&(e.end||e.start)>=today);const rows=[...campaigns.map(e=>[e,'開催中']),...(next?[[next,next.start.replaceAll('-','/')]]:[])];if(!rows.length){root.textContent='現在、ご案内中の予定はありません。';return;}root.replaceChildren();for(const [e,label] of rows){const row=document.createElement('div');row.className='home-schedule-row';const small=document.createElement('small');small.textContent=label;row.append(small,document.createTextNode(e.title));root.append(row)}}catch(e){console.warn('スケジュール取得失敗',e)}})();
 </script>
 <style id="nina-event-preview-css">
-#nina-event-decoration{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden;display:none}
-#nina-event-decoration.is-active{display:block}
-#nina-event-decoration .ornament{position:absolute;pointer-events:none;user-select:none}
-#nina-event-decoration.valentine .bow{top:12px;left:50%;transform:translateX(-50%);font-size:31px;color:#d98da4;text-shadow:0 2px 8px #fff;opacity:.9}
-#nina-event-decoration.valentine .heart{right:clamp(12px,3vw,42px);top:22%;font-size:22px;color:#df9caf;opacity:.72;animation:valentine-pulse 3s ease-in-out infinite}
-#nina-event-decoration.valentine .heart.second{top:auto;bottom:24%;right:auto;left:clamp(12px,3vw,42px);font-size:16px;animation-delay:1.2s}
-#nina-event-decoration.halloween .moon{top:18px;right:clamp(16px,4vw,52px);font-size:35px;color:#d6a45e;filter:drop-shadow(0 0 10px #e9b96b55)}
-#nina-event-decoration.halloween .pumpkin{bottom:18px;right:clamp(14px,3vw,40px);font-size:29px;opacity:.88}
-#nina-event-decoration.halloween .bat{top:86px;left:clamp(14px,4vw,50px);font-size:20px;color:#82718f;opacity:.75}
-#nina-event-decoration.christmas .garland{top:0;left:0;right:0;height:36px;border-top:3px solid #78947b;border-radius:0 0 50% 50%;background:radial-gradient(circle at 8% 25px,#d7b66b 0 3px,transparent 4px),radial-gradient(circle at 24% 14px,#b86d68 0 3px,transparent 4px),radial-gradient(circle at 42% 27px,#d7b66b 0 3px,transparent 4px),radial-gradient(circle at 60% 15px,#b86d68 0 3px,transparent 4px),radial-gradient(circle at 78% 26px,#d7b66b 0 3px,transparent 4px),radial-gradient(circle at 94% 13px,#b86d68 0 3px,transparent 4px);opacity:.85}
-#nina-event-decoration.christmas .star{top:48px;right:clamp(16px,4vw,48px);font-size:23px;color:#c5a45d;text-shadow:0 0 12px #e5d29a}
-#nina-event-decoration.newyear .mizuhiki{top:14px;right:clamp(12px,3vw,38px);width:68px;height:68px;border:2px solid #b94d4d;border-radius:50%;box-shadow:inset 0 0 0 3px #fff8ed,inset 0 0 0 5px #c6a15c;opacity:.88}
-#nina-event-decoration.newyear .mizuhiki:before,#nina-event-decoration.newyear .mizuhiki:after{content:"";position:absolute;left:50%;top:50%;width:40px;height:2px;background:#b94d4d;transform:translate(-50%,-50%) rotate(45deg)}
-#nina-event-decoration.newyear .mizuhiki:after{transform:translate(-50%,-50%) rotate(-45deg)}
-#nina-event-decoration.newyear .plum{left:clamp(12px,3vw,38px);bottom:18px;font-size:27px;color:#b85d62;text-shadow:0 1px 5px #fff;opacity:.85}
-@keyframes valentine-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-@media(max-width:600px){#nina-event-decoration.christmas .garland{height:28px}#nina-event-decoration.newyear .mizuhiki{width:54px;height:54px}}
-@media(prefers-reduced-motion:reduce){#nina-event-decoration .heart{animation:none}}
+.event-sky-art{position:absolute;inset:0;width:100%;height:100%;display:none;overflow:visible;pointer-events:none}
+.salon-live[data-event="halloween"] .event-sky-art{display:block}
+.halloween-art{display:none}
+.salon-live[data-event="halloween"] .halloween-art{display:block}
+.sky-bat{transform-box:fill-box;transform-origin:center;animation:bat-glide 8s ease-in-out infinite alternate}
+.bat-one{animation-delay:-2s}
+.bat-two{animation-duration:10s;animation-delay:-5s;opacity:.8}
+.sky-pumpkin{transform-box:fill-box;transform-origin:center;animation:pumpkin-float 5s ease-in-out infinite}
+@keyframes bat-glide{0%{translate:-10px 5px;rotate:-4deg}100%{translate:18px -8px;rotate:5deg}}
+@keyframes pumpkin-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+#nina-event-controls{position:fixed;right:14px;bottom:18px;z-index:10000;font-family:"Noto Sans JP",sans-serif;color:#514b48}
+#nina-event-toggle{border:1px solid #d8c8c2;background:#fffdf9ef;color:#514b48;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:700;box-shadow:0 4px 18px #30251d22;cursor:pointer}
+#nina-event-panel{display:none;width:min(230px,calc(100vw - 28px));margin-top:8px;padding:14px;background:#fffdf9f5;border:1px solid #e9dfd9;border-radius:16px;box-shadow:0 8px 28px #30251d24}
+#nina-event-panel.is-open{display:block}
+#nina-event-panel strong{display:block;font-size:12px;margin:0 0 9px}
+#nina-event-panel .nina-event-options{display:flex;gap:7px}
+#nina-event-panel button[data-event]{border:1px solid #e6ddd7;background:#fff;color:#625b56;border-radius:99px;padding:7px 11px;font-size:11px;cursor:pointer}
+#nina-event-panel button[data-event].active{background:#78635f;color:#fff;border-color:#78635f}
+@media(prefers-reduced-motion:reduce){.sky-bat,.sky-pumpkin{animation:none!important}}
 </style>
-<div id="nina-event-decoration" aria-hidden="true"></div>
 <div id="nina-event-controls">
-  <button id="nina-event-toggle" type="button" aria-expanded="false">✦ イベント装飾</button>
+  <button id="nina-event-toggle" type="button" aria-expanded="false">✦ イベント表示テスト</button>
   <div id="nina-event-panel">
-    <strong>イベント装飾のテスト</strong>
+    <strong>空のイベント演出</strong>
     <div class="nina-event-options">
-      <button type="button" data-event="none" class="active">なし</button>
-      <button type="button" data-event="valentine">バレンタイン</button>
+      <button type="button" data-event="none" class="active">通常</button>
       <button type="button" data-event="halloween">ハロウィン</button>
-      <button type="button" data-event="christmas">クリスマス</button>
-      <button type="button" data-event="newyear">お正月</button>
     </div>
   </div>
 </div>
 <script id="nina-event-preview-script">
 (()=>{
- const layer=document.getElementById('nina-event-decoration');
+ const scene=document.getElementById('salon-live');
  const toggle=document.getElementById('nina-event-toggle');
  const panel=document.getElementById('nina-event-panel');
- if(!layer||!toggle||!panel)return;
- const decorations={
-  valentine:[['bow','♡'],['heart','♥'],['heart second','♡']],
-  halloween:[['moon','☾'],['pumpkin','🎃'],['bat','✦']],
-  christmas:[['garland',''],['star','✧']],
-  newyear:[['mizuhiki',''],['plum','梅']]
- };
+ if(!scene||!toggle||!panel)return;
  function setEvent(name){
-  layer.replaceChildren();
-  layer.className='';
-  if(name!=='none'&&decorations[name]){
-   layer.classList.add('is-active',name);
-   for(const [cls,content] of decorations[name]){
-    const item=document.createElement('span');
-    item.className='ornament '+cls;
-    item.textContent=content;
-    layer.appendChild(item);
-   }
-  }
+  if(name==='halloween')scene.dataset.event='halloween';
+  else delete scene.dataset.event;
   panel.querySelectorAll('[data-event]').forEach(b=>b.classList.toggle('active',b.dataset.event===name));
  }
  toggle.addEventListener('click',()=>{

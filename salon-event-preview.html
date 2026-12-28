@@ -604,7 +604,7 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
 .envelope-caption{z-index:1;font-size:8px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
 .newyear-card-image{cursor:pointer}
 .newyear-sheep-burst[hidden]{display:none!important}
-.newyear-sheep-burst{position:fixed;inset:0;z-index:10002;overflow:hidden;pointer-events:auto;background:#17232f20;cursor:pointer}
+.newyear-sheep-burst{position:fixed;inset:0;z-index:10003;overflow:hidden;pointer-events:auto;background:transparent;cursor:pointer}
 .newyear-sheep-burst img{position:absolute;width:clamp(54px,10vw,112px);height:auto;max-height:130px;object-fit:contain;filter:drop-shadow(0 4px 5px #47382b35);animation:sheep-burst-pop var(--duration,1.8s) cubic-bezier(.2,.75,.25,1) var(--delay,0s) both}
 @keyframes sheep-burst-pop{0%{opacity:0;transform:translate(var(--from-x,0),var(--from-y,30px)) scale(.12) rotate(-25deg)}18%{opacity:1;transform:translate(0,0) scale(1.12) rotate(8deg)}35%{transform:translate(var(--drift,12px),-18px) scale(1) rotate(-7deg)}100%{opacity:0;transform:translate(calc(var(--drift,12px)*1.8),-90px) scale(.72) rotate(18deg)}}
 @keyframes envelope-bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -4px;rotate:2deg}}
@@ -626,9 +626,8 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
     <img class="newyear-card-image" src="./HNY.png" alt="謹賀新年 あけましておめでとうございます" title="タップして羊を呼ぶ">
 
   </div>
+  <div class="newyear-sheep-burst" id="newyear-sheep-burst" role="button" tabindex="0" aria-label="羊たちを閉じる" hidden></div>
 </dialog>
-
-<div class="newyear-sheep-burst" id="newyear-sheep-burst" role="button" tabindex="0" aria-label="羊たちを閉じる" hidden></div>
 
 <div id="nina-event-controls">
   <button id="nina-event-toggle" type="button" aria-expanded="false">✦ イベント表示テスト</button>

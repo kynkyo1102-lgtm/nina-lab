@@ -607,25 +607,44 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
 .newyear-card-frame{position:relative;padding:12px;background:#fffaf0;border:1px solid #e5d4ad;border-radius:18px}
 .newyear-card-art{position:relative;width:100%;overflow:hidden;border-radius:10px}
 .newyear-card-image{display:block;width:100%;height:auto;border-radius:10px}
-.newyear-card-sheep{position:absolute;z-index:1;top:9.5%;left:-25%;width:39%;height:auto;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 3px 3px #47382b20);pointer-events:none;opacity:0}
-.newyear-card-sheep.is-walking{opacity:1;animation:sheep-walk-in 2.15s cubic-bezier(.2,.72,.22,1) both}
-@keyframes sheep-walk-in{
- 0%{left:-25%;opacity:1;transform:translateX(-50%) translateY(0) rotate(-4deg)}
- 10%{left:-16%;transform:translateX(-50%) translateY(-5px) rotate(3deg)}
- 20%{left:-7%;transform:translateX(-50%) translateY(0) rotate(-3deg)}
- 30%{left:2%;transform:translateX(-50%) translateY(-5px) rotate(3deg)}
- 40%{left:11%;transform:translateX(-50%) translateY(0) rotate(-3deg)}
- 50%{left:20%;transform:translateX(-50%) translateY(-5px) rotate(3deg)}
- 60%{left:29%;transform:translateX(-50%) translateY(0) rotate(-2deg)}
- 70%{left:38%;transform:translateX(-50%) translateY(-4px) rotate(2deg)}
- 82%{left:50%;transform:translateX(-50%) translateY(0) rotate(-1deg)}
- 91%{left:50%;transform:translateX(-50%) translateY(-3px) rotate(1deg)}
- 100%{left:50%;transform:translateX(-50%) translateY(0) rotate(0)}
+.newyear-card-sheep-walker{position:absolute;z-index:1;top:8.5%;left:-27%;width:43%;height:auto;transform:translateX(-50%);opacity:0;pointer-events:none}
+.newyear-card-sheep-walker.is-walking{opacity:1;animation:sheep-walk-across 2.85s cubic-bezier(.22,.68,.24,1) both}
+.newyear-card-sheep{position:relative;z-index:1;display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 3px 3px #47382b20)}
+.newyear-card-sheep-shadow{position:absolute;z-index:0;left:24%;right:9%;bottom:6%;height:7%;border-radius:50%;background:radial-gradient(ellipse, #59452a35 0%, #59452a18 48%, transparent 76%);transform:scaleX(.82);animation:sheep-shadow-step .34s ease-in-out 7 both}
+.newyear-card-sheep-walker:not(.is-walking) .newyear-card-sheep-shadow{animation:none}
+.newyear-card-sheep-walker.is-walking .newyear-card-sheep{animation:sheep-trot .34s ease-in-out 7 both}
+@keyframes sheep-walk-across{
+ 0%{left:-27%;opacity:1}
+ 8%{left:-19%}
+ 16%{left:-11%}
+ 24%{left:-3%}
+ 32%{left:5%}
+ 40%{left:13%}
+ 48%{left:21%}
+ 56%{left:29%}
+ 64%{left:37%}
+ 72%{left:44%}
+ 82%{left:50%}
+ 91%{left:52%}
+ 100%{left:50%;opacity:1}
+}
+@keyframes sheep-trot{
+ 0%{transform:translateY(0) rotate(0) scale(1,1)}
+ 24%{transform:translateY(-8px) rotate(2.4deg) scale(.98,1.02)}
+ 48%{transform:translateY(0) rotate(0) scale(1.025,.975)}
+ 73%{transform:translateY(-7px) rotate(-2deg) scale(.985,1.015)}
+ 100%{transform:translateY(0) rotate(0) scale(1,1)}
+}
+@keyframes sheep-shadow-step{
+ 0%,100%{opacity:.7;transform:scaleX(.82)}
+ 24%{opacity:.45;transform:scaleX(.68)}
+ 48%{opacity:.9;transform:scaleX(.95)}
+ 73%{opacity:.5;transform:scaleX(.72)}
 }
 .newyear-card-close{position:absolute;top:-13px;right:-13px;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:#8a3f32;color:#fff;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 3px 12px #0003}
 @keyframes envelope-bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -4px;rotate:2deg}}
 @media(max-width:600px){.salon-weather-row{gap:7px}.newyear-envelope{width:55px;height:51px}.envelope-mark{font-size:18px}.newyear-card-dialog{width:calc(100vw - 34px)}.newyear-card-frame{padding:8px}}
-@media(prefers-reduced-motion:reduce){.newyear-envelope{animation:none!important}.newyear-card-sheep.is-walking{left:50%;opacity:1;transform:translateX(-50%);animation:none!important}}
+@media(prefers-reduced-motion:reduce){.newyear-envelope{animation:none!important}.newyear-card-sheep-walker.is-walking{left:50%;opacity:1;transform:translateX(-50%);animation:none!important}.newyear-card-sheep-walker.is-walking .newyear-card-sheep,.newyear-card-sheep-shadow{animation:none!important}}
 </style>
 
 <dialog class="newyear-card-dialog" id="newyear-card-dialog" aria-label="新年のご挨拶">
@@ -633,7 +652,10 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
     <button class="newyear-card-close" id="newyear-card-close" type="button" aria-label="閉じる">×</button>
     <div class="newyear-card-art">
       <img class="newyear-card-image" src="./HNY.png" alt="謹賀新年 あけましておめでとうございます">
-      <img class="newyear-card-sheep" src="./ふわふわ羊のかわいいマスコット-2.svg" alt="" aria-hidden="true">
+      <div class="newyear-card-sheep-walker" aria-hidden="true">
+        <span class="newyear-card-sheep-shadow"></span>
+        <img class="newyear-card-sheep" src="./ふわふわ羊の横顔-1.svg" alt="">
+      </div>
     </div>
 
   </div>
@@ -658,7 +680,7 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
  const envelope=document.getElementById('newyear-envelope');
  const card=document.getElementById('newyear-card-dialog');
  const close=document.getElementById('newyear-card-close');
- const sheep=card?.querySelector('.newyear-card-sheep');
+ const sheepWalker=card?.querySelector('.newyear-card-sheep-walker');
  if(!scene||!toggle||!panel)return;
  function setEvent(name){
   if(name==='halloween'||name==='newyear')scene.dataset.event=name;
@@ -676,17 +698,17 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
   envelope.addEventListener('click',()=>{
    if(typeof card.showModal==='function')card.showModal();
    else card.setAttribute('open','');
-   if(sheep){
+   if(sheepWalker){
     window.requestAnimationFrame(()=>{
-     sheep.classList.remove('is-walking');
-     void sheep.offsetWidth;
-     sheep.classList.add('is-walking');
+     sheepWalker.classList.remove('is-walking');
+     void sheepWalker.offsetWidth;
+     sheepWalker.classList.add('is-walking');
     });
    }
   });
   close?.addEventListener('click',()=>card.close());
   card.addEventListener('click',event=>{if(event.target===card)card.close()});
-  card.addEventListener('close',()=>sheep?.classList.remove('is-walking'));
+  card.addEventListener('close',()=>sheepWalker?.classList.remove('is-walking'));
  }
  setEvent('none');
 })();

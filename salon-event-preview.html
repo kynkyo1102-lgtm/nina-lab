@@ -608,10 +608,10 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
 .newyear-card-frame{position:relative;padding:12px;background:#fffaf0;border:1px solid #e5d4ad;border-radius:18px}
 .newyear-card-image{display:block;width:100%;max-height:calc(90dvh - 70px);object-fit:contain;border-radius:10px}
 .newyear-card-close{position:absolute;top:-13px;right:-13px;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:#8a3f32;color:#fff;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 3px 12px #0003}
-.newyear-sheep-placeholder{position:absolute;right:-19px;bottom:16px;font-size:42px;filter:drop-shadow(0 3px 3px #563b3033);animation:newyear-sheep-hop 1.8s ease-in-out infinite}
+.newyear-sheep{position:absolute;right:-28px;bottom:12px;width:clamp(76px,24vw,116px);height:auto;max-height:140px;object-fit:contain;filter:drop-shadow(0 3px 3px #563b3033);transform-origin:50% 90%;animation:newyear-sheep-hop 2.4s ease-in-out infinite}
 @keyframes newyear-sheep-hop{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-9px) rotate(5deg)}}
-@media(max-width:600px){.salon-weather-row{gap:7px}.newyear-envelope{width:55px;height:51px}.envelope-mark{font-size:18px}.newyear-card-dialog{width:calc(100vw - 34px)}.newyear-card-frame{padding:8px}.newyear-sheep-placeholder{right:-13px;font-size:34px}}
-@media(prefers-reduced-motion:reduce){.sky-bat,.sky-pumpkin,.newyear-envelope,.newyear-sheep-placeholder{animation:none!important}}
+@media(max-width:600px){.salon-weather-row{gap:7px}.newyear-envelope{width:55px;height:51px}.envelope-mark{font-size:18px}.newyear-card-dialog{width:calc(100vw - 34px)}.newyear-card-frame{padding:8px}.newyear-sheep{right:-18px;width:88px;max-height:112px}}
+@media(prefers-reduced-motion:reduce){.sky-bat,.sky-pumpkin,.newyear-envelope,.newyear-sheep{animation:none!important}}
 
 </style>
 
@@ -619,7 +619,7 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
   <div class="newyear-card-frame">
     <button class="newyear-card-close" id="newyear-card-close" type="button" aria-label="閉じる">×</button>
     <img class="newyear-card-image" src="./HNY.png" alt="謹賀新年 あけましておめでとうございます">
-    <span class="newyear-sheep-placeholder" aria-hidden="true">🐑</span>
+    <img class="newyear-sheep" src="./ふわふわ羊のかわいいマスコット-2.svg" alt="" aria-hidden="true">
   </div>
 </dialog>
 

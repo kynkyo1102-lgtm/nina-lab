@@ -243,7 +243,7 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
   </div>
   <div class="salon-live-inner">
     <div><p class="salon-scene-label">TODAY IN KUMAMOTO</p><div class="salon-live-status"><span class="salon-live-dot" aria-hidden="true"></span><span id="salon-live-status-text">営業状況を確認中</span></div><div class="salon-live-sub" id="salon-live-status-sub">通常営業時間 11:00〜17:00</div><div class="salon-live-line-note">LINEのお問い合わせはいつでも受付中</div></div>
-    <div class="salon-weather-row"><div class="salon-live-weather" aria-label="熊本市の現在の天気" hidden><span class="salon-live-weather-icon" id="salon-live-weather-icon" aria-hidden="true">🌤️</span><div><div id="salon-live-weather-text">天気を取得中</div><div class="salon-live-weather-caption">熊本市の空模様</div></div></div></div>
+    <div class="salon-weather-row"><div class="salon-live-weather" aria-label="熊本市の現在の天気" hidden><span class="salon-live-weather-icon" id="salon-live-weather-icon" aria-hidden="true">🌤️</span><div><div id="salon-live-weather-text">天気を取得中</div><div class="salon-live-weather-caption">熊本市の空模様</div></div></div><button class="newyear-envelope" id="newyear-envelope" type="button" aria-label="お年玉の年賀カードを開く" hidden><span class="envelope-mark" aria-hidden="true">賀</span><span class="envelope-caption">お年玉</span></button></div>
   </div>
 </aside>
   <main>
@@ -594,7 +594,35 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
 #nina-event-panel button[data-event]{border:1px solid #e6ddd7;background:#fff;color:#625b56;border-radius:99px;padding:7px 11px;font-size:11px;cursor:pointer}
 #nina-event-panel button[data-event].active{background:#78635f;color:#fff;border-color:#78635f}
 @media(prefers-reduced-motion:reduce){.sky-bat,.sky-pumpkin{animation:none!important}}
+/* New Year envelope and greeting-card interaction (lab preview only). */
+.salon-live[data-event="newyear"] .newyear-envelope{display:flex}
+.newyear-envelope[hidden]{display:none!important}
+.newyear-envelope{appearance:none;position:relative;align-items:center;justify-content:center;flex-direction:column;gap:2px;align-self:flex-end;flex:0 0 auto;width:62px;height:56px;padding:5px 4px 3px;border:1px solid #d5a95d;border-radius:8px;background:linear-gradient(145deg,#fff8e8,#f2d9a2);color:#9d3d36;box-shadow:0 3px 0 #c49a58,0 6px 12px #5c49301c;cursor:pointer;animation:envelope-bob 2.8s ease-in-out infinite}
+.newyear-envelope:before{content:"";position:absolute;inset:5px 6px 13px;border:1px solid #d7b66f;border-radius:4px;background:linear-gradient(145deg,#fffdf5,#f8e9c9);clip-path:polygon(0 0,100% 0,100% 100%,50% 58%,0 100%)}
+.newyear-envelope:after{content:"";position:absolute;top:5px;left:6px;right:6px;height:24px;background:linear-gradient(35deg,transparent 48%,#d8b66f 49% 51%,transparent 52%),linear-gradient(-35deg,transparent 48%,#d8b66f 49% 51%,transparent 52%);opacity:.85}
+.envelope-mark{z-index:1;font-family:serif;font-size:20px;font-weight:700;line-height:1.1}
+.envelope-caption{z-index:1;font-size:9px;font-weight:800;letter-spacing:.05em}
+@keyframes envelope-bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -4px;rotate:2deg}}
+.newyear-card-dialog{width:min( min(88vw, 430px), calc(100vw - 28px));max-width:430px;max-height:90dvh;padding:0;border:0;border-radius:18px;background:#fffaf0;box-shadow:0 22px 80px #1e243866;overflow:visible}
+.newyear-card-dialog::backdrop{background:#17232f99;backdrop-filter:blur(4px)}
+.newyear-card-frame{position:relative;padding:12px;background:#fffaf0;border:1px solid #e5d4ad;border-radius:18px}
+.newyear-card-image{display:block;width:100%;max-height:calc(90dvh - 70px);object-fit:contain;border-radius:10px}
+.newyear-card-close{position:absolute;top:-13px;right:-13px;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:#8a3f32;color:#fff;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 3px 12px #0003}
+.newyear-sheep-placeholder{position:absolute;right:-19px;bottom:16px;font-size:42px;filter:drop-shadow(0 3px 3px #563b3033);animation:newyear-sheep-hop 1.8s ease-in-out infinite}
+@keyframes newyear-sheep-hop{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-9px) rotate(5deg)}}
+@media(max-width:600px){.salon-weather-row{gap:7px}.newyear-envelope{width:55px;height:51px}.envelope-mark{font-size:18px}.newyear-card-dialog{width:calc(100vw - 34px)}.newyear-card-frame{padding:8px}.newyear-sheep-placeholder{right:-13px;font-size:34px}}
+@media(prefers-reduced-motion:reduce){.sky-bat,.sky-pumpkin,.newyear-envelope,.newyear-sheep-placeholder{animation:none!important}}
+
 </style>
+
+<dialog class="newyear-card-dialog" id="newyear-card-dialog" aria-label="新年のご挨拶">
+  <div class="newyear-card-frame">
+    <button class="newyear-card-close" id="newyear-card-close" type="button" aria-label="閉じる">×</button>
+    <img class="newyear-card-image" src="./HNY.png" alt="謹賀新年 あけましておめでとうございます">
+    <span class="newyear-sheep-placeholder" aria-hidden="true">🐑</span>
+  </div>
+</dialog>
+
 <div id="nina-event-controls">
   <button id="nina-event-toggle" type="button" aria-expanded="false">✦ イベント表示テスト</button>
   <div id="nina-event-panel">
@@ -602,6 +630,7 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
     <div class="nina-event-options">
       <button type="button" data-event="none" class="active">通常</button>
       <button type="button" data-event="halloween">ハロウィン</button>
+      <button type="button" data-event="newyear">お正月</button>
     </div>
   </div>
 </div>
@@ -610,10 +639,14 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
  const scene=document.getElementById('salon-live');
  const toggle=document.getElementById('nina-event-toggle');
  const panel=document.getElementById('nina-event-panel');
+ const envelope=document.getElementById('newyear-envelope');
+ const card=document.getElementById('newyear-card-dialog');
+ const close=document.getElementById('newyear-card-close');
  if(!scene||!toggle||!panel)return;
  function setEvent(name){
-  if(name==='halloween')scene.dataset.event='halloween';
+  if(name==='halloween'||name==='newyear')scene.dataset.event=name;
   else delete scene.dataset.event;
+  if(envelope)envelope.hidden=name!=='newyear';
   panel.querySelectorAll('[data-event]').forEach(b=>b.classList.toggle('active',b.dataset.event===name));
  }
  toggle.addEventListener('click',()=>{
@@ -622,6 +655,11 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
   toggle.setAttribute('aria-expanded',String(open));
  });
  panel.querySelectorAll('[data-event]').forEach(b=>b.addEventListener('click',()=>setEvent(b.dataset.event)));
+ if(envelope&&card){
+  envelope.addEventListener('click',()=>{if(typeof card.showModal==='function')card.showModal();else card.setAttribute('open','')});
+  close?.addEventListener('click',()=>card.close());
+  card.addEventListener('click',event=>{if(event.target===card)card.close()});
+ }
  setEvent('none');
 })();
 </script>\n</body>

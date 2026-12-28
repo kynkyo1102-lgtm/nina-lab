@@ -605,8 +605,8 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
 .newyear-card-image{cursor:pointer}
 .newyear-sheep-burst[hidden]{display:none!important}
 .newyear-sheep-burst{position:fixed;inset:0;z-index:10003;overflow:hidden;pointer-events:auto;background:transparent;cursor:pointer}
-.newyear-sheep-burst img{position:absolute;width:clamp(54px,10vw,112px);height:auto;max-height:130px;object-fit:contain;filter:drop-shadow(0 4px 5px #47382b35);animation:sheep-burst-pop var(--duration,1.8s) cubic-bezier(.16,.72,.28,1) var(--delay,0s) both}
-@keyframes sheep-burst-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.08) rotate(-25deg)}16%{opacity:1;transform:translate(calc(-50% + var(--dx)*.22),calc(-50% + var(--dy)*.22)) scale(1.12) rotate(8deg)}42%{opacity:1;transform:translate(calc(-50% + var(--dx)*.72),calc(-50% + var(--dy)*.72)) scale(1) rotate(-7deg)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) - 38px)) scale(.72) rotate(18deg)}}
+.newyear-sheep-burst img{position:absolute;width:clamp(76px,13vw,148px);height:auto;max-height:170px;object-fit:contain;filter:drop-shadow(0 5px 7px #47382b45);animation:sheep-gravity-fall var(--duration,2.2s) cubic-bezier(.42,0,.82,.48) var(--delay,0s) both;will-change:transform,opacity}
+@keyframes sheep-gravity-fall{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-16deg)}12%{opacity:1;transform:translate(calc(-50% + var(--dx)*.12),calc(-50% + 8px)) scale(1.08) rotate(7deg)}30%{opacity:1;transform:translate(calc(-50% + var(--dx)*.38),calc(-50% + var(--fall)*.22)) scale(1) rotate(-8deg)}68%{opacity:1;transform:translate(calc(-50% + var(--dx)*.78),calc(-50% + var(--fall)*.68)) scale(.96) rotate(var(--tilt))}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--fall))) scale(.82) rotate(calc(var(--tilt)*1.5))}}
 @keyframes envelope-bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -4px;rotate:2deg}}
 .newyear-card-dialog{width:min( min(88vw, 430px), calc(100vw - 28px));max-width:430px;max-height:90dvh;padding:0;border:0;border-radius:18px;background:#fffaf0;box-shadow:0 22px 80px #1e243866;overflow:visible}
 .newyear-card-dialog::backdrop{background:#17232f99;backdrop-filter:blur(4px)}
@@ -678,22 +678,23 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
    const originX=event.clientX;
    const originY=event.clientY;
    sheepBurst.hidden=false;
-   for(let i=0;i<26;i++){
+   for(let i=0;i<18;i++){
     const sheep=document.createElement('img');
-    const angle=(Math.PI*2*i/26)+(Math.random()-.5)*.22;
-    const distance=85+Math.random()*155;
+    const drift=(Math.random()-.5)*300;
+    const fall=260+Math.random()*300;
     sheep.src=sheepVariants[Math.floor(Math.random()*sheepVariants.length)];
     sheep.alt='';
     sheep.setAttribute('aria-hidden','true');
     sheep.style.left=originX+'px';
     sheep.style.top=originY+'px';
-    sheep.style.setProperty('--dx',(Math.cos(angle)*distance)+'px');
-    sheep.style.setProperty('--dy',(Math.sin(angle)*distance)+'px');
-    sheep.style.setProperty('--delay',(Math.random()*.12)+'s');
-    sheep.style.setProperty('--duration',(1.25+Math.random()*.65)+'s');
+    sheep.style.setProperty('--dx',drift+'px');
+    sheep.style.setProperty('--fall',fall+'px');
+    sheep.style.setProperty('--tilt',((Math.random()-.5)*48)+'deg');
+    sheep.style.setProperty('--delay',(Math.random()*.22)+'s');
+    sheep.style.setProperty('--duration',(1.9+Math.random()*.8)+'s');
     sheepBurst.appendChild(sheep);
    }
-   window.setTimeout(()=>{sheepBurst.hidden=true;sheepBurst.replaceChildren()},2300);
+   window.setTimeout(()=>{sheepBurst.hidden=true;sheepBurst.replaceChildren()},3300);
   }
   cardImage?.addEventListener('click',showSheepBurst);
   sheepBurst?.addEventListener('click',()=>{sheepBurst.hidden=true;sheepBurst.replaceChildren()});

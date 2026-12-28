@@ -607,11 +607,25 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
 .newyear-card-frame{position:relative;padding:12px;background:#fffaf0;border:1px solid #e5d4ad;border-radius:18px}
 .newyear-card-art{position:relative;width:100%;overflow:hidden;border-radius:10px}
 .newyear-card-image{display:block;width:100%;height:auto;border-radius:10px}
-.newyear-card-sheep{position:absolute;z-index:1;top:24%;left:50%;width:19%;height:auto;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 3px 3px #47382b20);pointer-events:none}
+.newyear-card-sheep{position:absolute;z-index:1;top:9.5%;left:-25%;width:39%;height:auto;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 3px 3px #47382b20);pointer-events:none;opacity:0}
+.newyear-card-sheep.is-walking{opacity:1;animation:sheep-walk-in 2.15s cubic-bezier(.2,.72,.22,1) both}
+@keyframes sheep-walk-in{
+ 0%{left:-25%;opacity:1;transform:translateX(-50%) translateY(0) rotate(-4deg)}
+ 10%{left:-16%;transform:translateX(-50%) translateY(-5px) rotate(3deg)}
+ 20%{left:-7%;transform:translateX(-50%) translateY(0) rotate(-3deg)}
+ 30%{left:2%;transform:translateX(-50%) translateY(-5px) rotate(3deg)}
+ 40%{left:11%;transform:translateX(-50%) translateY(0) rotate(-3deg)}
+ 50%{left:20%;transform:translateX(-50%) translateY(-5px) rotate(3deg)}
+ 60%{left:29%;transform:translateX(-50%) translateY(0) rotate(-2deg)}
+ 70%{left:38%;transform:translateX(-50%) translateY(-4px) rotate(2deg)}
+ 82%{left:50%;transform:translateX(-50%) translateY(0) rotate(-1deg)}
+ 91%{left:50%;transform:translateX(-50%) translateY(-3px) rotate(1deg)}
+ 100%{left:50%;transform:translateX(-50%) translateY(0) rotate(0)}
+}
 .newyear-card-close{position:absolute;top:-13px;right:-13px;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:#8a3f32;color:#fff;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 3px 12px #0003}
 @keyframes envelope-bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -4px;rotate:2deg}}
 @media(max-width:600px){.salon-weather-row{gap:7px}.newyear-envelope{width:55px;height:51px}.envelope-mark{font-size:18px}.newyear-card-dialog{width:calc(100vw - 34px)}.newyear-card-frame{padding:8px}}
-@media(prefers-reduced-motion:reduce){.newyear-envelope{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.newyear-envelope{animation:none!important}.newyear-card-sheep.is-walking{left:50%;opacity:1;transform:translateX(-50%);animation:none!important}}
 </style>
 
 <dialog class="newyear-card-dialog" id="newyear-card-dialog" aria-label="新年のご挨拶">
@@ -644,6 +658,7 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
  const envelope=document.getElementById('newyear-envelope');
  const card=document.getElementById('newyear-card-dialog');
  const close=document.getElementById('newyear-card-close');
+ const sheep=card?.querySelector('.newyear-card-sheep');
  if(!scene||!toggle||!panel)return;
  function setEvent(name){
   if(name==='halloween'||name==='newyear')scene.dataset.event=name;
@@ -658,9 +673,20 @@ body.home-page .mg-cta{right:12px;bottom:12px;width:32px;height:32px}
  });
  panel.querySelectorAll('[data-event]').forEach(b=>b.addEventListener('click',()=>setEvent(b.dataset.event)));
  if(envelope&&card){
-  envelope.addEventListener('click',()=>{if(typeof card.showModal==='function')card.showModal();else card.setAttribute('open','')});
+  envelope.addEventListener('click',()=>{
+   if(typeof card.showModal==='function')card.showModal();
+   else card.setAttribute('open','');
+   if(sheep){
+    window.requestAnimationFrame(()=>{
+     sheep.classList.remove('is-walking');
+     void sheep.offsetWidth;
+     sheep.classList.add('is-walking');
+    });
+   }
+  });
   close?.addEventListener('click',()=>card.close());
   card.addEventListener('click',event=>{if(event.target===card)card.close()});
+  card.addEventListener('close',()=>sheep?.classList.remove('is-walking'));
  }
  setEvent('none');
 })();

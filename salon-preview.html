@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f4ed">
+<title>Place de Nina｜新年のご挨拶プレビュー</title>
+<style>
+:root{color-scheme:light;--ink:#315843;--paper:#f7f4ed;--line:#d9dfd2;--sky:#a9cfc3}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper)}
+body{padding:0 16px 48px}
+.site-head{height:64px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e7e3da;font-family:Georgia,serif;font-size:22px;letter-spacing:.04em}
+.sky{height:170px;margin:0 -16px;background:linear-gradient(160deg,#8bbeb2,#f5e9d6);position:relative;overflow:hidden}
+.sun{position:absolute;right:17%;top:27px;width:62px;height:62px;border-radius:50%;background:#ffedaa;box-shadow:0 0 0 10px #ffedaa35,0 0 38px #ffedaa70}
+.cloud{position:absolute;width:118px;height:32px;border-radius:40px;background:#fff7e8;opacity:.8;top:94px;left:14%;filter:blur(.2px)}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud:before{width:48px;height:48px;left:20px;bottom:8px}.cloud:after{width:62px;height:62px;right:13px;bottom:0}
+.cloud.two{left:auto;right:8%;top:45px;transform:scale(.72);opacity:.55}
+main{width:min(100%,720px);margin:30px auto 0}
+.eyebrow{text-align:center;font-size:10px;letter-spacing:.2em;font-weight:700;color:#718276;margin:0 0 14px}
+.greeting{position:relative;background:#fffdf7;border:1px solid var(--line);border-radius:5px;padding:34px 20px 32px;text-align:center;box-shadow:0 5px 18px #445b4210}
+.greeting:before{content:"";position:absolute;inset:7px;border:1px solid #e8e6dc;border-radius:2px;pointer-events:none}
+h1{font-size:clamp(21px,5vw,30px);font-weight:500;letter-spacing:.08em;line-height:1.65;margin:0 0 12px}
+.message{font-size:14px;line-height:1.9;letter-spacing:.04em;margin:0;color:#536b5a}
+.rule{width:34px;height:1px;background:#b6c5b5;margin:19px auto 0}
+@media(min-width:600px){.sky{height:205px}.greeting{padding:42px 30px 39px}}
+</style>
+</head>
+<body>
+<header class="site-head">Place de Nina</header>
+<div class="sky" aria-hidden="true"><span class="sun"></span><span class="cloud"></span><span class="cloud two"></span></div>
+<main>
+<p class="eyebrow">NEW YEAR GREETING</p>
+<section class="greeting" aria-label="新年のご挨拶">
+<h1>あけましておめでとうございます</h1>
+<p class="message">本年もどうぞよろしくお願いいたします。</p>
+<div class="rule"></div>
+</section>
+</main>
+</body>
+</html>
